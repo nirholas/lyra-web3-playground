@@ -8,6 +8,7 @@
  * Community Services - Sharing, Publishing, and Social Features
  */
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
+import { generateShareToken } from '@/utils/shareToken';
 
 // =============================================================================
 // TYPES
@@ -1028,15 +1029,6 @@ export async function submitTutorial(tutorial: {
 // =============================================================================
 // UTILITIES
 // =============================================================================
-
-function generateShareToken(): string {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-  let token = '';
-  for (let i = 0; i < 12; i++) {
-    token += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return token;
-}
 
 /**
  * Generate embed code for a project
