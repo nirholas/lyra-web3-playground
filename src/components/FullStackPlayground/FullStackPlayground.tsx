@@ -14,7 +14,6 @@ import {
   FileCode,
   FileText,
   Palette,
-  Play,
   RefreshCw,
   Copy,
   Download,
@@ -90,30 +89,18 @@ export default function FullStackPlayground({
     f.language === 'typescript' || f.language === 'javascript'
   );
 
-  // Transform TypeScript/TSX to JavaScript for react-live
+  // react-live compiles TypeScript itself (enableTypeScript on the provider),
+  // so only the module syntax it cannot run is removed: imports come from the
+  // provided scope, and export keywords are dropped but the declarations stay.
   const transformedCode = useMemo(() => {
     if (!reactFile) return '';
-    
-    let code = reactFile.code;
-    
-    // Remove TypeScript types and interfaces
-    code = code
-      // Remove import statements (we'll provide these via scope)
+
+    const code = reactFile.code
       .replace(/^import\s+.*?from\s+['"].*?['"];?\s*$/gm, '')
-      // Remove export statements but keep the content
       .replace(/^export\s+default\s+/gm, '')
       .replace(/^export\s+/gm, '')
-      // Remove TypeScript type annotations
-      .replace(/:\s*\w+(\[\])?(\s*\|?\s*\w+)*(?=\s*[=,\)\}])/g, '')
-      // Remove interface declarations
-      .replace(/^interface\s+\w+\s*\{[\s\S]*?\}\s*$/gm, '')
-      // Remove type declarations
-      .replace(/^type\s+\w+\s*=[\s\S]*?;\s*$/gm, '')
-      // Remove React.FC types
-      .replace(/<\w+>/g, '')
-      // Clean up empty lines
       .replace(/\n\s*\n\s*\n/g, '\n\n');
-    
+
     return code.trim();
   }, [reactFile?.code]);
 
@@ -348,6 +335,7 @@ export default function FullStackPlayground({
                     code={transformedCode} 
                     scope={enhancedScope}
                     noInline={true}
+                    enableTypeScript
                   >
                     <div className="bg-white dark:bg-gray-800 rounded-lg shadow-inner p-4 min-h-[200px]">
                       <LivePreview />
