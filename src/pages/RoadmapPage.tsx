@@ -7,7 +7,7 @@
 /**
  * ProjectsPage.tsx - Community Projects and Features
  */
-import { Clock, Rocket, Shield, Globe2, Users, Sparkles, CheckCircle2, ArrowRight, Code2, BookOpen, Layers, Wrench, Video, Share2, Cloud, ExternalLink, User, Key, FolderOpen, Link2 } from 'lucide-react';
+import { Clock, Rocket, Shield, Globe2, Users, Sparkles, CheckCircle2, ArrowRight, Code2, BookOpen, Layers, Wrench, Video, Share2, Cloud, ExternalLink, Key, FolderOpen, Link2 } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
 
 interface ProjectItem {

@@ -9,10 +9,9 @@ import SplitView from '@/components/Playground/SplitView';
 import MultiLanguageTabs, { LanguageTab } from '@/components/Playground/MultiLanguageTabs';
 import LivePreview from '@/components/Playground/LivePreview';
 import InteractiveTutorial, { TutorialStep } from '@/components/Playground/InteractiveTutorial';
-import { AnnotationsPanel, CodeAnnotation } from '@/components/Playground/InlineAnnotations';
 
 export default function WalletConnectInteractive() {
-  const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [, setCurrentStepIndex] = useState(0);
 
   const [tabs, setTabs] = useState<LanguageTab[]>([
     {
@@ -434,39 +433,6 @@ if (window.ethereum) {
         'Use window.ethereum.on() to add event listeners',
         'Consider reloading the page on network change'
       ]
-    }
-  ];
-
-  const annotations: CodeAnnotation[] = [
-    {
-      lineStart: 15,
-      type: 'info',
-      title: 'Chain IDs',
-      content: 'Each blockchain has a unique chain ID. This helps prevent replay attacks across different networks.',
-      code: `const networks = {
-  1: 'Ethereum Mainnet',
-  137: 'Polygon',
-  42161: 'Arbitrum'
-};`
-    },
-    {
-      lineStart: 52,
-      type: 'concept',
-      title: 'Wei to ETH Conversion',
-      content: 'Wei is the smallest unit of ether. Always divide by 1e18 when displaying to users.',
-      code: 'const ethBalance = (parseInt(balance, 16) / 1e18).toFixed(4);'
-    },
-    {
-      lineStart: 101,
-      type: 'warning',
-      title: 'Event Listeners',
-      content: 'Always listen for account and chain changes to keep your DApp synchronized with MetaMask state.',
-    },
-    {
-      lineStart: 112,
-      type: 'tip',
-      title: 'Page Reload',
-      content: 'Reloading on chain change is the simplest way to ensure all contract connections are updated.',
     }
   ];
 

@@ -5,7 +5,7 @@
  */
 
 import { Link, useLocation } from 'react-router-dom';
-import { Home, BookOpen, Code, Sparkles, Wallet, Terminal } from 'lucide-react';
+import { Home, BookOpen, Sparkles, Wallet, Terminal } from 'lucide-react';
 import { useWalletStore } from '@/stores/walletStore';
 import { cn } from '@/utils/helpers';
 

@@ -654,7 +654,7 @@ export async function getPublicProjects(options?: {
       return { data: projects, error: null, total: projects.length };
     }
 
-    return { data: data || [], error: null, total: count || 0 };
+    return { data, error: null, total: count || 0 };
   } catch (error: any) {
     console.error('Error fetching public projects:', error);
     // Fallback to sample data on error

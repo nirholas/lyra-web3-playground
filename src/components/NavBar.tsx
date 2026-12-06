@@ -18,8 +18,6 @@ import {
   FlaskConical, Code
 } from 'lucide-react';
 import { useThemeStore } from '@/stores/themeStore';
-import { useWalletStore } from '@/stores/walletStore';
-import { truncateAddress } from '@/utils/helpers';
 import WalletConnect from './WalletConnect';
 import LanguageSelector from './LanguageSelector';
 import UserButton from './UserButton';
@@ -133,7 +131,6 @@ function NavDropdown({ label, items, icon: Icon }: NavDropdownProps) {
 
 export default function NavBar() {
   const { mode, toggleTheme } = useThemeStore();
-  const { address, isConnected } = useWalletStore();
   const { t } = useI18n();
   const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);

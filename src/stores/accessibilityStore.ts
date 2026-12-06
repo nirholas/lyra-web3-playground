@@ -379,19 +379,13 @@ function codeToNaturalLanguage(text: string): string {
     .replace(/\)/g, ' close parenthesis ')
     
     // Common keywords
-    .replace(/\bfunction\b/g, 'function')
     .replace(/\bconst\b/g, 'constant')
     .replace(/\blet\b/g, 'let variable')
     .replace(/\bvar\b/g, 'variable')
-    .replace(/\breturn\b/g, 'return')
-    .replace(/\basync\b/g, 'async')
-    .replace(/\bawait\b/g, 'await')
     
     // Solidity specific
     .replace(/\bpragma\b/g, 'pragma directive')
     .replace(/\bcontract\b/g, 'smart contract')
-    .replace(/\bmapping\b/g, 'mapping')
-    .replace(/\bpayable\b/g, 'payable')
     .replace(/\bview\b/g, 'view function')
     .replace(/\bpure\b/g, 'pure function')
     .replace(/\bemit\b/g, 'emit event')

@@ -4,7 +4,7 @@
  * 💫 Making the digital world a better place 🌐
  */
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import Editor, { OnMount } from '@monaco-editor/react';
 import { useThemeStore } from '@/stores/themeStore';
@@ -17,44 +17,25 @@ import {
   Play,
   Rocket,
   FileCode,
-  Settings,
   Maximize2,
   Minimize2,
   Plus,
   X,
   Copy,
-  Check,
   Code2,
   Terminal,
-  Layers,
-  Zap,
   Trash2,
   ChevronDown,
   ChevronRight,
-  Download,
-  Upload,
   RefreshCw,
   AlertTriangle,
   CheckCircle,
   XCircle,
-  Info,
-  Wallet,
-  Coins,
   Send,
   Eye,
-  Edit3,
   Clock,
-  Hash,
   Box,
   Activity,
-  Database,
-  GitBranch,
-  ExternalLink,
-  Wrench,
-  PanelLeftClose,
-  PanelLeftOpen,
-  GripVertical,
-  Search,
   Share2,
   Home,
   BookOpen
@@ -438,7 +419,7 @@ export default function SoliditySandbox() {
   
   const [selectedNetwork, setSelectedNetwork] = useState(NETWORKS[0]);
   const [selectedAccount, setSelectedAccount] = useState(SIMULATED_ACCOUNTS[0]);
-  const [accounts, setAccounts] = useState(SIMULATED_ACCOUNTS);
+  const [accounts] = useState(SIMULATED_ACCOUNTS);
   const [gasLimit, setGasLimit] = useState('3000000');
   const [value, setValue] = useState('0');
   const [valueUnit, setValueUnit] = useState<'wei' | 'gwei' | 'ether'>('wei');
@@ -448,7 +429,7 @@ export default function SoliditySandbox() {
   
   const [activePanel, setActivePanel] = useState<'compile' | 'deploy' | 'contracts' | 'transactions'>('compile');
   const [showConsole, setShowConsole] = useState(true);
-  const [showSidebar, setShowSidebar] = useState(true);
+  const [showSidebar] = useState(true);
   const [consoleMessages, setConsoleMessages] = useState<Array<{
     id: string;
     type: 'log' | 'error' | 'warn' | 'info';
@@ -457,7 +438,7 @@ export default function SoliditySandbox() {
   }>>([]);
   
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [splitPosition, setSplitPosition] = useState(60);
+  const [splitPosition] = useState(60);
   const [expandedContracts, setExpandedContracts] = useState<Set<string>>(new Set());
   const [functionInputs, setFunctionInputs] = useState<Record<string, Record<string, Record<string, string>>>>({});
   const [showShareModal, setShowShareModal] = useState(false);

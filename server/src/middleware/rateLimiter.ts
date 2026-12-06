@@ -4,7 +4,6 @@
  * 💫 Excellence is a habit, not an act 🌟
  */
 
-import { Request, Response, NextFunction } from 'express';
 import rateLimit from 'express-rate-limit';
 
 // General API rate limiter

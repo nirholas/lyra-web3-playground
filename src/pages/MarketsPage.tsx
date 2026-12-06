@@ -37,8 +37,7 @@ function formatPrice(price: number | null | undefined): string {
   return `$${price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-function formatPercent(num: number | null | undefined): string {
-  if (num === null || num === undefined) return 'N/A';
+function formatPercent(num: number): string {
   const sign = num >= 0 ? '+' : '';
   return `${sign}${num.toFixed(2)}%`;
 }

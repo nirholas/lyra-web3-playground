@@ -7,7 +7,7 @@
 import { useState } from 'react';
 import { Image, Upload, CheckCircle, AlertCircle, ExternalLink, Loader } from 'lucide-react';
 import { useWalletStore } from '@/stores/walletStore';
-import { generateMockIPFSHash, generateMockTxHash } from '@/utils/helpers';
+import { generateMockTxHash } from '@/utils/helpers';
 
 interface NFTAttribute {
   trait_type: string;
@@ -97,7 +97,6 @@ export default function NFTMinterExample() {
     try {
       // Simulate IPFS upload (in real implementation, use Pinata or IPFS client)
       await new Promise(resolve => setTimeout(resolve, 2000));
-      const mockImageHash = generateMockIPFSHash();
       setIsUploading(false);
 
       // Filter out empty attributes
@@ -105,17 +104,8 @@ export default function NFTMinterExample() {
         attr => attr.trait_type.trim() && attr.value.trim()
       );
 
-      // Create metadata
-      const metadata = {
-        name: nftName,
-        description: description,
-        image: `ipfs://${mockImageHash}`,
-        attributes: validAttributes,
-      };
-
       // Simulate metadata upload to IPFS
       await new Promise(resolve => setTimeout(resolve, 1000));
-      const mockMetadataHash = generateMockIPFSHash();
 
       // Simulate minting transaction
       await new Promise(resolve => setTimeout(resolve, 2000));

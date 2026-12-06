@@ -18,19 +18,19 @@ import { useSEO } from '@/hooks/useSEO';
 import Editor from '@monaco-editor/react';
 import { useThemeStore } from '@/stores/themeStore';
 import PriceTicker from '@/components/PriceTicker';
-import { TopProtocolsWidget, TopYieldsWidget, TopChainsWidget, DeFiSummaryBar } from '@/components/DeFiWidgets';
+import { TopProtocolsWidget, TopYieldsWidget, TopChainsWidget } from '@/components/DeFiWidgets';
 import { useWalletStore } from '@/stores/walletStore';
-import { FullStackPlayground, PlaygroundFile } from '@/components/FullStackPlayground';
+import { FullStackPlayground } from '@/components/FullStackPlayground';
 import LivePreview from '@/components/Playground/LivePreview';
 import TemplateSelector from '@/components/Playground/TemplateSelector';
-import { ContractTemplate, contractTemplates } from '@/utils/contractTemplates';
+import { ContractTemplate } from '@/utils/contractTemplates';
 import { LyraChatPanel } from '@/components/Lyra/LyraChat';
 import { generateLyraResponse, getWelcomeMessage } from '@/services/lyraAI';
-import { 
-  Wallet, 
-  Code, 
-  Image, 
-  Vote, 
+import {
+  Wallet,
+  Code,
+  Image,
+  Vote,
   Layers,
   Bot,
   Brain,
@@ -47,25 +47,20 @@ import {
   Sprout,
   ShoppingCart,
   BookOpen,
-  Monitor,
   FileCode,
-  Terminal,
   Cpu,
   Users,
   History,
-  Target,
   Eye,
   Palette,
   Languages,
   MousePointer,
   TrendingUp,
-  BarChart3,
   GitBranch,
   TestTube,
   Play,
   Copy,
   Check,
-  RefreshCw,
   ExternalLink,
   MessageCircle,
   GraduationCap,
@@ -440,7 +435,6 @@ contract HelloWorld {
         return message;
     }
 }`);
-  const [showWalletDemo, setShowWalletDemo] = useState(false);
   const [copied, setCopied] = useState(false);
   
   // Live HTML/CSS/JS demo

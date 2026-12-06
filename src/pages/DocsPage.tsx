@@ -15,16 +15,12 @@ import {
   Zap,
   Wallet,
   FileCode,
-  Terminal,
   ChevronRight,
-  ExternalLink,
   Copy,
   CheckCircle,
-  Sparkles,
   Users,
   Rocket,
-  HelpCircle,
-  ArrowRight
+  HelpCircle
 } from 'lucide-react';
 
 interface DocCategory {
@@ -135,7 +131,6 @@ export default function DocsPage() {
   });
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   const filteredCategories = docCategories.filter(category => {

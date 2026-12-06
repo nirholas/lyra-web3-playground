@@ -5,7 +5,7 @@
  */
 
 import { useState, useMemo } from 'react';
-import { X, FileCode, Zap, Code2, Layers } from 'lucide-react';
+import { X, FileCode, Code2, Layers } from 'lucide-react';
 import { sandboxTemplates, SandboxTemplate } from '@/utils/sandboxTemplates';
 import { contractTemplates, ContractTemplate } from '@/utils/contractTemplates';
 

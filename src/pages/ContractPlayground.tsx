@@ -15,7 +15,6 @@ import {
   AlertCircle,
   Play,
   Rocket,
-  Code2,
   FileCode,
   Menu,
   X,
@@ -27,7 +26,7 @@ import { copyToClipboard } from '@/utils/helpers';
 import { contractTemplates, ContractTemplate, searchTemplates } from '@/utils/contractTemplates';
 import { useWalletStore } from '@/stores/walletStore';
 import { useThemeStore } from '@/stores/themeStore';
-import { LyraCompiler, CompileOutput, CompiledContract } from '@/services/lyraCompiler';
+import { LyraCompiler, CompileOutput } from '@/services/lyraCompiler';
 
 export default function ContractPlayground() {
   const { address, isConnected, chainId } = useWalletStore();
@@ -293,16 +292,6 @@ export default function ContractPlayground() {
     setFiles(newFiles);
     if (selectedFile === name) {
       setSelectedFile(newFiles[0]?.name || '');
-    }
-    schedulePreviewUpdate();
-  };
-
-  const renameFile = (oldName: string, newName: string) => {
-    if (!newName.trim() || oldName === newName) return;
-    if (files.some(f => f.name === newName)) return; // Name conflict
-    setFiles(prev => prev.map(f => f.name === oldName ? { ...f, name: newName } : f));
-    if (selectedFile === oldName) {
-      setSelectedFile(newName);
     }
     schedulePreviewUpdate();
   };

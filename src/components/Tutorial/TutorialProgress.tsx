@@ -22,11 +22,10 @@ import {
   TrendingUp,
   Bookmark
 } from 'lucide-react';
-import { 
-  getLearningStats, 
+import {
+  getLearningStats,
   getAllAchievements,
   getTutorialsInProgress,
-  getBookmarkedTutorials,
   getProgress
 } from '@/utils/tutorialProgress';
 import type { Achievement } from '@/types/tutorials';

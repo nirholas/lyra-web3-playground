@@ -13,7 +13,6 @@ import {
   Github,
   Twitter,
   Users,
-  Heart,
   BookOpen,
   Code2,
   ExternalLink,

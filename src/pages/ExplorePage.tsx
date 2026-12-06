@@ -27,12 +27,10 @@ import {
   Layers,
   User,
   ChevronDown,
-  ExternalLink,
   Loader2
 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
 import { getPublicProjects, SharedProject } from '@/services/community';
-import { useAuthStore } from '@/stores/authStore';
 
 type Category = 'all' | 'sandbox' | 'template' | 'tutorial' | 'example';
 type SortBy = 'recent' | 'popular' | 'likes';
@@ -60,7 +58,6 @@ export default function ExplorePage() {
   });
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const { user } = useAuthStore();
   
   const [projects, setProjects] = useState<SharedProject[]>([]);
   const [loading, setLoading] = useState(true);

@@ -4,7 +4,9 @@
  * 💫 Persist state like a champ 💾
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState,useEffect,useCallback } from 'react';
+
+const LOCAL_STORAGE_SYNC_EVENT = 'use-local-storage-sync';
 
 /**
  * Type-safe localStorage hook with SSR support
@@ -44,10 +46,10 @@ export function useLocalStorage<T>(
         if (typeof window !== 'undefined') {
           window.localStorage.setItem(key, JSON.stringify(valueToStore));
           
-          // Dispatch event for cross-tab sync
-          window.dispatchEvent(new StorageEvent('storage', {
-            key,
-            newValue: JSON.stringify(valueToStore),
+          // The native storage event only fires in other tabs, so tell the
+          // other hook instances in this tab through a custom event.
+          window.dispatchEvent(new CustomEvent(LOCAL_STORAGE_SYNC_EVENT, {
+            detail: { key, newValue: JSON.stringify(valueToStore) },
           }));
         }
       } catch (error) {
@@ -72,18 +74,27 @@ export function useLocalStorage<T>(
 
   // Listen for changes from other tabs/windows
   useEffect(() => {
-    const handleStorageChange = (event: StorageEvent) => {
-      if (event.key === key && event.newValue !== null) {
+    const applyChange = (changedKey: string | null, newValue: string | null) => {
+      if (changedKey === key && newValue !== null) {
         try {
-          setStoredValue(JSON.parse(event.newValue) as T);
+          setStoredValue(JSON.parse(newValue) as T);
         } catch {
           // Ignore parse errors
         }
       }
     };
+    const handleStorageChange = (event: StorageEvent) => applyChange(event.key, event.newValue);
+    const handleSyncEvent = (event: Event) => {
+      const { key: changedKey, newValue } = (event as CustomEvent<{ key: string; newValue: string }>).detail;
+      applyChange(changedKey, newValue);
+    };
 
     window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
+    window.addEventListener(LOCAL_STORAGE_SYNC_EVENT, handleSyncEvent);
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      window.removeEventListener(LOCAL_STORAGE_SYNC_EVENT, handleSyncEvent);
+    };
   }, [key]);
 
   return [storedValue, setValue, removeValue];

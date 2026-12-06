@@ -11,14 +11,12 @@ import {
   Zap,
   CheckCircle,
   AlertCircle,
-  Loader,
   Link as LinkIcon,
   Rocket,
   DollarSign,
   Clock,
   Network,
-  Sparkles,
-  TrendingUp
+  Sparkles
 } from 'lucide-react';
 
 interface Chain {
@@ -53,7 +51,7 @@ export default function CrossChainDreamWeaver({
   const [deploymentProgress, setDeploymentProgress] = useState<Record<number, number>>({});
   const [bridges, setBridges] = useState<Bridge[]>([]);
   const [syncMode, setSyncMode] = useState<'sequential' | 'parallel' | 'smart'>('smart');
-  const [totalCost, setTotalCost] = useState(0);
+  const [, setTotalCost] = useState(0);
   
   const chains: Chain[] = [
     {

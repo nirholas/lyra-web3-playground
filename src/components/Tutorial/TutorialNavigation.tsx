@@ -10,7 +10,7 @@
  */
 
 import { useState, useMemo } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ChevronLeft,
   ChevronRight,
@@ -63,7 +63,6 @@ export default function TutorialNavigation({
   const [bookmarked, setBookmarked] = useState(() => isBookmarked(tutorial.id));
   const [showShareMenu, setShowShareMenu] = useState(false);
   const [copied, setCopied] = useState(false);
-  const navigate = useNavigate();
 
   const steps = tutorial.steps || tutorial.content || [];
   const progress = getProgress(tutorial.id);

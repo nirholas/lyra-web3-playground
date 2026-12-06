@@ -5,35 +5,26 @@
  */
 
 import { useState, useEffect, useCallback, useRef } from 'react';
-import Editor, { OnMount } from '@monaco-editor/react';
+import Editor from '@monaco-editor/react';
 import { useThemeStore } from '@/stores/themeStore';
-import { 
-  Play, 
-  Rocket, 
-  ChevronDown, 
-  ChevronRight, 
-  Eye, 
-  Send, 
-  Terminal, 
-  Code2, 
-  FileCode, 
-  Globe, 
-  Copy, 
-  Check, 
-  Settings, 
-  Maximize2, 
+import {
+  Play,
+  Rocket,
+  ChevronDown,
+  ChevronRight,
+  Eye,
+  Send,
+  Terminal,
+  Code2,
+  FileCode,
+  Globe,
+  Copy,
+  Maximize2,
   Minimize2,
   RefreshCw,
   X,
-  CheckCircle,
-  XCircle,
-  AlertTriangle,
   Box,
-  Activity,
-  Trash2,
-  ExternalLink,
-  Wallet,
-  Coins
+  Trash2
 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
 import { getTemplateById } from '@/utils/contractTemplates';
@@ -81,9 +72,6 @@ interface DeployedContract {
 const generateAddress = () => 
   '0x' + Array.from({ length: 40 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
 
-const generateTxHash = () => 
-  '0x' + Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
-
 // Generate frontend from contract
 const generateFrontendFromContract = (contractCode: string, contractName: string): string => {
   // Parse the ABI from contract code
@@ -94,7 +82,7 @@ const generateFrontendFromContract = (contractCode: string, contractName: string
   let match;
   
   while ((match = funcRegex.exec(contractCode)) !== null) {
-    const [, name, params, , mutability, , returns] = match;
+    const [, name, params, , mutability] = match;
     const inputs = params.split(',').filter(p => p.trim()).map(p => {
       const parts = p.trim().split(/\s+/);
       return { name: parts[1] || parts[0], type: parts[0] };
@@ -260,7 +248,6 @@ export default function UnifiedSandbox({
   const [isFullscreen, setIsFullscreen] = useState(false);
   
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const editorRef = useRef<any>(null);
   
   // ---------------------------------------------------------------------------
   // HANDLERS
@@ -462,7 +449,7 @@ export default function UnifiedSandbox({
             <Code2 className="w-5 h-5 text-purple-500" />
             <span className="font-semibold">{title || template?.name || 'Unified Sandbox'}</span>
           </div>
-          {description && (
+          {(description || template?.description) && (
             <span className="text-xs text-gray-400 hidden md:inline">
               {description || template?.description}
             </span>

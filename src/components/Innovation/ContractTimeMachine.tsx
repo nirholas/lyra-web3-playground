@@ -16,7 +16,6 @@ import {
   FastForward,
   Pause,
   Save,
-  Upload,
   Download,
   Sparkles,
   TrendingUp,
@@ -194,18 +193,6 @@ export default function ContractTimeMachine({
     a.download = `timeline-${Date.now()}.json`;
     a.click();
     onLog('success', '💾 Timeline exported successfully');
-  };
-
-  const compareSnapshots = (index1: number, index2: number) => {
-    if (index1 >= 0 && index2 >= 0 && index1 < timeline.length && index2 < timeline.length) {
-      const snap1 = timeline[index1];
-      const snap2 = timeline[index2];
-      
-      const gasDiff = (snap2.gasEstimate || 0) - (snap1.gasEstimate || 0);
-      const securityDiff = (snap2.securityScore || 0) - (snap1.securityScore || 0);
-      
-      onLog('info', `📊 Comparison: Gas ${gasDiff > 0 ? '+' : ''}${gasDiff}, Security ${securityDiff > 0 ? '+' : ''}${securityDiff}`);
-    }
   };
 
   return (

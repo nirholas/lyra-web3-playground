@@ -9,7 +9,6 @@ import {
   Brain,
   Sparkles,
   Wand2,
-  Bug,
   Shield,
   Zap,
   Eye,

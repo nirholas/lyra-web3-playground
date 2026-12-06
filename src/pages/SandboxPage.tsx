@@ -9,8 +9,7 @@ import { useSearchParams, Link } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
 import WebSandbox from '@/components/Sandbox/WebSandbox';
 import SoliditySandbox from '@/components/Sandbox/SoliditySandbox';
-import { Code2, FileCode, Layers, Sparkles, Zap, Globe, ArrowRight, Home } from 'lucide-react';
-import { cn } from '@/utils/helpers';
+import { FileCode, Sparkles, Zap, Globe, ArrowRight, Home } from 'lucide-react';
 
 type SandboxType = 'web' | 'solidity' | null;
 

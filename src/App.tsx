@@ -70,7 +70,6 @@ const CrossChainDreamWeaverPage = lazy(() => import('./pages/innovation/CrossCha
 import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import MobileBottomNav from './components/MobileBottomNav';
-import ConsentModal, { useConsent, ConsentTrigger } from './components/ConsentModal';
 import { 
   SkipLink, 
   LiveAnnouncerProvider, 

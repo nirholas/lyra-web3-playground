@@ -178,7 +178,7 @@ export function useArrowNavigation<T extends HTMLElement>(
 
   const handleKeyDown = useCallback((e: KeyboardEvent) => {
     const { key } = e;
-    let newIndex = currentIndexRef.current;
+    let newIndex: number;
 
     // Navigation keys based on direction
     const isUp = key === 'ArrowUp' && (direction === 'vertical' || direction === 'both');

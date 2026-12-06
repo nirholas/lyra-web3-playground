@@ -18,7 +18,6 @@ import {
   Shield,
   Zap,
   Wallet,
-  Users,
   ExternalLink,
   ThumbsUp,
   ThumbsDown

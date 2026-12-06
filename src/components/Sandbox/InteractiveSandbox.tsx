@@ -115,7 +115,6 @@ export default function InteractiveSandbox() {
       
       const data = ev.data as { __lyra_preview_console?: boolean; type?: string; entries?: string[] };
       if (data && data.__lyra_preview_console) {
-        const time = new Date().toLocaleTimeString();
         const text = (data.entries || []).join(' ');
         const typeMap: Record<string, Log['type']> = { log: 'info', info: 'info', warn: 'warning', error: 'error' };
         addLog(typeMap[data.type || 'log'] || 'info', text);

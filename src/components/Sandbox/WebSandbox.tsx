@@ -14,7 +14,6 @@ import WalletConnect from '@/components/WalletConnect';
 import TemplatesPanel from './TemplatesPanel';
 import {
   Play,
-  RotateCcw,
   Download,
   Share2,
   Settings,
@@ -30,31 +29,14 @@ import {
   FileJson,
   FileType,
   File,
-  Folder,
-  FolderOpen,
-  ChevronRight,
-  ChevronDown,
-  Copy,
-  Check,
   Smartphone,
   Tablet,
   Monitor,
-  Moon,
-  Sun,
   Code2,
   Terminal,
-  Bug,
-  Layers,
   Zap,
   Trash2,
-  Edit3,
-  MoreVertical,
-  Github,
-  ExternalLink,
   Sparkles,
-  Search,
-  Replace,
-  Command,
   Braces,
   Layout,
   SplitSquareHorizontal,
@@ -798,9 +780,7 @@ export default function WebSandbox({
   const [layout, setLayout] = useState<'horizontal' | 'vertical' | 'preview-only' | 'editor-only'>(defaultLayout);
   const [splitPosition, setSplitPosition] = useState(50);
   const [devicePreset, setDevicePreset] = useState<DevicePreset | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [, setSearchOpen] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
   const [showWalletModal, setShowWalletModal] = useState(false);
   const [showTemplates, setShowTemplates] = useState(false);
@@ -1053,17 +1033,6 @@ export default function WebSandbox({
     setShowShareModal(true);
   };
   
-  const quickCopyLink = async () => {
-    // Quick copy current URL for sharing (existing behavior)
-    const code = JSON.stringify(files);
-    const encoded = btoa(encodeURIComponent(code));
-    const url = `${window.location.origin}/sandbox?code=${encoded}`;
-    
-    await navigator.clipboard.writeText(url);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-  
   const loadTemplateFiles = (templateFiles: { id: string; name: string; language: string; content: string; isEntry?: boolean }[]) => {
     setFiles(templateFiles);
     setActiveFileId(templateFiles[0]?.id || '');
@@ -1304,7 +1273,7 @@ export default function WebSandbox({
               className="p-2 hover:bg-gray-700 rounded-lg transition-colors"
               title="Share"
             >
-              {copied ? <Check className="w-4 h-4 text-green-500" /> : <Share2 className="w-4 h-4" />}
+              <Share2 className="w-4 h-4" />
             </button>
             
             <button
@@ -1501,8 +1470,6 @@ export default function WebSandbox({
               )}
               onMouseDown={(e) => {
                 e.preventDefault();
-                const startPos = layout === 'horizontal' ? e.clientX : e.clientY;
-                const startSplit = splitPosition;
                 const container = containerRef.current;
                 if (!container) return;
                 

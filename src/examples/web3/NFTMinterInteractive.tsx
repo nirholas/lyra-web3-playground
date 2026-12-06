@@ -5,7 +5,6 @@
  */
 
 import { useState } from 'react';
-import SplitView from '@/components/Playground/SplitView';
 import MultiLanguageTabs, { LanguageTab } from '@/components/Playground/MultiLanguageTabs';
 import InteractiveTutorial, { TutorialStep } from '@/components/Playground/InteractiveTutorial';
 import ChallengeSystem, { Challenge } from '@/components/Playground/ChallengeSystem';

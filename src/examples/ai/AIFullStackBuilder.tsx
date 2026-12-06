@@ -5,20 +5,17 @@
  */
 
 import { useState } from 'react';
-import { 
-  Sparkles, 
-  Code, 
-  Layout, 
-  Zap, 
-  Copy, 
-  CheckCircle, 
+import {
+  Sparkles,
+  Code,
+  Layout,
+  Zap,
   AlertCircle,
   Wand2,
   Layers,
   FileCode,
   Palette
 } from 'lucide-react';
-import { copyToClipboard } from '@/utils/helpers';
 import FullStackPlayground from '@/components/Playground/FullStackPlayground';
 
 interface GeneratedProject {
