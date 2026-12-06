@@ -53,8 +53,9 @@ class StreamBase extends Transform {
         if (this._assembler.depth === this._level) {
           this._push();
           this._transform = this._filter;
+        } else {
+          this._transform = this._accept;
         }
-        this._transform = this._accept;
         return callback(null);
       }
       if (result === false) {
@@ -64,8 +65,9 @@ class StreamBase extends Transform {
         if (this._assembler.depth === this._level) {
           this._assembler = this._saved_assembler;
           this._transform = this._filter;
+        } else {
+          this._transform = this._reject;
         }
-        this._transform = this._reject;
         return callback(null);
       }
       if (this._assembler.depth === this._level) {
