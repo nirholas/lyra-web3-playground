@@ -186,7 +186,7 @@ export const baseTranslations: Record<string, string> = {
 };
 
 // Dynamic translations storage (populated from API/cache)
-let dynamicTranslations: Record<Language, Record<string, string>> = {
+const dynamicTranslations: Record<Language, Record<string, string>> = {
   en: { ...baseTranslations },
   es: {},
   zh: {},

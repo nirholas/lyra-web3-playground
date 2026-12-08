@@ -23,7 +23,7 @@ import { useWalletStore } from '@/stores/walletStore';
 import { FullStackPlayground } from '@/components/FullStackPlayground';
 import LivePreview from '@/components/Playground/LivePreview';
 import TemplateSelector from '@/components/Playground/TemplateSelector';
-import { ContractTemplate } from '@/utils/contractTemplates';
+import { type ContractTemplate } from '@/utils/contractTemplates';
 import { LyraChatPanel } from '@/components/Lyra/LyraChat';
 import { generateLyraResponse, getWelcomeMessage } from '@/services/lyraAI';
 import {
@@ -70,7 +70,7 @@ import {
   FileText,
   Calendar
 } from 'lucide-react';
-import { Example } from '@/types';
+import { type Example } from '@/types';
 import { cn } from '@/utils/helpers';
 import useI18n from '@/stores/i18nStore';
 

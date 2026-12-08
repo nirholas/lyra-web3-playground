@@ -30,7 +30,7 @@ import {
   Loader2
 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
-import { getPublicProjects, SharedProject } from '@/services/community';
+import { getPublicProjects, type SharedProject } from '@/services/community';
 
 type Category = 'all' | 'sandbox' | 'template' | 'tutorial' | 'example';
 type SortBy = 'recent' | 'popular' | 'likes';

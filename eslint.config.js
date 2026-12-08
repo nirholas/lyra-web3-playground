@@ -35,7 +35,12 @@ export default tseslint.config(
     },
     rules: {
       // React Hooks rules
-      ...reactHooks.configs.recommended.rules,
+      // eslint-plugin-react-hooks 7 bundles the experimental React Compiler
+      // diagnostics (purity, immutability, set-state-in-effect, refs, ...) into
+      // "recommended". This app does not use the React Compiler, so enable the two
+      // classic rules the project was written against.
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

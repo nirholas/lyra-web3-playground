@@ -23,10 +23,10 @@ import {
   Loader2
 } from 'lucide-react';
 import { copyToClipboard } from '@/utils/helpers';
-import { contractTemplates, ContractTemplate, searchTemplates } from '@/utils/contractTemplates';
+import { contractTemplates, type ContractTemplate, searchTemplates } from '@/utils/contractTemplates';
 import { useWalletStore } from '@/stores/walletStore';
 import { useThemeStore } from '@/stores/themeStore';
-import { LyraCompiler, CompileOutput } from '@/services/lyraCompiler';
+import { LyraCompiler, type CompileOutput } from '@/services/lyraCompiler';
 
 export default function ContractPlayground() {
   const { address, isConnected, chainId } = useWalletStore();

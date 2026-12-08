@@ -6,9 +6,9 @@
 
 import { useState } from 'react';
 import SplitView from '@/components/Playground/SplitView';
-import MultiLanguageTabs, { LanguageTab } from '@/components/Playground/MultiLanguageTabs';
+import MultiLanguageTabs, { type LanguageTab } from '@/components/Playground/MultiLanguageTabs';
 import LivePreview from '@/components/Playground/LivePreview';
-import InteractiveTutorial, { TutorialStep } from '@/components/Playground/InteractiveTutorial';
+import InteractiveTutorial, { type TutorialStep } from '@/components/Playground/InteractiveTutorial';
 
 export default function WalletConnectInteractive() {
   const [, setCurrentStepIndex] = useState(0);

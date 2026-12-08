@@ -5,6 +5,7 @@
  */
 
 import { useMemo } from 'react';
+import { usePrivy, useWallets } from '@privy-io/react-auth';
 import { isPrivyConfigured } from '@/providers/PrivyProvider';
 
 export interface UserProfile {
@@ -41,17 +42,9 @@ const emptyAuthState = {
   unlinkWallet: () => {},
 };
 
-export function useAuth() {
-  // If Privy is not configured, return empty state
-  if (!isPrivyConfigured) {
-    return emptyAuthState;
-  }
-
-  // Dynamic import of Privy hooks - they're only available when configured
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const { usePrivy, useWallets } = require('@privy-io/react-auth');
-  
-  // eslint-disable-next-line react-hooks/rules-of-hooks
+// Privy is only mounted when configured (see PrivyProvider), so the hook is chosen
+// once at module load and never changes between renders.
+function usePrivyAuth() {
   const { 
     ready, 
     authenticated, 
@@ -67,17 +60,14 @@ export function useAuth() {
     unlinkWallet,
   } = usePrivy();
   
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const { wallets } = useWallets();
 
   // Get primary wallet
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const primaryWallet = useMemo(() => {
     return wallets.find((w: any) => w.walletClientType === 'privy') || wallets[0];
   }, [wallets]);
 
   // Build user profile from Privy user
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const profile: UserProfile | null = useMemo(() => {
     if (!user) return null;
 
@@ -160,5 +150,11 @@ export function useAuth() {
     unlinkWallet,
   };
 }
+
+function useEmptyAuth() {
+  return emptyAuthState;
+}
+
+export const useAuth = isPrivyConfigured ? usePrivyAuth : useEmptyAuth;
 
 export default useAuth;

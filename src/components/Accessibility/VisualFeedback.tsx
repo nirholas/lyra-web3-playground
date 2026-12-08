@@ -4,7 +4,7 @@
  * 💫 Visual cues for everyone to see 👁️
  */
 
-import { useState, createContext, useContext, ReactNode, useCallback } from 'react';
+import { useState, createContext, useContext, type ReactNode, useCallback } from 'react';
 import { CheckCircle, AlertCircle, Info, AlertTriangle, X } from 'lucide-react';
 import { cn } from '@/utils/helpers';
 

@@ -153,7 +153,7 @@ export default function NeuralGasOracle({
     }
     
     // Math operations
-    if (contractCode.match(/[\+\-\*\/]/)) operations.push('Arithmetic');
+    if (contractCode.match(/[+\-*/]/)) operations.push('Arithmetic');
     
     // Event emissions
     if (contractCode.includes('emit')) operations.push('Event Emission');

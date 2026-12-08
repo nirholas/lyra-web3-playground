@@ -6,8 +6,8 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { supabase, UserProfile } from '@/lib/supabase';
-import { User, Session } from '@supabase/supabase-js';
+import { supabase, type UserProfile } from '@/lib/supabase';
+import { type User, type Session } from '@supabase/supabase-js';
 
 interface AuthState {
   user: User | null;

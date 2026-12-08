@@ -4,7 +4,7 @@
  * 💫 Respecting everyone's needs 🧠
  */
 
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ElementType, type ReactNode } from 'react';
 
 interface ReducedMotionContextType {
   prefersReducedMotion: boolean;
@@ -97,7 +97,7 @@ interface MotionProps {
   /** Base classes that always apply */
   className?: string;
   /** HTML element to render (default: 'div') */
-  as?: keyof React.JSX.IntrinsicElements;
+  as?: ElementType;
 }
 
 export function Motion({
@@ -114,7 +114,6 @@ export function Motion({
     prefersReducedMotion ? reduced : animate,
   ].filter(Boolean).join(' ');
 
-  // @ts-ignore - dynamic component
   return <Component className={classes}>{children}</Component>;
 }
 

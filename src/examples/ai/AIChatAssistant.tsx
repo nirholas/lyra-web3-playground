@@ -6,7 +6,7 @@
 
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { MessageCircle, Send, Sparkles, Copy, Check, Trash2 } from 'lucide-react';
-import { generateLyraResponse, getSuggestedPrompts, getWelcomeMessage, ChatMessage } from '@/services/lyraAI';
+import { generateLyraResponse, getSuggestedPrompts, getWelcomeMessage, type ChatMessage } from '@/services/lyraAI';
 import { copyToClipboard } from '@/utils/helpers';
 import DOMPurify from 'dompurify';
 

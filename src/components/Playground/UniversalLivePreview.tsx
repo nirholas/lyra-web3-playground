@@ -8,6 +8,15 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { LiveProvider, LivePreview as ReactLivePreview, LiveError } from 'react-live';
 import { RefreshCw, ExternalLink, Smartphone, Monitor, Tablet, AlertCircle, Play, Loader } from 'lucide-react';
 
+interface PyodideInstance {
+  runPython: (code: string) => string;
+}
+
+// Pyodide is loaded onto window by a CDN script tag.
+interface PyodideWindow {
+  loadPyodide: (options: { indexURL: string }) => Promise<PyodideInstance>;
+}
+
 interface CodeTab {
   id: string;
   label: string;
@@ -46,7 +55,7 @@ export default function UniversalLivePreview({
   const [isPyodideLoading, setIsPyodideLoading] = useState(false);
   const [pythonOutput, setPythonOutput] = useState<string[]>([]);
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const pyodideRef = useRef<any>(null);
+  const pyodideRef = useRef<PyodideInstance | null>(null);
 
   const viewportSizes: Record<ViewportSize, { width: string; label: string; icon: React.ReactNode }> = {
     mobile: { width: '375px', label: 'Mobile', icon: <Smartphone className="w-4 h-4" /> },
@@ -155,8 +164,7 @@ export default function UniversalLivePreview({
     
     setIsPyodideLoading(true);
     try {
-      // @ts-ignore - Pyodide is loaded via CDN
-      const pyodide = await (window as any).loadPyodide({
+      const pyodide = await (window as unknown as PyodideWindow).loadPyodide({
         indexURL: "https://cdn.jsdelivr.net/pyodide/v0.24.1/full/"
       });
       pyodideRef.current = pyodide;
