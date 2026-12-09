@@ -11,6 +11,7 @@ import { useWalletStore } from '@/stores/walletStore';
 import { truncateAddress, copyToClipboard } from '@/utils/helpers';
 import { NETWORK_CONFIGS } from '@/utils/networks';
 import InteractiveCodePlayground from '@/components/CodePlayground/InteractiveCodePlayground.tsx';
+import { getErrorCode, getErrorMessage } from '@/utils/errors';
 
 export default function WalletConnectExample() {
   const { address, isConnected, chainId, disconnect, setWallet } = useWalletStore();
@@ -53,9 +54,9 @@ export default function WalletConnectExample() {
       });
 
       await fetchBalance(userAddress);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Connection error:', err);
-      setError(err.message || 'Failed to connect wallet');
+      setError(getErrorMessage(err, 'Failed to connect wallet'));
     } finally {
       setIsConnecting(false);
     }
@@ -87,8 +88,8 @@ export default function WalletConnectExample() {
         method: 'wallet_switchEthereumChain',
         params: [{ chainId: `0x${network.chainId.toString(16)}` }],
       });
-    } catch (switchError: any) {
-      if (switchError.code === 4902) {
+    } catch (switchError) {
+      if (getErrorCode(switchError) === 4902) {
         try {
           await window.ethereum.request({
             method: 'wallet_addEthereumChain',

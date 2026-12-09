@@ -7,6 +7,7 @@
 import { useState } from 'react';
 import { ArrowDownUp, AlertCircle, Loader2 } from 'lucide-react';
 import { useWalletStore } from '@/stores/walletStore';
+import { getErrorMessage } from '@/utils/errors';
 
 // Simplified token swap example (demo mode - would need actual DEX integration)
 export default function TokenSwapExample() {
@@ -88,9 +89,9 @@ export default function TokenSwapExample() {
       
       setFromAmount('');
       setToAmount('');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Swap error:', err);
-      setError(err.message || 'Failed to execute swap');
+      setError(getErrorMessage(err, 'Failed to execute swap'));
     } finally {
       setIsSwapping(false);
     }

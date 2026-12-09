@@ -8,6 +8,7 @@ import { useState } from 'react';
 import { Image, Upload, CheckCircle, AlertCircle, ExternalLink, Loader } from 'lucide-react';
 import { useWalletStore } from '@/stores/walletStore';
 import { generateMockTxHash } from '@/utils/helpers';
+import { getErrorMessage } from '@/utils/errors';
 
 interface NFTAttribute {
   trait_type: string;
@@ -131,9 +132,9 @@ export default function NFTMinterExample() {
       setDescription('');
       setImagePreview('');
       setAttributes([{ trait_type: '', value: '' }]);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Minting error:', err);
-      setError(err.message || 'Failed to mint NFT');
+      setError(getErrorMessage(err, 'Failed to mint NFT'));
     } finally {
       setIsMinting(false);
       setIsUploading(false);

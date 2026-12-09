@@ -21,6 +21,7 @@ import {
   Zap
 } from 'lucide-react';
 import { useThemeStore } from '@/stores/themeStore';
+import { getErrorMessage } from '@/utils/errors';
 
 interface CodeTab {
   id: string;
@@ -96,8 +97,8 @@ export default function InteractiveCodePlayground({
     try {
       await onRun(currentCode, activeTabData.language);
       setOutput('Execution completed successfully');
-    } catch (err: any) {
-      setError(err.message || 'Execution failed');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Execution failed'));
       setOutput('');
     } finally {
       setIsRunning(false);

@@ -6,6 +6,7 @@
 
 import { useState, useEffect, useRef, useEffectEvent } from 'react';
 import { RefreshCw, ExternalLink, Smartphone, Monitor, Tablet, AlertCircle } from 'lucide-react';
+import { getErrorMessage } from '@/utils/errors';
 
 interface LivePreviewProps {
   html?: string;
@@ -121,8 +122,8 @@ export default function LivePreview({
       iframeDoc.open();
       iframeDoc.write(content);
       iframeDoc.close();
-    } catch (err: any) {
-      setError(err.message || 'Failed to render preview');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Failed to render preview'));
       console.error('Preview error:', err);
     }
   };

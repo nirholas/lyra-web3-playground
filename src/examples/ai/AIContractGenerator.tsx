@@ -7,6 +7,7 @@
 import { useState } from 'react';
 import { Sparkles, Copy, CheckCircle, AlertCircle } from 'lucide-react';
 import { copyToClipboard } from '@/utils/helpers';
+import { getErrorMessage } from '@/utils/errors';
 
 export default function AIContractGenerator() {
   const [prompt, setPrompt] = useState('');
@@ -125,9 +126,9 @@ contract SimpleEscrow {
       const sanitizedPrompt = prompt.replace(/[^\w\s.,!?-]/g, '').substring(0, 200);
       const codeWithPrompt = `// Generated from prompt: "${sanitizedPrompt}"\n\n${selectedTemplate}`;
       setGeneratedCode(codeWithPrompt);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Generation error:', err);
-      setError(err.message || 'Failed to generate contract');
+      setError(getErrorMessage(err, 'Failed to generate contract'));
     } finally {
       setIsGenerating(false);
     }

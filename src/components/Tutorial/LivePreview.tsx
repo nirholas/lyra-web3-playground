@@ -6,6 +6,7 @@
 
 import { useState, useEffect, useEffectEvent } from 'react';
 import { Play, RefreshCw, ExternalLink } from 'lucide-react';
+import { getErrorMessage } from '@/utils/errors';
 
 interface LivePreviewProps {
   code: string;
@@ -115,8 +116,8 @@ export default function LivePreview({ code, language, output }: LivePreviewProps
           </html>
         `);
       }
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(getErrorMessage(err));
     }
   };
 

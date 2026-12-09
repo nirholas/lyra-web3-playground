@@ -11,6 +11,7 @@ import { useWalletStore } from '@/stores/walletStore';
 import { truncateAddress, formatBalance } from '@/utils/helpers';
 import ConsentModal from './ConsentModal';
 import { useConsent } from '@/hooks/useConsent';
+import { getErrorMessage } from '@/utils/errors';
 
 interface WalletConnectProps {
   onClose?: () => void;
@@ -92,9 +93,9 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
       // Notify parent component of successful connection
       onConnect?.();
 
-    } catch (err: any) {
+    } catch (err) {
       console.error('Failed to connect wallet:', err);
-      setError(err.message || 'Failed to connect wallet');
+      setError(getErrorMessage(err, 'Failed to connect wallet'));
     } finally {
       setIsConnecting(false);
     }
