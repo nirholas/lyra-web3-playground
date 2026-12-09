@@ -5,7 +5,7 @@ import {
   createPublicClient,
   http,
 } from 'viem';
-import type { PublicClient, WalletClient } from 'viem';
+import type { Account, Chain, PublicClient, Transport, WalletClient } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { base, arbitrum, mainnet, baseSepolia, arbitrumSepolia } from 'viem/chains';
 
@@ -15,7 +15,7 @@ import { getChainConfig, SUPPORTED_CHAINS } from '../config/chains.js';
 import { env } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 
-const chainMap: Record<number, any> = {
+const chainMap: Record<number, Chain> = {
   1: mainnet,
   8453: base,
   42161: arbitrum,
@@ -43,7 +43,7 @@ function decomposeSignature(signature: Hex): { v: number; r: Hex; s: Hex } {
  * Creates clients once at construction time for efficiency.
  */
 export class PaymentSettler {
-  private walletClients: Map<SupportedChainId, WalletClient> = new Map();
+  private walletClients: Map<SupportedChainId, WalletClient<Transport, Chain, Account>> = new Map();
   private publicClients: Map<SupportedChainId, PublicClient> = new Map();
   private readonly address: Address;
 
@@ -128,7 +128,7 @@ export class PaymentSettler {
     try {
       const { v, r, s } = decomposeSignature(signature);
 
-      const txHash = await (walletClient as any).writeContract({
+      const txHash = await walletClient.writeContract({
         address: token,
         abi: ERC20_TRANSFER_WITH_AUTHORIZATION_ABI,
         functionName: 'transferWithAuthorization',
@@ -143,7 +143,7 @@ export class PaymentSettler {
           r,
           s,
         ],
-      }) as Hex;
+      });
 
       const receipt = await publicClient.waitForTransactionReceipt({
         hash: txHash,

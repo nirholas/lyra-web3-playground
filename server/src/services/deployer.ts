@@ -4,14 +4,15 @@
  * 💫 Code with kindness, deploy with confidence 🎪
  */
 
-import { ethers } from 'ethers';
+import { ethers, type InterfaceAbi } from 'ethers';
 import { AppError } from '../middleware/errorHandler.js';
+import { getErrorMessage } from '../utils/errors.js';
 
 interface DeployOptions {
   bytecode: string;
-  abi: any[];
+  abi: InterfaceAbi;
   network: string;
-  constructorArgs?: any[];
+  constructorArgs?: unknown[];
 }
 
 interface DeployResult {
@@ -79,7 +80,7 @@ export async function deployContract(options: DeployOptions): Promise<DeployResu
       network,
       explorerUrl: `${networkConfig.explorer}/address/${address}`
     };
-  } catch (error: any) {
-    throw new AppError(`Deployment failed: ${error.message}`, 500);
+  } catch (error) {
+    throw new AppError(`Deployment failed: ${getErrorMessage(error)}`, 500);
   }
 }

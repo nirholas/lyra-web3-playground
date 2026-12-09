@@ -1,11 +1,11 @@
 import { Hono } from 'hono';
-import { createPublicClient, http } from 'viem';
+import { createPublicClient, http, type Chain } from 'viem';
 import { base, arbitrum, mainnet, baseSepolia, arbitrumSepolia } from 'viem/chains';
 
 import type { FacilitatorConfig, HealthResponse, SupportedChainId } from '../types/index.js';
 import { getNetworkName } from '../config/chains.js';
 
-const viemChains: Record<number, any> = {
+const viemChains: Record<number, Chain> = {
   1: mainnet,
   8453: base,
   84532: baseSepolia,

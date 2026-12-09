@@ -6,6 +6,7 @@
 
 import pinataSDK from '@pinata/sdk';
 import { AppError } from '../middleware/errorHandler.js';
+import { getErrorMessage } from '../utils/errors.js';
 
 const pinata = (process.env.PINATA_API_KEY && process.env.PINATA_SECRET_KEY)
   ? new pinataSDK(process.env.PINATA_API_KEY, process.env.PINATA_SECRET_KEY)
@@ -14,7 +15,21 @@ const pinata = (process.env.PINATA_API_KEY && process.env.PINATA_SECRET_KEY)
 interface UploadOptions {
   content: string | Buffer;
   name: string;
-  metadata?: Record<string, any>;
+  metadata?: Record<string, unknown>;
+}
+
+/** A row of Pinata's pinList response. */
+export interface PinnedFile {
+  id: string;
+  ipfs_pin_hash: string;
+  size: number;
+  user_id: string;
+  date_pinned: string;
+  date_unpinned: string | null;
+  metadata: {
+    name: string | null;
+    keyvalues: Record<string, string> | null;
+  };
 }
 
 interface UploadResult {
@@ -48,8 +63,8 @@ export async function uploadToIPFS(options: UploadOptions): Promise<UploadResult
       url: `ipfs://${cid}`,
       gateway: `https://gateway.pinata.cloud/ipfs/${cid}`
     };
-  } catch (error: any) {
-    throw new AppError(`IPFS upload failed: ${error.message}`, 500);
+  } catch (error) {
+    throw new AppError(`IPFS upload failed: ${getErrorMessage(error)}`, 500);
   }
 }
 
@@ -69,12 +84,12 @@ export async function pinFile(cid: string, name?: string): Promise<{ success: bo
       success: true,
       message: `Successfully pinned ${cid}`
     };
-  } catch (error: any) {
-    throw new AppError(`IPFS pinning failed: ${error.message}`, 500);
+  } catch (error) {
+    throw new AppError(`IPFS pinning failed: ${getErrorMessage(error)}`, 500);
   }
 }
 
-export async function getPinnedFiles(): Promise<any[]> {
+export async function getPinnedFiles(): Promise<PinnedFile[]> {
   if (!pinata) {
     throw new AppError('IPFS service not configured', 503);
   }
@@ -86,7 +101,7 @@ export async function getPinnedFiles(): Promise<any[]> {
     });
 
     return result.rows;
-  } catch (error: any) {
-    throw new AppError(`Failed to get pinned files: ${error.message}`, 500);
+  } catch (error) {
+    throw new AppError(`Failed to get pinned files: ${getErrorMessage(error)}`, 500);
   }
 }

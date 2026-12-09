@@ -6,6 +6,7 @@
 
 import { ethers } from 'ethers';
 import { AppError } from '../middleware/errorHandler.js';
+import { getErrorMessage } from '../utils/errors.js';
 
 interface FundResult {
   transactionHash: string;
@@ -73,10 +74,10 @@ export async function fundAddress(address: string, network: string): Promise<Fun
       amount: `${FUND_AMOUNT} ETH`,
       network
     };
-  } catch (error: any) {
+  } catch (error) {
     if (error instanceof AppError) {
       throw error;
     }
-    throw new AppError(`Faucet transaction failed: ${error.message}`, 500);
+    throw new AppError(`Faucet transaction failed: ${getErrorMessage(error)}`, 500);
   }
 }

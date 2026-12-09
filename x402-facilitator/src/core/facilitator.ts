@@ -2,7 +2,7 @@ import type { Hex } from 'viem';
 import { privateKeyToAccount } from 'viem/accounts';
 import { base, baseSepolia, mainnet, arbitrum, arbitrumSepolia } from 'viem/chains';
 import { createPublicClient, createWalletClient, http } from 'viem';
-import type { PublicClient, WalletClient } from 'viem';
+import type { Account, Chain, PublicClient, Transport, WalletClient } from 'viem';
 
 import type {
   Address,
@@ -51,7 +51,7 @@ function decomposeSignature(signature: Hex): { v: number; r: Hex; s: Hex } {
  * Facilitator — orchestrates payment verification and on-chain settlement.
  */
 export class Facilitator {
-  private walletClients: Map<SupportedChainId, WalletClient> = new Map();
+  private walletClients: Map<SupportedChainId, WalletClient<Transport, Chain, Account>> = new Map();
   private publicClients: Map<SupportedChainId, PublicClient> = new Map();
   private readonly address: Address;
   private inflightNonces: Set<string> = new Set();
@@ -145,7 +145,7 @@ export class Facilitator {
 
       const { v, r, s } = decomposeSignature(payment.signature);
 
-      const txHash = await (walletClient as any).writeContract({
+      const txHash = await walletClient.writeContract({
         address: payment.token,
         abi: ERC20_TRANSFER_WITH_AUTHORIZATION_ABI,
         functionName: 'transferWithAuthorization',
@@ -160,7 +160,7 @@ export class Facilitator {
           r,
           s,
         ],
-      }) as Hex;
+      });
 
       logger.info({ txHash, chainId: payment.chainId }, 'Settlement tx submitted');
 

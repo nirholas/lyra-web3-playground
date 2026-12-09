@@ -124,12 +124,12 @@ Return ONLY a JSON object with the translated strings, no explanation:`;
       return res.json({ translations: texts, fallback: true, error: 'Failed to parse translations' });
     }
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('Translation error:', error);
     return res.json({ 
       translations: req.body?.texts || {}, 
       fallback: true, 
-      error: error.message 
+      error: error instanceof Error ? error.message : 'Translation failed' 
     });
   }
 }

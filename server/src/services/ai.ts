@@ -6,6 +6,7 @@
 
 import OpenAI from 'openai';
 import { AppError } from '../middleware/errorHandler.js';
+import { getErrorMessage } from '../utils/errors.js';
 
 const openai = process.env.OPENAI_API_KEY 
   ? new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
@@ -90,8 +91,8 @@ export async function generateContract(prompt: string): Promise<{ code: string; 
       code: code.replace(/```solidity\n?/g, '').replace(/```\n?/g, '').trim(),
       explanation: 'Contract generated using AI'
     };
-  } catch (error: any) {
-    throw new AppError(`AI generation failed: ${error.message}`, 500);
+  } catch (error) {
+    throw new AppError(`AI generation failed: ${getErrorMessage(error)}`, 500);
   }
 }
 
@@ -126,8 +127,8 @@ export async function explainCode(code: string, question?: string): Promise<{ ex
     return {
       explanation: completion.choices[0]?.message?.content || 'Unable to generate explanation'
     };
-  } catch (error: any) {
-    throw new AppError(`Code explanation failed: ${error.message}`, 500);
+  } catch (error) {
+    throw new AppError(`Code explanation failed: ${getErrorMessage(error)}`, 500);
   }
 }
 
@@ -160,7 +161,7 @@ export async function generateTests(code: string, framework: string): Promise<{ 
     return {
       tests: tests.replace(/```javascript\n?/g, '').replace(/```typescript\n?/g, '').replace(/```\n?/g, '').trim()
     };
-  } catch (error: any) {
-    throw new AppError(`Test generation failed: ${error.message}`, 500);
+  } catch (error) {
+    throw new AppError(`Test generation failed: ${getErrorMessage(error)}`, 500);
   }
 }

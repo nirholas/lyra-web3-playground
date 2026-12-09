@@ -5,7 +5,9 @@
  */
 
 import solc from 'solc';
+import type { InterfaceAbi } from 'ethers';
 import { AppError } from '../middleware/errorHandler.js';
+import { getErrorMessage } from '../utils/errors.js';
 
 interface CompileOptions {
   code: string;
@@ -15,7 +17,7 @@ interface CompileOptions {
 
 interface CompileResult {
   bytecode: string;
-  abi: any[];
+  abi: InterfaceAbi;
   errors?: string[];
   warnings?: string[];
 }
@@ -80,11 +82,11 @@ export async function compileContract(options: CompileOptions): Promise<CompileR
       abi: contract.abi,
       warnings: warnings.length > 0 ? warnings : undefined
     };
-  } catch (error: any) {
+  } catch (error) {
     if (error instanceof AppError) {
       throw error;
     }
-    throw new AppError(`Compilation error: ${error.message}`, 500);
+    throw new AppError(`Compilation error: ${getErrorMessage(error)}`, 500);
   }
 }
 

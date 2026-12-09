@@ -5,6 +5,7 @@
  */
 
 import { Router, type Request, type Response } from 'express';
+import { getErrorMessage } from '../utils/errors.js';
 
 const router = Router();
 
@@ -128,13 +129,13 @@ Return ONLY a JSON object with the translated strings, no explanation:`;
       return res.json({ translations: texts, fallback: true, error: 'Failed to parse translations' });
     }
 
-  } catch (error: any) {
+  } catch (error) {
     console.error('Translation error:', error);
     // Return original texts on error (graceful degradation)
     return res.json({ 
       translations: req.body.texts || {}, 
       fallback: true, 
-      error: error.message 
+      error: getErrorMessage(error) 
     });
   }
 });

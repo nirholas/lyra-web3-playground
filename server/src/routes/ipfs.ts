@@ -32,7 +32,7 @@ router.post('/upload', strictRateLimiter, async (req, res, next) => {
       success: true,
       data: result
     });
-  } catch (error: any) {
+  } catch (error) {
     next(error);
   }
 });
@@ -55,7 +55,7 @@ router.post('/pin', strictRateLimiter, async (req, res, next) => {
       success: true,
       data: result
     });
-  } catch (error: any) {
+  } catch (error) {
     next(error);
   }
 });
