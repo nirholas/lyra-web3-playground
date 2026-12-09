@@ -18,13 +18,13 @@ import { LyraLogo } from './LyraBrand';
 // LYRA AI AVATAR CONFIG
 // =============================================================================
 
-export const LYRA_AI_AVATAR = {
+const LYRA_AI_AVATAR = {
   emoji: '🎵',
   title: 'Lyra AI',
   bgColor: 'bg-indigo-500',
 };
 
-export const USER_AVATAR = {
+const USER_AVATAR = {
   emoji: '👤',
   title: 'You',
   bgColor: 'bg-emerald-500',

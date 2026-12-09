@@ -9,7 +9,8 @@ import { X, Wallet, AlertCircle, CheckCircle } from 'lucide-react';
 import { BrowserProvider } from 'ethers';
 import { useWalletStore } from '@/stores/walletStore';
 import { truncateAddress, formatBalance } from '@/utils/helpers';
-import ConsentModal, { useConsent } from './ConsentModal';
+import ConsentModal from './ConsentModal';
+import { useConsent } from '@/hooks/useConsent';
 
 interface WalletConnectProps {
   onClose?: () => void;

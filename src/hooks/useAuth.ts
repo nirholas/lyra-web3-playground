@@ -6,7 +6,7 @@
 
 import { useMemo } from 'react';
 import { usePrivy, useWallets } from '@privy-io/react-auth';
-import { isPrivyConfigured } from '@/providers/PrivyProvider';
+import { isPrivyConfigured } from '@/providers/privyConfig';
 
 export interface UserProfile {
   id: string;

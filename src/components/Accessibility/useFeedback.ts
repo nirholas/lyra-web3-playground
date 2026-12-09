@@ -5,8 +5,8 @@
  */
 
 import { useCallback } from 'react';
-import { useAnnounce } from './LiveAnnouncer';
-import { useVisualFeedback } from './VisualFeedback';
+import { useAnnounce } from './useAnnounce';
+import { useVisualFeedback } from './useVisualFeedback';
 
 type FeedbackType = 'success' | 'error' | 'info' | 'warning';
 

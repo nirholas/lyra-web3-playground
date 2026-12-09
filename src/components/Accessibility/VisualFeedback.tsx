@@ -4,35 +4,16 @@
  * 💫 Visual cues for everyone to see 👁️
  */
 
-import { useState, createContext, useContext, type ReactNode, useCallback } from 'react';
+import { useState, type ReactNode, useCallback } from 'react';
 import { CheckCircle, AlertCircle, Info, AlertTriangle, X } from 'lucide-react';
 import { cn } from '@/utils/helpers';
-
-type ToastType = 'success' | 'error' | 'info' | 'warning';
+import { VisualFeedbackContext, type ToastType } from './visualFeedbackContext';
 
 interface Toast {
   id: number;
   message: string;
   type: ToastType;
   duration: number;
-}
-
-interface VisualFeedbackContextType {
-  showToast: (message: string, type?: ToastType, duration?: number) => void;
-}
-
-const VisualFeedbackContext = createContext<VisualFeedbackContextType | null>(null);
-
-/**
- * Hook to show visual toast notifications
- * Essential for deaf users who cannot hear audio cues
- */
-export function useVisualFeedback() {
-  const context = useContext(VisualFeedbackContext);
-  if (!context) {
-    return { showToast: () => {} };
-  }
-  return context;
 }
 
 const icons = {

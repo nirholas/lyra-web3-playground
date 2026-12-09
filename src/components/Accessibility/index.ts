@@ -11,10 +11,12 @@
 export { default as SkipLink } from './SkipLink';
 
 // Screen reader announcements (for blind users)
-export { LiveAnnouncerProvider, useAnnounce } from './LiveAnnouncer';
+export { LiveAnnouncerProvider } from './LiveAnnouncer';
+export { useAnnounce } from './useAnnounce';
 
 // Visual feedback (for deaf users)
-export { VisualFeedbackProvider, useVisualFeedback } from './VisualFeedback';
+export { VisualFeedbackProvider } from './VisualFeedback';
+export { useVisualFeedback } from './useVisualFeedback';
 export { useFeedback } from './useFeedback';
 
 // Icons with proper accessibility
@@ -30,18 +32,18 @@ export {
 // Motion sensitivity
 export { 
   ReducedMotionProvider, 
-  useReducedMotion, 
   Motion, 
   SafeAnimation 
 } from './ReducedMotion';
+export { useReducedMotion } from './useReducedMotion';
 
 // High contrast and low vision
 export { 
   HighContrastProvider, 
-  useHighContrast, 
   ContrastText, 
   FocusVisible 
 } from './HighContrast';
+export { useHighContrast } from './useHighContrast';
 
 // Accessible interactive elements
 export { 
@@ -65,4 +67,5 @@ export { default as ColorBlindFilters } from './ColorBlindFilters';
 export { default as ReadingGuide } from './ReadingGuide';
 export { default as DwellClick } from './DwellClick';
 export { default as SkipLinks } from './SkipLinks';
-export { AnnouncerProvider, useAnnouncer, useAnnouncePageChange } from './Announcer';
+export { AnnouncerProvider } from './Announcer';
+export { useAnnouncer, useAnnouncePageChange } from './useAnnouncer';

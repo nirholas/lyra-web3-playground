@@ -5,22 +5,8 @@
  * 💫 Provides real-time updates without interrupting focus
  */
 
-import { useEffect, useState, useRef, createContext, useContext, type ReactNode } from 'react';
-
-interface AnnouncerContextType {
-  announce: (message: string, priority?: 'polite' | 'assertive') => void;
-}
-
-const AnnouncerContext = createContext<AnnouncerContextType | null>(null);
-
-export function useAnnouncer() {
-  const context = useContext(AnnouncerContext);
-  if (!context) {
-    // Return a no-op if not within provider
-    return { announce: () => {} };
-  }
-  return context;
-}
+import { useEffect, useState, useRef, type ReactNode } from 'react';
+import { AnnouncerContext } from './announcerContext';
 
 interface AnnouncerProviderProps {
   children: ReactNode;
@@ -94,15 +80,4 @@ export function AnnouncerProvider({ children }: AnnouncerProviderProps) {
       </div>
     </AnnouncerContext.Provider>
   );
-}
-
-/**
- * Hook for announcing page transitions
- */
-export function useAnnouncePageChange(pageName: string) {
-  const { announce } = useAnnouncer();
-  
-  useEffect(() => {
-    announce(`Navigated to ${pageName}`);
-  }, [pageName, announce]);
 }

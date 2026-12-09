@@ -4,9 +4,9 @@
  * 💫 Test like you code - with passion! 🧪
  */
 
-import { type ReactElement, type ReactNode } from 'react';
+import { type ReactElement } from 'react';
 import { render, type RenderOptions, type RenderResult } from '@testing-library/react';
-import { BrowserRouter } from 'react-router-dom';
+import { AllProviders } from './AllProviders';
 import userEvent from '@testing-library/user-event';
 import { vi, it, expect, beforeEach, afterEach } from 'vitest';
 
@@ -77,21 +77,6 @@ export function mockConnectedWallet(address: string = '0x1234...abcd') {
 export function mockDisconnectedWallet() {
   mockWalletStore.address = null;
   mockWalletStore.isConnected = false;
-}
-
-/**
- * All providers wrapper for testing
- */
-interface AllProvidersProps {
-  children: ReactNode;
-}
-
-function AllProviders({ children }: AllProvidersProps) {
-  return (
-    <BrowserRouter>
-      {children}
-    </BrowserRouter>
-  );
 }
 
 /**

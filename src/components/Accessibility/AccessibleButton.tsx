@@ -7,7 +7,7 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Loader2, type LucideIcon } from 'lucide-react';
 import { cn } from '@/utils/helpers';
-import { useAnnounce } from './LiveAnnouncer';
+import { useAnnounce } from './useAnnounce';
 
 interface AccessibleButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Button content */

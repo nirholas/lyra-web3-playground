@@ -20,7 +20,7 @@ import {
   ExternalLink
 } from 'lucide-react';
 import { cn, truncateAddress } from '@/utils/helpers';
-import { isPrivyConfigured } from '@/providers/PrivyProvider';
+import { isPrivyConfigured } from '@/providers/privyConfig';
 import { useAuth } from '@/hooks/useAuth';
 
 export default function UserButton() {

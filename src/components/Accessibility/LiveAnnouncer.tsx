@@ -4,33 +4,8 @@
  * 💫 Everyone deserves access to technology 🌍
  */
 
-import { useState, createContext, useContext, type ReactNode, useCallback } from 'react';
-
-interface Announcement {
-  message: string;
-  priority: 'polite' | 'assertive';
-  id: number;
-}
-
-interface LiveAnnouncerContextType {
-  announce: (message: string, priority?: 'polite' | 'assertive') => void;
-}
-
-const LiveAnnouncerContext = createContext<LiveAnnouncerContextType | null>(null);
-
-/**
- * Hook to announce messages to screen readers
- * Use 'polite' for non-urgent updates (default)
- * Use 'assertive' for important/urgent announcements
- */
-export function useAnnounce() {
-  const context = useContext(LiveAnnouncerContext);
-  if (!context) {
-    // Return a no-op function if used outside provider
-    return { announce: () => {} };
-  }
-  return context;
-}
+import { useState, type ReactNode, useCallback } from 'react';
+import { LiveAnnouncerContext } from './liveAnnouncerContext';
 
 interface LiveAnnouncerProviderProps {
   children: ReactNode;
