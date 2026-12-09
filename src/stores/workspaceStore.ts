@@ -229,7 +229,7 @@ export const useWorkspaceStore = create<WorkspaceState>()(
           }));
           
           return workspace.id;
-        } catch (error) {
+        } catch {
           throw new Error('Invalid workspace data');
         }
       }

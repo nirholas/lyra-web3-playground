@@ -63,14 +63,6 @@ interface SandboxFile {
   isEntry?: boolean;
 }
 
-interface SandboxFolder {
-  id: string;
-  name: string;
-  files: SandboxFile[];
-  folders: SandboxFolder[];
-  isOpen?: boolean;
-}
-
 interface ConsoleMessage {
   id: string;
   type: 'log' | 'warn' | 'error' | 'info' | 'clear';
@@ -1729,8 +1721,8 @@ export default function WebSandbox({
                       onClick={() => {
                         setSettings(prev => ({
                           ...prev,
-                          [key]: getValue 
-                            ? setValue!(!getValue(prev[key as keyof EditorSettings] as string))
+                          [key]: getValue && setValue
+                            ? setValue(!getValue(prev[key as keyof EditorSettings] as string))
                             : !prev[key as keyof EditorSettings]
                         }));
                       }}
@@ -1766,12 +1758,9 @@ export default function WebSandbox({
         onClose={() => setShowShareModal(false)}
         projectData={{
           title: 'Web Project',
-          description: '',
+          description: description ?? '',
           files: files.map(f => ({ filename: f.name, content: f.content })),
           category: 'sandbox'
-        }}
-        onShare={(url) => {
-          console.log('Shared at:', url);
         }}
       />
       

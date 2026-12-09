@@ -109,9 +109,29 @@ export default function FullStackPlayground({
     setTimeout(() => setCopied(null), 2000);
   };
 
-  // Simulate contract deployment
+  // Deploy through the host's onDeploy handler when provided, otherwise simulate
   const handleDeploy = async () => {
     setIsDeploying(true);
+
+    if (onDeploy) {
+      log('info', '🚀 Deploying smart contract...');
+      try {
+        const result = await onDeploy();
+        if (result.success) {
+          setContractAddress(result.address);
+          log('success', `✓ Contract deployed at ${result.address.slice(0, 10)}...${result.address.slice(-8)}`);
+          log('info', '🎉 Ready to interact!');
+        } else {
+          log('error', '✗ Deployment was not successful');
+        }
+      } catch (err) {
+        log('error', `✗ Deployment failed: ${err instanceof Error ? err.message : String(err)}`);
+      } finally {
+        setIsDeploying(false);
+      }
+      return;
+    }
+
     log('info', '🚀 Compiling smart contract...');
     
     await new Promise(r => setTimeout(r, 800));

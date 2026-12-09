@@ -40,10 +40,8 @@ interface Bridge {
 }
 
 export default function CrossChainDreamWeaver({
-  code,
   onLog
 }: {
-  code: string;
   onLog: (type: 'info' | 'success' | 'error' | 'warning', message: string) => void;
 }) {
   const [selectedChains, setSelectedChains] = useState<number[]>([1]);

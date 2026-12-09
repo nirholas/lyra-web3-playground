@@ -358,7 +358,7 @@ export default function UnifiedSandbox({
     log('log', `  Gas: ${compilationResult.gasEstimate}`);
   };
   
-  const callFunction = async (contractId: string, func: any, isWrite: boolean) => {
+  const callFunction = async (contractId: string, func: any) => {
     const inputs = functionInputs[contractId]?.[func.name] || {};
     const args = func.inputs.map((i: any) => inputs[i.name] || '');
     
@@ -624,7 +624,7 @@ export default function UnifiedSandbox({
                               />
                             ))}
                             <button
-                              onClick={() => callFunction(c.id, func, !isView)}
+                              onClick={() => callFunction(c.id, func)}
                               className={cn(
                                 "w-full flex items-center justify-between px-2 py-1.5 rounded text-xs font-medium",
                                 isView

@@ -123,7 +123,6 @@ export default function CrossChainDreamWeaverPage() {
           {/* Cross-Chain Panel */}
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
             <CrossChainDreamWeaver 
-              code={code}
               onLog={handleLog}
             />
           </div>

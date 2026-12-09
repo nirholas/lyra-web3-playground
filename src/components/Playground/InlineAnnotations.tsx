@@ -19,13 +19,11 @@ export interface CodeAnnotation {
 interface InlineAnnotationsProps {
   annotations: CodeAnnotation[];
   lineHeight?: number;
-  codeLines: string[];
 }
 
 export default function InlineAnnotations({
   annotations,
-  lineHeight = 19,
-  codeLines
+  lineHeight = 19
 }: InlineAnnotationsProps) {
   const [expandedAnnotations, setExpandedAnnotations] = useState<Set<number>>(new Set());
 

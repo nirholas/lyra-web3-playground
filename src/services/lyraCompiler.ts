@@ -185,8 +185,9 @@ export class LyraCompiler {
    */
   private async resolveImport(path: string): Promise<string> {
     // Check cache
-    if (importCache.has(path)) {
-      return importCache.get(path)!;
+    const cached = importCache.get(path);
+    if (cached !== undefined) {
+      return cached;
     }
 
     this.log(`Resolving import: ${path}`);
@@ -262,7 +263,7 @@ export class LyraCompiler {
         // Recursively resolve nested imports
         await this.resolveAllImports(content, sources, resolved);
       } catch (error) {
-        console.warn(`Could not resolve import: ${importPath}`);
+        console.warn(`Could not resolve import: ${importPath}`, error);
       }
     }
   }

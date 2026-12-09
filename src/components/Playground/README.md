@@ -207,7 +207,6 @@ Code explanations with line-specific annotations.
     }
   ]}
   lineHeight={19}
-  codeLines={code.split('\n')}
 />
 
 // Panel (sidebar list)

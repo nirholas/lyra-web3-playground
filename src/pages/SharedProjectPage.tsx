@@ -138,8 +138,9 @@ export default function SharedProjectPage() {
     setSubmittingComment(true);
     const result = await addComment(project.id, commentText.trim(), address);
     
-    if (result.data) {
-      setComments(prev => [result.data!, ...prev]);
+    const newComment = result.data;
+    if (newComment) {
+      setComments(prev => [newComment, ...prev]);
       setCommentText('');
     }
     

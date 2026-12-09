@@ -39,20 +39,9 @@ interface CodeChallenge {
   hints: string[];
 }
 
-interface LiveEdit {
-  participantId: string;
-  line: number;
-  change: string;
-  timestamp: number;
-}
-
 export default function CollaborativeArena({
-  code,
-  onCodeChange,
   onLog
 }: {
-  code: string;
-  onCodeChange: (code: string) => void;
   onLog: (type: 'info' | 'success' | 'error' | 'warning', message: string) => void;
 }) {
   const [participants, setParticipants] = useState<Participant[]>([

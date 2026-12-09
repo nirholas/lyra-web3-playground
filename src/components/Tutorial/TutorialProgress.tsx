@@ -109,25 +109,21 @@ export function TutorialProgressWidget({
             icon={<CheckCircle className="w-5 h-5 text-green-500" />}
             value={stats.totalCompleted.toString()}
             label="Completed"
-            color="green"
           />
           <StatCard
             icon={<Flame className="w-5 h-5 text-orange-500" />}
             value={`${stats.currentStreak}`}
             label="Day Streak"
-            color="orange"
           />
           <StatCard
             icon={<Clock className="w-5 h-5 text-blue-500" />}
             value={stats.totalTimeSpent}
             label="Time Spent"
-            color="blue"
           />
           <StatCard
             icon={<Bookmark className="w-5 h-5 text-purple-500" />}
             value={stats.totalBookmarked.toString()}
             label="Bookmarked"
-            color="purple"
           />
         </div>
 
@@ -154,13 +150,11 @@ export function TutorialProgressWidget({
 function StatCard({ 
   icon, 
   value, 
-  label, 
-  color 
+  label
 }: { 
   icon: React.ReactNode; 
   value: string; 
-  label: string; 
-  color: string;
+  label: string;
 }) {
   return (
     <div className="p-3 rounded-lg bg-gray-50 dark:bg-gray-700/50 text-center">

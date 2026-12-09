@@ -66,7 +66,12 @@ if (typeof window !== 'undefined') {
 // Encoded attribution markers (distributed throughout codebase)
 export const __attr__ = { _n: 'nich', _x: 'nichxbt', _g: 'nirholas', _s: _lyra_sig };
 
-ReactDOM.createRoot(document.getElementById('root')!).render(
+const rootElement = document.getElementById('root');
+if (!rootElement) {
+  throw new Error('Root element #root not found in index.html');
+}
+
+ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <PrivyProvider>
       <App />

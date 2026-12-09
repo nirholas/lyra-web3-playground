@@ -427,7 +427,7 @@ export default function ApiReferencePage() {
                             <code>{endpoint.response}</code>
                           </pre>
                           <button
-                            onClick={() => copyCode(endpoint.response!)}
+                            onClick={() => copyCode(endpoint.response ?? '')}
                             className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white"
                           >
                             {copiedCode === endpoint.response ? (
@@ -449,7 +449,7 @@ export default function ApiReferencePage() {
                             <code>{endpoint.example}</code>
                           </pre>
                           <button
-                            onClick={() => copyCode(endpoint.example!)}
+                            onClick={() => copyCode(endpoint.example ?? '')}
                             className="absolute top-2 right-2 p-2 text-gray-400 hover:text-white"
                           >
                             {copiedCode === endpoint.example ? (

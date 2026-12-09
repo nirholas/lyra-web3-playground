@@ -321,7 +321,7 @@ export default function InteractiveSandbox() {
     try {
       await navigator.clipboard.writeText(shareUrl);
       addLog('success', 'Share link copied to clipboard!');
-    } catch (error) {
+    } catch {
       addLog('error', 'Failed to copy share link');
     }
   };
@@ -748,8 +748,6 @@ export default function InteractiveSandbox() {
             )}
             {activePanel === 'arena' && innovationMode && activeFile && (
               <CollaborativeArena
-                code={activeFile.content}
-                onCodeChange={(code) => handleEditorChange(code)}
                 onLog={addLog}
               />
             )}
@@ -761,7 +759,6 @@ export default function InteractiveSandbox() {
             )}
             {activePanel === 'crosschain' && innovationMode && activeFile && (
               <CrossChainDreamWeaver
-                code={activeFile.content}
                 onLog={addLog}
               />
             )}

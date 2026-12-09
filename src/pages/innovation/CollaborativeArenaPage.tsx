@@ -99,8 +99,6 @@ export default function CollaborativeArenaPage() {
           {/* Arena Panel */}
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
             <CollaborativeArena 
-              code={code}
-              onCodeChange={setCode}
               onLog={handleLog}
             />
           </div>

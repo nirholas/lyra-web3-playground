@@ -84,13 +84,24 @@ export const printWatermark = (): void => {
     copyright: 'color: #9CA3AF; font-size: 11px;',
   };
 
-  console.log('%c⚡ Lyra Web3 Playground', styles.header);
-  console.log(`%c✨ Built by ${attr.author}`, styles.subheader);
-  console.log(`%c🐦 ${attr.handle}`, styles.link);
-  console.log(`%c🐙 ${attr.github}`, styles.link);
-  console.log(`%c🌐 ${attr.website}`, styles.link);
-  console.log(`%c${attr.copyright} - ${attr.license} License`, styles.copyright);
-  console.log('%c─'.repeat(50), 'color: #374151;');
+  console.warn(
+    [
+      '%c⚡ Lyra Web3 Playground',
+      `%c✨ Built by ${attr.author}`,
+      `%c🐦 ${attr.handle}`,
+      `%c🐙 ${attr.github}`,
+      `%c🌐 ${attr.website}`,
+      `%c${attr.copyright} - ${attr.license} License`,
+      '%c' + '─'.repeat(50),
+    ].join('\n'),
+    styles.header,
+    styles.subheader,
+    styles.link,
+    styles.link,
+    styles.link,
+    styles.copyright,
+    'color: #374151;'
+  );
 };
 
 // DOM watermark injection
