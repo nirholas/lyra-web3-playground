@@ -16,14 +16,14 @@ interface StakingPool {
   totalStaked: number;
 }
 
-export default function StakingExample() {
-  const pools: StakingPool[] = [
-    { id: '1', name: 'Flexible Staking', apy: 5.5, minStake: 0.1, lockPeriod: 0, totalStaked: 1250000 },
-    { id: '2', name: '30-Day Lock', apy: 12.5, minStake: 1, lockPeriod: 30, totalStaked: 850000 },
-    { id: '3', name: '90-Day Lock', apy: 18.8, minStake: 5, lockPeriod: 90, totalStaked: 2100000 },
-    { id: '4', name: '365-Day Lock', apy: 25.0, minStake: 10, lockPeriod: 365, totalStaked: 3500000 },
-  ];
+const pools: StakingPool[] = [
+  { id: '1', name: 'Flexible Staking', apy: 5.5, minStake: 0.1, lockPeriod: 0, totalStaked: 1250000 },
+  { id: '2', name: '30-Day Lock', apy: 12.5, minStake: 1, lockPeriod: 30, totalStaked: 850000 },
+  { id: '3', name: '90-Day Lock', apy: 18.8, minStake: 5, lockPeriod: 90, totalStaked: 2100000 },
+  { id: '4', name: '365-Day Lock', apy: 25.0, minStake: 10, lockPeriod: 365, totalStaked: 3500000 },
+];
 
+export default function StakingExample() {
   const [stakeAmount, setStakeAmount] = useState('');
   const [selectedPool, setSelectedPool] = useState('');
   const [stakedPositions, setStakedPositions] = useState<{ [key: string]: { amount: number; timestamp: number; rewards: number } }>({});
@@ -50,7 +50,7 @@ export default function StakingExample() {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [pools]);
+  }, []);
 
   const handleStake = () => {
     if (!selectedPool || !stakeAmount || parseFloat(stakeAmount) <= 0) return;

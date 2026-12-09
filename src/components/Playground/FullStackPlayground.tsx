@@ -4,7 +4,7 @@
  * 💫 Small steps lead to big achievements 🏔️
  */
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useEffectEvent } from 'react';
 import Editor from '@monaco-editor/react';
 import {
   Play,
@@ -179,8 +179,9 @@ export default function FullStackPlayground({
   };
 
   // Update live preview
+  const refreshPreview = useEffectEvent(() => updatePreview());
   useEffect(() => {
-    updatePreview();
+    refreshPreview();
   }, [files, contractState, contractAddress]);
 
   const updatePreview = () => {

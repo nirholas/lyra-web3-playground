@@ -4,7 +4,7 @@
  * 💫 Embrace the bugs, they make you stronger 🦋
  */
 
-import { useState, useEffect, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo, useEffectEvent } from 'react';
 import { LiveProvider, LivePreview as ReactLivePreview, LiveError } from 'react-live';
 import { RefreshCw, ExternalLink, Smartphone, Monitor, Tablet, AlertCircle, Play, Loader } from 'lucide-react';
 
@@ -101,9 +101,10 @@ export default function UniversalLivePreview({
   const previewType = getPreviewType();
 
   // Update HTML/JS/CSS preview
+  const refreshHtmlPreview = useEffectEvent(() => updateHtmlPreview());
   useEffect(() => {
     if (previewType === 'html') {
-      updateHtmlPreview();
+      refreshHtmlPreview();
     }
   }, [htmlTab?.code, cssTab?.code, jsTab?.code, previewType]);
 

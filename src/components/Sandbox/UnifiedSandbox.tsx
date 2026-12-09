@@ -4,7 +4,7 @@
  * 💫 Your dedication inspires others 🌠
  */
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef, useEffectEvent } from 'react';
 import Editor from '@monaco-editor/react';
 import { useThemeStore } from '@/stores/themeStore';
 import {
@@ -427,9 +427,10 @@ export default function UnifiedSandbox({
   // EFFECTS
   // ---------------------------------------------------------------------------
   
+  const refreshPreview = useEffectEvent(() => runPreview());
   useEffect(() => {
     if (activeTab === 'preview') {
-      runPreview();
+      refreshPreview();
     }
   }, [activeTab, frontend]);
   

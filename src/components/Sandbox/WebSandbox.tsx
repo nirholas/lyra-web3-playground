@@ -4,7 +4,7 @@
  * 💫 Making the digital world a better place 🌐
  */
 
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback, useEffectEvent } from 'react';
 import { Link } from 'react-router-dom';
 import Editor, { type OnMount } from '@monaco-editor/react';
 import { useThemeStore } from '@/stores/themeStore';
@@ -816,22 +816,6 @@ export default function WebSandbox({
     return FILE_ICONS[language] || FILE_ICONS.default;
   };
   
-  const updateFile = useCallback((fileId: string, content: string) => {
-    setFiles(prev => prev.map(f => 
-      f.id === fileId ? { ...f, content } : f
-    ));
-    
-    // Auto-run after debounce
-    if (autoRun) {
-      if (runTimeoutRef.current) {
-        clearTimeout(runTimeoutRef.current);
-      }
-      runTimeoutRef.current = setTimeout(() => {
-        runCode();
-      }, 500);
-    }
-  }, [autoRun]);
-  
   const runCode = useCallback(() => {
     setIsRunning(true);
     setConsoleMessages([]);
@@ -936,6 +920,28 @@ export default function WebSandbox({
     
     setTimeout(() => setIsRunning(false), 100);
   }, [files]);
+  
+  // The debounced auto-run fires after later edits have re-rendered, so it must call the latest runCode
+  const runCodeRef = useRef(runCode);
+  useEffect(() => {
+    runCodeRef.current = runCode;
+  }, [runCode]);
+
+  const updateFile = useCallback((fileId: string, content: string) => {
+    setFiles(prev => prev.map(f => 
+      f.id === fileId ? { ...f, content } : f
+    ));
+    
+    // Auto-run after debounce
+    if (autoRun) {
+      if (runTimeoutRef.current) {
+        clearTimeout(runTimeoutRef.current);
+      }
+      runTimeoutRef.current = setTimeout(() => {
+        runCodeRef.current();
+      }, 500);
+    }
+  }, [autoRun]);
   
   const addConsoleMessage = useCallback((type: ConsoleMessage['type'], content: string) => {
     setConsoleMessages(prev => {
@@ -1132,8 +1138,11 @@ export default function WebSandbox({
   }, [addConsoleMessage]);
   
   // Initial run
-  useEffect(() => {
+  const runInitially = useEffectEvent(() => {
     runCode();
+  });
+  useEffect(() => {
+    runInitially();
   }, []);
   
   // Update theme when app theme changes

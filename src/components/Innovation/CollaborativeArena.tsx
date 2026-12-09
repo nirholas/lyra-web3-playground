@@ -4,7 +4,7 @@
  * 💫 Every semicolon has a purpose 😊
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useEffectEvent } from 'react';
 import {
   Users,
   MessageSquare,
@@ -215,12 +215,13 @@ export default function CollaborativeArena({
   };
 
   // Timer
+  const expireChallenge = useEffectEvent(() => endChallenge(false));
   useEffect(() => {
     if (timeRemaining !== null && timeRemaining > 0) {
       const timer = setTimeout(() => setTimeRemaining(timeRemaining - 1), 1000);
       return () => clearTimeout(timer);
     } else if (timeRemaining === 0) {
-      endChallenge(false);
+      expireChallenge();
     }
   }, [timeRemaining]);
 

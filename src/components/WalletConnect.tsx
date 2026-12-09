@@ -4,7 +4,7 @@
  * 💫 Keep calm and code on 🧘
  */
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { X, Wallet, AlertCircle, CheckCircle } from 'lucide-react';
 import { BrowserProvider } from 'ethers';
 import { useWalletStore } from '@/stores/walletStore';
@@ -24,11 +24,25 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
   const [error, setError] = useState<string | null>(null);
   const [showConsent, setShowConsent] = useState(false);
 
+  const fetchBalance = useCallback(async () => {
+    if (!address || !window.ethereum) return;
+
+    try {
+      const provider = new BrowserProvider(window.ethereum);
+      const balance = await provider.getBalance(address);
+      setWallet({
+        balance: formatBalance(Number(balance) / 1e18),
+      });
+    } catch (err) {
+      console.error('Failed to fetch balance:', err);
+    }
+  }, [address, setWallet]);
+
   useEffect(() => {
     if (isConnected && address) {
       fetchBalance();
     }
-  }, [isConnected, address]);
+  }, [isConnected, address, fetchBalance]);
 
   const connectMetaMask = async () => {
     // Check consent first
@@ -83,20 +97,6 @@ export default function WalletConnect({ onClose, onConnect }: WalletConnectProps
       setError(err.message || 'Failed to connect wallet');
     } finally {
       setIsConnecting(false);
-    }
-  };
-
-  const fetchBalance = async () => {
-    if (!address || !window.ethereum) return;
-
-    try {
-      const provider = new BrowserProvider(window.ethereum);
-      const balance = await provider.getBalance(address);
-      setWallet({
-        balance: formatBalance(Number(balance) / 1e18),
-      });
-    } catch (err) {
-      console.error('Failed to fetch balance:', err);
     }
   };
 

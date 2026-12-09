@@ -4,7 +4,7 @@
  * 💫 The future is being built right here 🏗️
  */
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useEffectEvent } from 'react';
 import {
   Brain,
   Sparkles,
@@ -70,11 +70,12 @@ export default function AICodeWhisperer({
     "🌊 Simulating edge cases..."
   ];
 
-  // Real-time AI Analysis
+  // Real-time AI Analysis (reads the latest autoFix/onLog without restarting the debounce)
+  const runAnalysis = useEffectEvent((contractCode: string) => analyzeCode(contractCode));
   useEffect(() => {
     if (predictiveMode && code) {
       analysisInterval.current = setTimeout(() => {
-        analyzeCode(code);
+        runAnalysis(code);
       }, 1000); // Debounce
     }
 

@@ -4,7 +4,7 @@
  * 💫 Async operations, handled with grace ⚡
  */
 
-import { useState, useCallback, useRef, useEffect } from 'react';
+import { useState, useCallback, useRef, useEffect, useEffectEvent } from 'react';
 
 /**
  * State for async operations
@@ -158,13 +158,16 @@ export function useAsync<T, Args extends unknown[] = []>(
     setState(prev => ({ ...prev, data }));
   }, []);
 
-  // Execute immediately if specified
-  useEffect(() => {
+  // Execute immediately if specified. The effect event always calls the latest
+  // execute while the effect itself only runs on mount.
+  const runImmediately = useEffectEvent(() => {
     if (immediate) {
       execute(...([] as unknown as Args));
     }
-    // Only run on mount
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  });
+
+  useEffect(() => {
+    runImmediately();
   }, []);
 
   return {
@@ -186,6 +189,7 @@ export function useDebouncedAsync<T, Args extends unknown[] = []>(
 ): UseAsyncReturn<T, Args> {
   const timeoutRef = useRef<ReturnType<typeof setTimeout>>(null);
   const asyncHook = useAsync(asyncFunction, options);
+  const { execute } = asyncHook;
 
   const debouncedExecute = useCallback(
     (...args: Args) => {
@@ -195,12 +199,12 @@ export function useDebouncedAsync<T, Args extends unknown[] = []>(
 
       return new Promise<T | undefined>((resolve) => {
         timeoutRef.current = setTimeout(async () => {
-          const result = await asyncHook.execute(...args);
+          const result = await execute(...args);
           resolve(result);
         }, delay);
       });
     },
-    [asyncHook.execute, delay]
+    [execute, delay]
   );
 
   // Cleanup timeout on unmount
@@ -230,6 +234,12 @@ export function usePollingAsync<T>(
   const asyncHook = useAsync(asyncFunction, asyncOptions);
   const intervalRef = useRef<ReturnType<typeof setInterval>>(null);
 
+  // Always runs the latest execute without making the polling effect depend on
+  // its identity (which changes whenever the caller's callbacks change).
+  const poll = useEffectEvent(() => {
+    asyncHook.execute();
+  });
+
   useEffect(() => {
     if (!enabled) {
       if (intervalRef.current) {
@@ -239,11 +249,11 @@ export function usePollingAsync<T>(
     }
 
     // Initial fetch
-    asyncHook.execute();
+    poll();
 
     // Set up polling
     intervalRef.current = setInterval(() => {
-      asyncHook.execute();
+      poll();
     }, interval);
 
     return () => {
@@ -251,7 +261,7 @@ export function usePollingAsync<T>(
         clearInterval(intervalRef.current);
       }
     };
-  }, [enabled, interval]); // Intentionally not including execute to avoid infinite loop
+  }, [enabled, interval]);
 
   return asyncHook;
 }

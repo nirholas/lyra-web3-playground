@@ -4,7 +4,7 @@
  * 💫 Trust the process, enjoy the journey 🎢
  */
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useEffectEvent } from 'react';
 import { RefreshCw, ExternalLink, Smartphone, Monitor, Tablet, AlertCircle } from 'lucide-react';
 
 interface LivePreviewProps {
@@ -36,8 +36,9 @@ export default function LivePreview({
     full: { width: '100%', label: 'Full', icon: <Monitor className="w-4 h-4" /> }
   };
 
+  const refreshPreview = useEffectEvent(() => updatePreview());
   useEffect(() => {
-    updatePreview();
+    refreshPreview();
   }, [html, css, javascript]);
 
   const updatePreview = () => {

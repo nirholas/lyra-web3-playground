@@ -8,7 +8,7 @@
  * React hooks for consuming market data from CoinGecko and DeFiLlama
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   marketData,
   type TokenPrice,
@@ -60,11 +60,20 @@ export function useTopCoins(limit: number = 50): UseQueryResult<TokenPrice[]> {
   return { data, loading, error, refetch: fetch };
 }
 
+/**
+ * Returns an array with a stable identity for as long as its contents are the
+ * same, so callers can pass inline array literals without re-triggering effects.
+ */
+function useStableList(items: string[]): string[] {
+  const key = items.join(',');
+  return useMemo(() => (key === '' ? [] : key.split(',')), [key]);
+}
+
 // ============================================================
 // PRICES HOOK
 // ============================================================
 
-export function usePrices(coinIds: string[]): UseQueryResult<Record<string, {
+export function usePrices(coinIdsInput: string[]): UseQueryResult<Record<string, {
   usd: number;
   usd_market_cap: number;
   usd_24h_vol: number;
@@ -78,6 +87,7 @@ export function usePrices(coinIds: string[]): UseQueryResult<Record<string, {
   }> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
+  const coinIds = useStableList(coinIdsInput);
 
   const fetch = useCallback(async () => {
     if (coinIds.length === 0) {
@@ -95,7 +105,7 @@ export function usePrices(coinIds: string[]): UseQueryResult<Record<string, {
     } finally {
       setLoading(false);
     }
-  }, [coinIds.join(',')]);
+  }, [coinIds]);
 
   useEffect(() => {
     fetch();
@@ -369,7 +379,7 @@ export function useMarketOverview(): UseQueryResult<{
 // ============================================================
 
 export function useLivePrices(
-  coinIds: string[],
+  coinIdsInput: string[],
   refreshInterval: number = 30000 // 30 seconds
 ): UseQueryResult<Record<string, {
   usd: number;
@@ -385,6 +395,7 @@ export function useLivePrices(
   }> | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
+  const coinIds = useStableList(coinIdsInput);
 
   const fetch = useCallback(async () => {
     if (coinIds.length === 0) {
@@ -401,7 +412,7 @@ export function useLivePrices(
       setError(e instanceof Error ? e : new Error('Failed to fetch prices'));
       setLoading(false);
     }
-  }, [coinIds.join(',')]);
+  }, [coinIds]);
 
   useEffect(() => {
     fetch();

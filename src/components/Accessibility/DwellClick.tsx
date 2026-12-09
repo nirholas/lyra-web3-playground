@@ -16,6 +16,20 @@ export default function DwellClick() {
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef<number>(0);
   const animationRef = useRef<number>(0);
+  const dwellElementRef = useRef<HTMLElement | null>(null);
+
+  const cancelDwell = useCallback(() => {
+    dwellElementRef.current?.removeAttribute('data-dwell-active');
+    dwellElementRef.current = null;
+    setDwellElement(null);
+    setProgress(0);
+    if (animationRef.current) {
+      cancelAnimationFrame(animationRef.current);
+    }
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+  }, []);
 
   const startDwell = useCallback((element: HTMLElement, x: number, y: number) => {
     if (!settings.dwellClick) return;
@@ -39,6 +53,7 @@ export default function DwellClick() {
       return;
     }
 
+    dwellElementRef.current = element;
     setDwellElement(element);
     setPosition({ x, y });
     startTimeRef.current = Date.now();
@@ -61,21 +76,7 @@ export default function DwellClick() {
     };
 
     animationRef.current = requestAnimationFrame(animate);
-  }, [settings.dwellClick, settings.dwellTime]);
-
-  const cancelDwell = useCallback(() => {
-    if (dwellElement) {
-      dwellElement.removeAttribute('data-dwell-active');
-    }
-    setDwellElement(null);
-    setProgress(0);
-    if (animationRef.current) {
-      cancelAnimationFrame(animationRef.current);
-    }
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-    }
-  }, [dwellElement]);
+  }, [settings.dwellClick, settings.dwellTime, cancelDwell]);
 
   useEffect(() => {
     if (!settings.dwellClick) {

@@ -17,17 +17,17 @@ interface Pool {
   rewardToken: string;
 }
 
+const pools: Pool[] = [
+  { id: 'eth-usdc', name: 'ETH-USDC', token0: 'ETH', token1: 'USDC', apy: 45.5, tvl: 12500000, rewardToken: 'FARM' },
+  { id: 'eth-dai', name: 'ETH-DAI', token0: 'ETH', token1: 'DAI', apy: 38.2, tvl: 8900000, rewardToken: 'FARM' },
+  { id: 'wbtc-eth', name: 'WBTC-ETH', token0: 'WBTC', token1: 'ETH', apy: 52.3, tvl: 15200000, rewardToken: 'FARM' },
+  { id: 'usdc-dai', name: 'USDC-DAI', token0: 'USDC', token1: 'DAI', apy: 18.7, tvl: 22300000, rewardToken: 'FARM' },
+];
+
 export default function YieldFarmingExample() {
   const [selectedPool, setSelectedPool] = useState<string>('');
   const [stakeAmount, setStakeAmount] = useState('');
   const [stakedPositions, setStakedPositions] = useState<{ [key: string]: { amount: number; timestamp: number; rewards: number } }>({});
-
-  const pools: Pool[] = [
-    { id: 'eth-usdc', name: 'ETH-USDC', token0: 'ETH', token1: 'USDC', apy: 45.5, tvl: 12500000, rewardToken: 'FARM' },
-    { id: 'eth-dai', name: 'ETH-DAI', token0: 'ETH', token1: 'DAI', apy: 38.2, tvl: 8900000, rewardToken: 'FARM' },
-    { id: 'wbtc-eth', name: 'WBTC-ETH', token0: 'WBTC', token1: 'ETH', apy: 52.3, tvl: 15200000, rewardToken: 'FARM' },
-    { id: 'usdc-dai', name: 'USDC-DAI', token0: 'USDC', token1: 'DAI', apy: 18.7, tvl: 22300000, rewardToken: 'FARM' },
-  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -51,7 +51,7 @@ export default function YieldFarmingExample() {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [pools]);
+  }, []);
 
   const handleStake = () => {
     if (!selectedPool || !stakeAmount || parseFloat(stakeAmount) <= 0) return;

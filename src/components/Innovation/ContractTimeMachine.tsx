@@ -4,7 +4,7 @@
  * 💫 The journey of a thousand apps begins with a single line 🛤️
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useEffectEvent } from 'react';
 import {
   History,
   Clock,
@@ -59,10 +59,11 @@ export default function ContractTimeMachine({
   const [autoSave, setAutoSave] = useState(true);
 
   // Auto-save snapshots
+  const autoSnapshot = useEffectEvent(() => createSnapshot('auto'));
   useEffect(() => {
     if (autoSave && currentCode) {
       const saveTimeout = setTimeout(() => {
-        createSnapshot('auto');
+        autoSnapshot();
       }, 5000); // Auto-save every 5 seconds
 
       return () => clearTimeout(saveTimeout);

@@ -1,7 +1,7 @@
 /**
  * SharedProjectPage.tsx - View a shared project with full details
  */
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useEffectEvent } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import Editor from '@monaco-editor/react';
 import {
@@ -60,10 +60,11 @@ export default function SharedProjectPage() {
   const [copied, setCopied] = useState(false);
   const [forking, setForking] = useState(false);
 
-  // Load project
+  // Load project (only a new token reloads; wallet changes are handled separately)
+  const loadCurrentProject = useEffectEvent(() => loadProject());
   useEffect(() => {
     if (token) {
-      loadProject();
+      loadCurrentProject();
     }
   }, [token]);
 

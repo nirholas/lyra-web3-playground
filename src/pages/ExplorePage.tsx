@@ -7,7 +7,7 @@
 /**
  * ExplorePage.tsx - Discover shared projects, templates, and tutorials
  */
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useSEO } from '@/hooks/useSEO';
 import {
@@ -72,11 +72,7 @@ export default function ExplorePage() {
   const [page, setPage] = useState(1);
   const limit = 20;
 
-  useEffect(() => {
-    loadProjects();
-  }, [category, sortBy, page]);
-
-  const loadProjects = async () => {
+  const loadProjects = useCallback(async () => {
     setLoading(true);
     
     const { data, total: totalCount } = await getPublicProjects({
@@ -89,7 +85,11 @@ export default function ExplorePage() {
     setProjects(data);
     setTotal(totalCount);
     setLoading(false);
-  };
+  }, [category, sortBy, page]);
+
+  useEffect(() => {
+    loadProjects();
+  }, [loadProjects]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();

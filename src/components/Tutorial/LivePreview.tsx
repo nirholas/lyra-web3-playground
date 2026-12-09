@@ -4,7 +4,7 @@
  * 💫 Building bridges to a better tomorrow 🌉
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useEffectEvent } from 'react';
 import { Play, RefreshCw, ExternalLink } from 'lucide-react';
 
 interface LivePreviewProps {
@@ -17,10 +17,11 @@ export default function LivePreview({ code, language, output }: LivePreviewProps
   const [previewContent, setPreviewContent] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
 
+  const refreshPreview = useEffectEvent(() => renderPreview());
   useEffect(() => {
     // Auto-render for HTML/JavaScript
     if (language === 'javascript' || language === 'html') {
-      renderPreview();
+      refreshPreview();
     }
   }, [code, language]);
 

@@ -4,7 +4,7 @@
  * 💫 Every line of code is a step toward something amazing ✨
  */
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useEffectEvent } from 'react';
 import Editor from '@monaco-editor/react';
 import {
   Play,
@@ -86,10 +86,13 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
   const editorRef = useRef<any>(null);
   const currentStep = tutorial.steps[currentStepIndex];
 
+  const resetStepProgress = useEffectEvent(() => {
+    persistProgress(p => ({ ...p, currentStepIndex: 0 }));
+  });
   useEffect(() => {
     if (currentStepIndex >= tutorial.steps.length) {
       setCurrentStepIndex(0);
-      persistProgress(p => ({ ...p, currentStepIndex: 0 }));
+      resetStepProgress();
     }
   }, [tutorial.steps.length, currentStepIndex]);
 
