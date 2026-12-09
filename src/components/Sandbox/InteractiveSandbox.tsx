@@ -26,7 +26,9 @@ import {
 import { useWalletStore } from '@/stores/walletStore';
 import { useWorkspaceStore } from '@/stores/workspaceStore';
 import { useThemeStore } from '@/stores/themeStore';
-import { LyraCompiler } from '@/services/lyraCompiler';
+import { LyraCompiler, type AbiItem, type CompiledContract } from '@/services/lyraCompiler';
+import type { MonacoEditor } from '@/types/monaco';
+import { getErrorCode, getErrorMessage } from '@/utils/errors';
 import { NETWORK_CONFIGS } from '@/utils/networks';
 import { type SandboxTemplate } from '@/utils/sandboxTemplates';
 import { type ContractTemplate } from '@/utils/contractTemplates';
@@ -52,9 +54,16 @@ interface Log {
   timestamp: number;
 }
 
+interface CompiledData {
+  bytecode: string;
+  abi: AbiItem[];
+  name: string;
+  allContracts: CompiledContract[];
+}
+
 interface DeployedContract {
   address: string;
-  abi: any[];
+  abi: AbiItem[];
   network: string;
   transactionHash: string;
 }
@@ -80,7 +89,7 @@ export default function InteractiveSandbox() {
   
   const [isCompiling, setIsCompiling] = useState(false);
   const [isDeploying, setIsDeploying] = useState(false);
-  const [compiledData, setCompiledData] = useState<any>(null);
+  const [compiledData, setCompiledData] = useState<CompiledData | null>(null);
   const [deployedContract, setDeployedContract] = useState<DeployedContract | null>(null);
   const [logs, setLogs] = useState<Log[]>([]);
   const [solcVersion, setSolcVersion] = useState('0.8.20');
@@ -90,7 +99,7 @@ export default function InteractiveSandbox() {
   const previewTimer = useRef<number | null>(null);
   const iframeRef = useRef<HTMLIFrameElement | null>(null);
 
-  const editorRef = useRef<any>(null);
+  const editorRef = useRef<MonacoEditor | null>(null);
   const workspace = getCurrentWorkspace();
   const activeFile = getActiveFile();
 
@@ -142,7 +151,7 @@ export default function InteractiveSandbox() {
     }, 300);
   };
 
-  const handleEditorMount = (editor: any) => {
+  const handleEditorMount = (editor: MonacoEditor) => {
     editorRef.current = editor;
   };
 
@@ -202,8 +211,8 @@ export default function InteractiveSandbox() {
       if (mainContract.gasEstimates) {
         addLog('info', `Gas estimate: ${mainContract.gasEstimates.creation.totalCost} (deployment)`);
       }
-    } catch (error: any) {
-      addLog('error', `Compilation failed: ${error.message}`);
+    } catch (error) {
+      addLog('error', `Compilation failed: ${getErrorMessage(error)}`);
       setCompiledData(null);
     } finally {
       setIsCompiling(false);
@@ -278,11 +287,11 @@ export default function InteractiveSandbox() {
       }
 
       setActivePanel('interaction');
-    } catch (error: any) {
-      if (error.code === 'ACTION_REJECTED') {
+    } catch (error) {
+      if (getErrorCode(error) === 'ACTION_REJECTED') {
         addLog('warning', 'Transaction rejected by user');
       } else {
-        addLog('error', `Deployment failed: ${error.message}`);
+        addLog('error', `Deployment failed: ${getErrorMessage(error)}`);
       }
     } finally {
       setIsDeploying(false);

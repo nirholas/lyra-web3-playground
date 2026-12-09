@@ -13,6 +13,8 @@ import ShareModal from './ShareModal';
 import WalletConnect from '@/components/WalletConnect';
 import TemplateSelector from '@/components/Playground/TemplateSelector';
 import { type ContractTemplate } from '@/utils/contractTemplates';
+import { isAbiFunction, isStateMutability, type AbiFunction, type AbiItem } from '@/services/lyraCompiler';
+import type { MonacoEditor } from '@/types/monaco';
 import {
   Play,
   Rocket,
@@ -72,9 +74,25 @@ interface CompilerError {
   };
 }
 
+type ActivePanel = 'compile' | 'deploy' | 'contracts' | 'transactions';
+
+const PANEL_TABS: { id: ActivePanel; icon: typeof Code2; label: string }[] = [
+  { id: 'compile', icon: Code2, label: 'Compile' },
+  { id: 'deploy', icon: Rocket, label: 'Deploy' },
+  { id: 'contracts', icon: Box, label: 'Contracts' },
+  { id: 'transactions', icon: Activity, label: 'TX' },
+];
+
+const VALUE_UNITS = ['wei', 'gwei', 'ether'] as const;
+type ValueUnit = (typeof VALUE_UNITS)[number];
+
+function parseValueUnit(raw: string, fallback: ValueUnit): ValueUnit {
+  return VALUE_UNITS.find((unit) => unit === raw) ?? fallback;
+}
+
 interface CompiledContract {
   name: string;
-  abi: any[];
+  abi: AbiItem[];
   bytecode: string;
   deployedBytecode: string;
   gasEstimates: {
@@ -87,7 +105,7 @@ interface DeployedContract {
   id: string;
   name: string;
   address: string;
-  abi: any[];
+  abi: AbiItem[];
   deployedAt: Date;
   network: string;
   txHash: string;
@@ -105,7 +123,7 @@ interface Transaction {
   status: 'pending' | 'success' | 'failed';
   timestamp: Date;
   txHash: string;
-  result?: any;
+  result?: unknown;
   error?: string;
 }
 
@@ -422,12 +440,12 @@ export default function SoliditySandbox() {
   const [accounts] = useState(SIMULATED_ACCOUNTS);
   const [gasLimit, setGasLimit] = useState('3000000');
   const [value, setValue] = useState('0');
-  const [valueUnit, setValueUnit] = useState<'wei' | 'gwei' | 'ether'>('wei');
+  const [valueUnit, setValueUnit] = useState<ValueUnit>('wei');
   
   const [deployedContracts, setDeployedContracts] = useState<DeployedContract[]>([]);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   
-  const [activePanel, setActivePanel] = useState<'compile' | 'deploy' | 'contracts' | 'transactions'>('compile');
+  const [activePanel, setActivePanel] = useState<ActivePanel>('compile');
   const [showConsole, setShowConsole] = useState(true);
   const [showSidebar] = useState(true);
   const [consoleMessages, setConsoleMessages] = useState<Array<{
@@ -446,7 +464,7 @@ export default function SoliditySandbox() {
   const [showTemplateSelector, setShowTemplateSelector] = useState(false);
   
   const { address, isConnected } = useWalletStore();
-  const editorRef = useRef<any>(null);
+  const editorRef = useRef<MonacoEditor | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   
   // ---------------------------------------------------------------------------
@@ -605,9 +623,9 @@ contract ${name.replace('.sol', '')} {
     warnings.forEach(w => log('warn', `  Warning: ${w.message}`));
   };
   
-  const parseABI = (code: string): any[] => {
+  const parseABI = (code: string): AbiItem[] => {
     // Simple ABI parser (in real implementation, this comes from solc)
-    const abi: any[] = [];
+    const abi: AbiItem[] = [];
     
     // Find functions
     const funcRegex = /function\s+(\w+)\s*\(([^)]*)\)\s*(public|external|internal|private)?\s*(view|pure|payable)?\s*(returns\s*\(([^)]*)\))?/g;
@@ -631,7 +649,7 @@ contract ${name.replace('.sol', '')} {
         name,
         inputs,
         outputs,
-        stateMutability: mutability || (visibility === 'view' || visibility === 'pure' ? visibility : 'nonpayable')
+        stateMutability: isStateMutability(mutability) ? mutability : 'nonpayable'
       });
     }
     
@@ -703,11 +721,11 @@ contract ${name.replace('.sol', '')} {
   
   const callContractFunction = async (
     contract: DeployedContract,
-    func: any,
+    func: AbiFunction,
     isWrite: boolean
   ) => {
     const funcInputs = functionInputs[contract.id]?.[func.name] || {};
-    const args = func.inputs.map((input: any) => funcInputs[input.name as string] || '');
+    const args = (func.inputs ?? []).map((input) => funcInputs[input.name] || '');
     
     log('info', `Calling ${contract.name}.${func.name}(${args.join(', ')})...`);
     
@@ -716,11 +734,11 @@ contract ${name.replace('.sol', '')} {
     const txHash = '0x' + Array.from({ length: 64 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
     
     // Simulate result
-    let result: any;
+    let result: unknown;
     if (func.name === 'get') {
       result = Math.floor(Math.random() * 1000);
-    } else if (func.outputs?.length > 0) {
-      result = func.outputs.map((o: any) => {
+    } else if (func.outputs && func.outputs.length > 0) {
+      result = func.outputs.map((o) => {
         if (o.type.startsWith('uint')) return Math.floor(Math.random() * 1000);
         if (o.type === 'bool') return Math.random() > 0.5;
         if (o.type === 'address') return '0x' + Array.from({ length: 40 }, () => Math.floor(Math.random() * 16).toString(16)).join('');
@@ -960,7 +978,7 @@ contract ${name.replace('.sol', '')} {
           />
           <select
             value={valueUnit}
-            onChange={(e) => setValueUnit(e.target.value as any)}
+            onChange={(e) => setValueUnit(parseValueUnit(e.target.value, valueUnit))}
             className="bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-sm"
           >
             <option value="wei">Wei</option>
@@ -1042,16 +1060,17 @@ contract ${name.replace('.sol', '')} {
                 
                 {/* Group functions by type */}
                 {contract.abi
-                  .filter(item => item.type === 'function')
+                  .filter(isAbiFunction)
                   .map((func, i) => {
+                    const inputs = func.inputs ?? [];
                     const isView = func.stateMutability === 'view' || func.stateMutability === 'pure';
                     
                     return (
                       <div key={i} className="space-y-2">
                         {/* Function inputs */}
-                        {func.inputs.length > 0 && (
+                        {inputs.length > 0 && (
                           <div className="space-y-1">
-                            {func.inputs.map((input: any, j: number) => (
+                            {inputs.map((input, j) => (
                               <input
                                 key={j}
                                 type="text"
@@ -1331,15 +1350,10 @@ contract ${name.replace('.sol', '')} {
         <div className="w-80 bg-gray-800 flex flex-col flex-shrink-0">
           {/* Panel Tabs */}
           <div className="flex border-b border-gray-700">
-            {[
-              { id: 'compile', icon: Code2, label: 'Compile' },
-              { id: 'deploy', icon: Rocket, label: 'Deploy' },
-              { id: 'contracts', icon: Box, label: 'Contracts' },
-              { id: 'transactions', icon: Activity, label: 'TX' },
-            ].map(tab => (
+            {PANEL_TABS.map(tab => (
               <button
                 key={tab.id}
-                onClick={() => setActivePanel(tab.id as any)}
+                onClick={() => setActivePanel(tab.id)}
                 className={cn(
                   "flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium transition-colors",
                   activePanel === tab.id

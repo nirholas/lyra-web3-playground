@@ -16,12 +16,14 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { useWalletStore } from '@/stores/walletStore';
+import type { AbiItem, AbiParameter } from '@/services/lyraCompiler';
+import { getErrorMessage } from '@/utils/errors';
 
 
 interface ContractInteractionProps {
   contract: {
     address: string;
-    abi: any[];
+    abi: AbiItem[];
     network: string;
     transactionHash: string;
   } | null;
@@ -30,8 +32,8 @@ interface ContractInteractionProps {
 
 interface FunctionCall {
   name: string;
-  inputs: any[];
-  outputs: any[];
+  inputs: AbiParameter[];
+  outputs: AbiParameter[];
   stateMutability: string;
 }
 
@@ -39,20 +41,23 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
   const { provider } = useWalletStore();
   const [functions, setFunctions] = useState<FunctionCall[]>([]);
   const [expandedFunction, setExpandedFunction] = useState<string | null>(null);
-  const [inputValues, setInputValues] = useState<Record<string, any>>({});
-  const [results, setResults] = useState<Record<string, any>>({});
+  const [inputValues, setInputValues] = useState<Record<string, string>>({});
+  const [results, setResults] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (contract?.abi) {
-      const funcs = contract.abi
-        .filter((item: any) => item.type === 'function')
-        .map((item: any) => ({
-          name: item.name,
-          inputs: item.inputs || [],
-          outputs: item.outputs || [],
-          stateMutability: item.stateMutability
-        }));
+      const funcs: FunctionCall[] = [];
+      for (const item of contract.abi) {
+        if (item.type === 'function' && item.name) {
+          funcs.push({
+            name: item.name,
+            inputs: item.inputs || [],
+            outputs: item.outputs || [],
+            stateMutability: item.stateMutability ?? 'nonpayable'
+          });
+        }
+      }
       setFunctions(funcs);
     }
   }, [contract]);
@@ -79,23 +84,15 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
       const contractInstance = new ethers.Contract(contract.address, contract.abi, signer);
 
       // Collect input values
-      const args = func.inputs.map((input: any) => {
-        const value = inputValues[`${func.name}_${input.name}`] || '';
-        // Try to parse the value appropriately
-        if (input.type.includes('uint') || input.type.includes('int')) {
-          return value;
-        }
-        return value;
-      });
+      const args = func.inputs.map((input) => inputValues[`${func.name}_${input.name}`] || '');
 
       onLog('info', `Calling ${func.name}(${args.join(', ')})...`);
 
-      let result: any;
       if (func.stateMutability === 'view' || func.stateMutability === 'pure') {
         // Read-only call
-        result = await contractInstance[func.name](...args);
-        setResults(prev => ({ ...prev, [key]: result.toString() }));
-        onLog('success', `${func.name} returned: ${result.toString()}`);
+        const result: unknown = await contractInstance[func.name](...args);
+        setResults(prev => ({ ...prev, [key]: String(result) }));
+        onLog('success', `${func.name} returned: ${String(result)}`);
       } else {
         // Transaction
         const tx = await contractInstance[func.name](...args);
@@ -107,9 +104,10 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
         }));
         onLog('success', `Transaction confirmed: ${tx.hash}`);
       }
-    } catch (error: any) {
-      onLog('error', `${func.name} failed: ${error.message}`);
-      setResults(prev => ({ ...prev, [key]: `Error: ${error.message}` }));
+    } catch (error) {
+      const message = getErrorMessage(error);
+      onLog('error', `${func.name} failed: ${message}`);
+      setResults(prev => ({ ...prev, [key]: `Error: ${message}` }));
     } finally {
       setLoading(prev => ({ ...prev, [key]: false }));
     }
@@ -213,7 +211,7 @@ export default function ContractInteraction({ contract, onLog }: ContractInterac
                     {/* Inputs */}
                     {func.inputs.length > 0 && (
                       <div className="mb-4 space-y-2">
-                        {func.inputs.map((input: any, idx: number) => (
+                        {func.inputs.map((input, idx) => (
                           <div key={idx}>
                             <label className="block text-xs font-medium text-gray-700 dark:text-gray-300 mb-1">
                               {input.name || `param${idx}`}

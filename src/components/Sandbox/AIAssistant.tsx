@@ -18,6 +18,7 @@ import {
 import { generateContract, explainCode, generateTests } from '@/services/api';
 import { useWorkspaceStore } from '@/stores/workspaceStore';
 import { copyToClipboard } from '@/utils/helpers';
+import { getErrorMessage } from '@/utils/errors';
 
 interface AIAssistantProps {
   onLog: (type: 'info' | 'success' | 'error' | 'warning', message: string) => void;
@@ -55,8 +56,8 @@ export default function AIAssistant({ onLog }: AIAssistantProps) {
       if (result.explanation) {
         onLog('info', `AI: ${result.explanation}`);
       }
-    } catch (error: any) {
-      onLog('error', `AI generation failed: ${error.message}`);
+    } catch (error) {
+      onLog('error', `AI generation failed: ${getErrorMessage(error)}`);
       setResponse('');
     } finally {
       setIsLoading(false);
@@ -76,8 +77,8 @@ export default function AIAssistant({ onLog }: AIAssistantProps) {
       const result = await explainCode({ code: activeFile.content });
       setResponse(result.explanation);
       onLog('success', 'Code explanation generated!');
-    } catch (error: any) {
-      onLog('error', `AI explanation failed: ${error.message}`);
+    } catch (error) {
+      onLog('error', `AI explanation failed: ${getErrorMessage(error)}`);
       setResponse('');
     } finally {
       setIsLoading(false);
@@ -97,8 +98,8 @@ export default function AIAssistant({ onLog }: AIAssistantProps) {
       const result = await generateTests({ code: activeFile.content });
       setResponse(result.tests);
       onLog('success', 'Test suite generated!');
-    } catch (error: any) {
-      onLog('error', `Test generation failed: ${error.message}`);
+    } catch (error) {
+      onLog('error', `Test generation failed: ${getErrorMessage(error)}`);
       setResponse('');
     } finally {
       setIsLoading(false);

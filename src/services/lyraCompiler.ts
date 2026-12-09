@@ -48,12 +48,18 @@ export interface AbiParameter {
   components?: AbiParameter[];
 }
 
+export type StateMutability = 'pure' | 'view' | 'nonpayable' | 'payable';
+
+export function isStateMutability(value: unknown): value is StateMutability {
+  return value === 'pure' || value === 'view' || value === 'nonpayable' || value === 'payable';
+}
+
 export interface AbiItem {
   type: 'function' | 'constructor' | 'event' | 'error' | 'fallback' | 'receive';
   name?: string;
   inputs?: AbiParameter[];
   outputs?: AbiParameter[];
-  stateMutability?: 'pure' | 'view' | 'nonpayable' | 'payable';
+  stateMutability?: StateMutability;
   anonymous?: boolean;
 }
 
@@ -61,6 +67,13 @@ export interface GasCost {
   codeDepositCost: string;
   executionCost: string;
   totalCost: string;
+}
+
+/** A named ABI function entry. */
+export type AbiFunction = AbiItem & { type: 'function'; name: string };
+
+export function isAbiFunction(item: AbiItem): item is AbiFunction {
+  return item.type === 'function' && typeof item.name === 'string';
 }
 
 export interface CompiledContract {

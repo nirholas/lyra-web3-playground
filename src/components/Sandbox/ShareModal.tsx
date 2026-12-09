@@ -36,14 +36,16 @@ interface ShareModalProps {
     title?: string;
     description?: string;
     files: { filename: string; content: string }[];
-    category?: 'sandbox' | 'template' | 'tutorial' | 'example';
+    category?: ShareCategory;
   };
   onShare?: (shareUrl: string) => void;
 }
 
 type Visibility = 'public' | 'unlisted' | 'private';
 
-const categories = [
+type ShareCategory = 'sandbox' | 'template' | 'tutorial' | 'example';
+
+const categories: { id: ShareCategory; label: string; icon: typeof Code2; description: string }[] = [
   { id: 'sandbox', label: 'Sandbox', icon: Code2, description: 'A code playground or experiment' },
   { id: 'template', label: 'Template', icon: FileText, description: 'Reusable starter code' },
   { id: 'tutorial', label: 'Tutorial', icon: BookOpen, description: 'Educational content' },
@@ -56,7 +58,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
   
   const [title, setTitle] = useState(projectData.title || '');
   const [description, setDescription] = useState(projectData.description || '');
-  const [category, setCategory] = useState<'sandbox' | 'template' | 'tutorial' | 'example'>(projectData.category || 'sandbox');
+  const [category, setCategory] = useState<ShareCategory>(projectData.category || 'sandbox');
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState('');
   const [visibility, setVisibility] = useState<Visibility>('public');
@@ -231,7 +233,7 @@ export default function ShareModal({ isOpen, onClose, projectData, onShare }: Sh
                   {categories.map((cat) => (
                     <button
                       key={cat.id}
-                      onClick={() => setCategory(cat.id as any)}
+                      onClick={() => setCategory(cat.id)}
                       className={cn(
                         "flex items-center gap-2 p-3 rounded-lg border-2 transition-colors text-left",
                         category === cat.id

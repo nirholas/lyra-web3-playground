@@ -21,13 +21,15 @@ import {
   timestamp: number;
 }
 
+type LogFilter = 'all' | Log['type'];
+
 interface ConsolePanelProps {
   logs: Log[];
   onClear: () => void;
 }
 
 export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
-  const [filter, setFilter] = useState<'all' | 'info' | 'success' | 'error' | 'warning'>('all');
+  const [filter, setFilter] = useState<LogFilter>('all');
   const [search, setSearch] = useState('');
   const consoleRef = useRef<HTMLDivElement>(null);
 
@@ -96,7 +98,7 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
     URL.revokeObjectURL(url);
   };
 
-  const filterOptions = [
+  const filterOptions: { value: LogFilter; label: string; count: number }[] = [
     { value: 'all', label: 'All', count: logs.length },
     { value: 'info', label: 'Info', count: logs.filter(l => l.type === 'info').length },
     { value: 'success', label: 'Success', count: logs.filter(l => l.type === 'success').length },
@@ -145,7 +147,7 @@ export default function ConsolePanel({ logs, onClear }: ConsolePanelProps) {
           {filterOptions.map(option => (
             <button
               key={option.value}
-              onClick={() => setFilter(option.value as any)}
+              onClick={() => setFilter(option.value)}
               className={`px-2 py-1 text-xs rounded flex items-center gap-1 ${
                 filter === option.value
                   ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'

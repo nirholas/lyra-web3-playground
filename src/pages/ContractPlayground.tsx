@@ -6,7 +6,7 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import Editor, { type OnMount } from '@monaco-editor/react';
+import Editor from '@monaco-editor/react';
 import { useSEO } from '@/hooks/useSEO';
 import {
   Sparkles,
@@ -28,6 +28,7 @@ import { useWalletStore } from '@/stores/walletStore';
 import { useThemeStore } from '@/stores/themeStore';
 import { LyraCompiler, type CompileOutput } from '@/services/lyraCompiler';
 import { getErrorCode, getErrorMessage } from '@/utils/errors';
+import type { MonacoEditor } from '@/types/monaco';
 
 export default function ContractPlayground() {
   const { address, isConnected, chainId } = useWalletStore();
@@ -73,7 +74,7 @@ export default function ContractPlayground() {
   const previewTimer = useRef<number | null>(null);
   const [previewKey, setPreviewKey] = useState(0);
   
-  const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
+  const editorRef = useRef<MonacoEditor | null>(null);
   
   // Initialize Lyra Compiler with progress callback
   const compiler = useMemo(() => new LyraCompiler({

@@ -50,6 +50,7 @@ import {
   WifiOff
 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
+import type { MonacoEditor } from '@/types/monaco';
 
 // =============================================================================
 // TYPES
@@ -798,7 +799,7 @@ export default function WebSandbox({
   });
   
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const editorRef = useRef<any>(null);
+  const editorRef = useRef<MonacoEditor | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const runTimeoutRef = useRef<NodeJS.Timeout>(null);
   
