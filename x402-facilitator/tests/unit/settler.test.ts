@@ -1,5 +1,6 @@
-import { describe, it, expect, vi, beforeEach, type Mock } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { Address, Hex } from 'viem';
+import type * as Viem from 'viem';
 
 import type { X402Payment } from '../../src/types/index.js';
 
@@ -34,7 +35,7 @@ const mockReadContract = vi.fn();
 const mockWaitForTransactionReceipt = vi.fn();
 
 vi.mock('viem', async (importOriginal) => {
-  const actual = await importOriginal<typeof import('viem')>();
+  const actual = await importOriginal<typeof Viem>();
   return {
     ...actual,
     createWalletClient: () => ({

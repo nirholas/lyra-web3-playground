@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { Address, Hex } from 'viem';
+import type * as Viem from 'viem';
 
 import type { PaymentRequirements, X402Payment } from '../../src/types/index.js';
 
@@ -9,7 +10,7 @@ import type { PaymentRequirements, X402Payment } from '../../src/types/index.js'
 
 const mockVerifyTypedData = vi.fn<(...args: unknown[]) => Promise<boolean>>();
 vi.mock('viem', async () => {
-  const actual = await vi.importActual<typeof import('viem')>('viem');
+  const actual = await vi.importActual<typeof Viem>('viem');
   return {
     ...actual,
     verifyTypedData: (...args: unknown[]) => mockVerifyTypedData(...args),
