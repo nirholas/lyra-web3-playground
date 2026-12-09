@@ -7,6 +7,7 @@
 import { useState, useEffect, useRef, useMemo, useEffectEvent } from 'react';
 import { LiveProvider, LivePreview as ReactLivePreview, LiveError } from 'react-live';
 import { RefreshCw, ExternalLink, Smartphone, Monitor, Tablet, AlertCircle, Play, Loader } from 'lucide-react';
+import { getErrorMessage } from '@/utils/errors';
 
 interface PyodideInstance {
   runPython: (code: string) => string;
@@ -29,7 +30,7 @@ interface UniversalLivePreviewProps {
   activeTabId?: string;
   title?: string;
   allowFullscreen?: boolean;
-  scope?: Record<string, any>;
+  scope?: Record<string, unknown>;
 }
 
 type ViewportSize = 'mobile' | 'tablet' | 'desktop' | 'full';
@@ -154,8 +155,8 @@ export default function UniversalLivePreview({
       iframeDoc.open();
       iframeDoc.write(content);
       iframeDoc.close();
-    } catch (err: any) {
-      setError(err.message || 'Failed to render preview');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Failed to render preview'));
     }
   };
 
@@ -171,9 +172,9 @@ export default function UniversalLivePreview({
       pyodideRef.current = pyodide;
       setIsPyodideLoading(false);
       return pyodide;
-    } catch (err: any) {
+    } catch (err) {
       setIsPyodideLoading(false);
-      setError('Failed to load Python runtime: ' + err.message);
+      setError('Failed to load Python runtime: ' + getErrorMessage(err));
       return null;
     }
   };
@@ -201,8 +202,8 @@ export default function UniversalLivePreview({
       // Get output
       const output = pyodide.runPython('sys.stdout.getvalue()');
       setPythonOutput(output.split('\n').filter((line: string) => line));
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err) {
+      setError(getErrorMessage(err));
     }
   };
 

@@ -16,6 +16,15 @@ interface Bridge {
   estimatedTime: string;
 }
 
+interface Transfer {
+  id: number;
+  bridge: string;
+  token: string;
+  amount: number;
+  status: 'pending' | 'completed';
+  timestamp: number;
+}
+
 export default function CrossChainBridgeExample() {
   const bridges: Bridge[] = [
     { name: 'Ethereum ↔ Polygon', fromChain: 'Ethereum', toChain: 'Polygon', supportedTokens: ['ETH', 'USDC', 'DAI'], fee: 0.001, estimatedTime: '7-10 min' },
@@ -26,7 +35,7 @@ export default function CrossChainBridgeExample() {
   const [selectedBridge, setSelectedBridge] = useState<Bridge | null>(null);
   const [selectedToken, setSelectedToken] = useState('');
   const [amount, setAmount] = useState('');
-  const [transfers, setTransfers] = useState<any[]>([]);
+  const [transfers, setTransfers] = useState<Transfer[]>([]);
 
   const handleBridge = () => {
     if (!selectedBridge || !selectedToken || !amount) {
@@ -34,7 +43,7 @@ export default function CrossChainBridgeExample() {
       return;
     }
 
-    const transfer = {
+    const transfer: Transfer = {
       id: Date.now(),
       bridge: selectedBridge.name,
       token: selectedToken,
@@ -49,7 +58,7 @@ export default function CrossChainBridgeExample() {
     // Simulate completion after 5 seconds
     setTimeout(() => {
       setTransfers(prev => prev.map(t => 
-        t.id === transfer.id ? { ...t, status: 'completed' } : t
+        t.id === transfer.id ? { ...t, status: 'completed' as const } : t
       ));
     }, 5000);
   };

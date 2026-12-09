@@ -37,7 +37,7 @@ interface SimulationResult {
   success: boolean;
   gasUsed: number;
   outcome: string;
-  stateChanges: Record<string, any>;
+  stateChanges: Record<string, unknown>;
   events: string[];
 }
 

@@ -5,7 +5,7 @@
  */
 
 import { useState, useRef, useEffect, useEffectEvent } from 'react';
-import Editor from '@monaco-editor/react';
+import Editor, { type OnMount } from '@monaco-editor/react';
 import {
   Play,
   ChevronLeft,
@@ -25,6 +25,7 @@ import {
   Minimize2
 } from 'lucide-react';
 import { useThemeStore } from '@/stores/themeStore';
+import type { MonacoEditor } from '@/types/monaco';
 import { 
   getProgress, 
   saveProgress, 
@@ -59,6 +60,12 @@ export interface Tutorial {
   languages: string[]; // ['solidity', 'typescript', 'react', 'vue']
 }
 
+interface CodeAnnotation {
+  lineNumber: number;
+  type: 'info' | 'tip' | 'warning';
+  message: string;
+}
+
 interface InteractiveTutorialProps {
   tutorial: Tutorial;
   onComplete?: () => void;
@@ -81,9 +88,9 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
   const [copied, setCopied] = useState(false);
   const [viewMode, setViewMode] = useState<'split' | 'code' | 'preview'>('split');
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [annotations, setAnnotations] = useState<any[]>([]);
+  const [annotations, setAnnotations] = useState<CodeAnnotation[]>([]);
   
-  const editorRef = useRef<any>(null);
+  const editorRef = useRef<MonacoEditor | null>(null);
   const currentStep = tutorial.steps[currentStepIndex];
 
   const resetStepProgress = useEffectEvent(() => {
@@ -123,7 +130,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
   const generateAnnotations = (codeContent: string) => {
     // Parse code and generate inline annotations
     const lines = codeContent.split('\n');
-    const newAnnotations: any[] = [];
+    const newAnnotations: CodeAnnotation[] = [];
     
     lines.forEach((line, index) => {
       // Detect important patterns and add annotations
@@ -160,7 +167,7 @@ export default function InteractiveTutorial({ tutorial, onComplete }: Interactiv
     setAnnotations(newAnnotations);
   };
 
-  const handleEditorMount = (editor: any, monaco: any) => {
+  const handleEditorMount: OnMount = (editor, monaco) => {
     editorRef.current = editor;
     
     // Add inline decorations for annotations

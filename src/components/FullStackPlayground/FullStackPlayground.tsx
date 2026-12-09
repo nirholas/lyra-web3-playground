@@ -38,7 +38,7 @@ interface FullStackPlaygroundProps {
   title: string;
   description: string;
   files: PlaygroundFile[];
-  scope?: Record<string, any>;
+  scope?: Record<string, unknown>;
   previewStyles?: string;
 }
 

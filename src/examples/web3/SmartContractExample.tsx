@@ -19,8 +19,10 @@ import {
 } from 'lucide-react';
 import { useWalletStore } from '@/stores/walletStore';
 import { useThemeStore } from '@/stores/themeStore';
+import type { MonacoEditor } from '@/types/monaco';
 import { copyToClipboard, generateMockAddress, generateMockTxHash } from '@/utils/helpers';
 import { NETWORK_CONFIGS } from '@/utils/networks';
+import { getErrorMessage } from '@/utils/errors';
 
 interface DeployedContract {
   id: number;
@@ -134,7 +136,7 @@ contract SimpleNFT {
 export default function SmartContractExample() {
   const { isConnected, chainId } = useWalletStore();
   const { mode } = useThemeStore();
-  const editorRef = useRef<any>(null);
+  const editorRef = useRef<MonacoEditor | null>(null);
 
   const [code, setCode] = useState(SAMPLE_CONTRACT);
   const [isCompiling, setIsCompiling] = useState(false);
@@ -166,9 +168,9 @@ export default function SmartContractExample() {
       }
 
       setCompilationResult('✅ Compilation successful! Contract is ready to deploy.');
-    } catch (err: any) {
+    } catch (err) {
       console.error('Compilation error:', err);
-      setError(err.message || 'Compilation failed');
+      setError(getErrorMessage(err, 'Compilation failed'));
     } finally {
       setIsCompiling(false);
     }
@@ -210,9 +212,9 @@ export default function SmartContractExample() {
 
       setDeployedContracts([newContract, ...deployedContracts]);
       setCompilationResult(`✅ Contract deployed successfully at ${mockAddress}`);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Deployment error:', err);
-      setError(err.message || 'Deployment failed');
+      setError(getErrorMessage(err, 'Deployment failed'));
     } finally {
       setIsDeploying(false);
     }

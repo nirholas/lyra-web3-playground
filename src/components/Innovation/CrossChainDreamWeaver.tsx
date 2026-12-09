@@ -19,6 +19,9 @@ import {
   Sparkles
 } from 'lucide-react';
 
+type SyncMode = 'sequential' | 'parallel' | 'smart';
+const SYNC_MODES: readonly SyncMode[] = ['sequential', 'parallel', 'smart'];
+
 interface Chain {
   id: number;
   name: string;
@@ -48,7 +51,7 @@ export default function CrossChainDreamWeaver({
   const [isDeploying, setIsDeploying] = useState(false);
   const [deploymentProgress, setDeploymentProgress] = useState<Record<number, number>>({});
   const [bridges, setBridges] = useState<Bridge[]>([]);
-  const [syncMode, setSyncMode] = useState<'sequential' | 'parallel' | 'smart'>('smart');
+  const [syncMode, setSyncMode] = useState<SyncMode>('smart');
   const [, setTotalCost] = useState(0);
   
   const chains: Chain[] = [
@@ -324,12 +327,12 @@ export default function CrossChainDreamWeaver({
         {/* Deployment Mode */}
         <div className="flex items-center space-x-4 text-sm">
           <span>Deployment Strategy:</span>
-          {['sequential', 'parallel', 'smart'].map((mode) => (
+          {SYNC_MODES.map((mode) => (
             <label key={mode} className="flex items-center space-x-2 cursor-pointer">
               <input
                 type="radio"
                 checked={syncMode === mode}
-                onChange={() => setSyncMode(mode as any)}
+                onChange={() => setSyncMode(mode)}
                 className="rounded-full"
               />
               <span className="capitalize">{mode}</span>

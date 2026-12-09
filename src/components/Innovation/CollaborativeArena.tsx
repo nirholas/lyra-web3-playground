@@ -35,7 +35,7 @@ interface CodeChallenge {
   difficulty: 'easy' | 'medium' | 'hard' | 'insane';
   timeLimit: number;
   bounty: number;
-  testCases: Array<{ input: any; expected: any }>;
+  testCases: Array<{ input: unknown; expected: unknown }>;
   hints: string[];
 }
 

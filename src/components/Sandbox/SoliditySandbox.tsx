@@ -632,7 +632,7 @@ contract ${name.replace('.sol', '')} {
     let match;
     
     while ((match = funcRegex.exec(code)) !== null) {
-      const [, name, params, visibility, mutability, , returns] = match;
+      const [, name, params, , mutability, , returns] = match;
       
       const inputs = params.split(',').filter(p => p.trim()).map(p => {
         const parts = p.trim().split(/\s+/);
