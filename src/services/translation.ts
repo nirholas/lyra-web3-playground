@@ -4,6 +4,8 @@
  * 💫 AI-powered translations for global reach 🌍
  */
 
+import { getErrorMessage } from '../utils/errors';
+
 // Use serverless function in production, local server in dev
 const getTranslateUrl = () => {
   if (import.meta.env.PROD) {
@@ -142,9 +144,9 @@ export async function translateTexts(
     }
 
     return { translations: texts, fromCache: false, error: 'No translations returned' };
-  } catch (error: any) {
+  } catch (error) {
     console.error('Translation service error:', error);
-    return { translations: texts, fromCache: false, error: error.message };
+    return { translations: texts, fromCache: false, error: getErrorMessage(error) };
   }
 }
 

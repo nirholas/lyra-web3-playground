@@ -5,7 +5,7 @@
  */
 
 import { useMemo } from 'react';
-import { usePrivy, useWallets } from '@privy-io/react-auth';
+import { usePrivy, useWallets, type WalletWithMetadata } from '@privy-io/react-auth';
 import { isPrivyConfigured } from '@/providers/privyConfig';
 
 export interface UserProfile {
@@ -21,6 +21,17 @@ export interface UserProfile {
     email?: string;
     username?: string | null;
   }[];
+}
+
+/**
+ * Privy only types the identity claims it documents. Google's OAuth payload can
+ * also carry a profile picture URL, so read it defensively.
+ */
+function googlePicture(google: object | null | undefined): string | undefined {
+  if (google && 'picture' in google && typeof google.picture === 'string') {
+    return google.picture;
+  }
+  return undefined;
 }
 
 // Default empty auth state when Privy is not configured
@@ -64,7 +75,7 @@ function usePrivyAuth() {
 
   // Get primary wallet
   const primaryWallet = useMemo(() => {
-    return wallets.find((w: any) => w.walletClientType === 'privy') || wallets[0];
+    return wallets.find((w) => w.walletClientType === 'privy') || wallets[0];
   }, [wallets]);
 
   // Build user profile from Privy user
@@ -82,10 +93,12 @@ function usePrivyAuth() {
     }
     
     // Wallets
-    for (const wallet of user.linkedAccounts.filter((a: any) => a.type === 'wallet')) {
+    for (const wallet of user.linkedAccounts.filter(
+      (a): a is WalletWithMetadata => a.type === 'wallet'
+    )) {
       linkedAccounts.push({
         type: 'wallet',
-        address: (wallet as any).address,
+        address: wallet.address,
       });
     }
     
@@ -119,7 +132,7 @@ function usePrivyAuth() {
       email: user.email?.address,
       wallet: user.wallet?.address,
       name: user.google?.name || user.twitter?.name || user.github?.username,
-      avatar: (user.google as any)?.picture || user.twitter?.profilePictureUrl,
+      avatar: googlePicture(user.google) || user.twitter?.profilePictureUrl || undefined,
       createdAt: new Date(user.createdAt),
       linkedAccounts,
     };

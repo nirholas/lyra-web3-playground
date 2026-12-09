@@ -27,7 +27,8 @@ import {
   Layers,
   User,
   ChevronDown,
-  Loader2
+  Loader2,
+  type LucideIcon,
 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
 import { getPublicProjects, type SharedProject } from '@/services/community';
@@ -36,7 +37,7 @@ type Category = 'all' | 'sandbox' | 'template' | 'tutorial' | 'example';
 type SortBy = 'recent' | 'popular' | 'likes';
 type ViewMode = 'grid' | 'list';
 
-const categories: { id: Category; label: string; icon: any }[] = [
+const categories: { id: Category; label: string; icon: LucideIcon }[] = [
   { id: 'all', label: 'All', icon: Layers },
   { id: 'sandbox', label: 'Sandboxes', icon: Code2 },
   { id: 'template', label: 'Templates', icon: FileCode },
@@ -44,7 +45,7 @@ const categories: { id: Category; label: string; icon: any }[] = [
   { id: 'example', label: 'Examples', icon: Sparkles },
 ];
 
-const sortOptions: { id: SortBy; label: string; icon: any }[] = [
+const sortOptions: { id: SortBy; label: string; icon: LucideIcon }[] = [
   { id: 'recent', label: 'Most Recent', icon: Clock },
   { id: 'popular', label: 'Most Viewed', icon: TrendingUp },
   { id: 'likes', label: 'Most Liked', icon: Heart },

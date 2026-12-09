@@ -73,6 +73,7 @@ import {
 import { type Example } from '@/types';
 import { cn } from '@/utils/helpers';
 import useI18n from '@/stores/i18nStore';
+import { getErrorMessage } from '@/utils/errors';
 
 const examples: Example[] = [
   // Basic Web3 Examples
@@ -340,8 +341,8 @@ function WalletConnectInline() {
         isConnected: true,
         provider: window.ethereum,
       });
-    } catch (err: any) {
-      setError(err.message || 'Failed to connect wallet');
+    } catch (err) {
+      setError(getErrorMessage(err, 'Failed to connect wallet'));
     } finally {
       setIsConnecting(false);
     }

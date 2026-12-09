@@ -6,7 +6,7 @@
 
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import Editor from '@monaco-editor/react';
+import Editor, { type OnMount } from '@monaco-editor/react';
 import { useSEO } from '@/hooks/useSEO';
 import {
   Sparkles,
@@ -27,6 +27,7 @@ import { contractTemplates, type ContractTemplate, searchTemplates } from '@/uti
 import { useWalletStore } from '@/stores/walletStore';
 import { useThemeStore } from '@/stores/themeStore';
 import { LyraCompiler, type CompileOutput } from '@/services/lyraCompiler';
+import { getErrorCode, getErrorMessage } from '@/utils/errors';
 
 export default function ContractPlayground() {
   const { address, isConnected, chainId } = useWalletStore();
@@ -72,7 +73,7 @@ export default function ContractPlayground() {
   const previewTimer = useRef<number | null>(null);
   const [previewKey, setPreviewKey] = useState(0);
   
-  const editorRef = useRef<any>(null);
+  const editorRef = useRef<Parameters<OnMount>[0] | null>(null);
   
   // Initialize Lyra Compiler with progress callback
   const compiler = useMemo(() => new LyraCompiler({
@@ -142,9 +143,9 @@ export default function ContractPlayground() {
       const codeWithPrompt = `// Generated from prompt: "${sanitizedPrompt}"\n\n${template.code}`;
       setCode(codeWithPrompt);
       setDeploymentStatus(null);
-    } catch (err: any) {
+    } catch (err) {
       console.error('Generation error:', err);
-      setError(err.message || 'Failed to generate contract');
+      setError(getErrorMessage(err, 'Failed to generate contract'));
     } finally {
       setIsGenerating(false);
     }
@@ -191,9 +192,9 @@ export default function ContractPlayground() {
         const errorMessages = result.errors.map(e => e.formattedMessage || e.message).join('\n');
         throw new Error(errorMessages || 'Compilation failed');
       }
-    } catch (err: any) {
+    } catch (err) {
       console.error('Compilation error:', err);
-      setError(err.message || 'Compilation failed');
+      setError(getErrorMessage(err, 'Compilation failed'));
       setDeploymentStatus(null);
     } finally {
       setIsCompiling(false);
@@ -254,13 +255,14 @@ export default function ContractPlayground() {
       setDeploymentStatus(
         `✓ Contract deployed successfully!\n\nContract: ${contract.name}\nAddress: ${contractAddress}\nNetwork: ${networkName}\n\nYou can now interact with your contract.`
       );
-    } catch (err: any) {
+    } catch (err) {
       console.error('Deployment error:', err);
       // Handle user rejection
-      if (err.code === 4001 || err.code === 'ACTION_REJECTED') {
+      const code = getErrorCode(err);
+      if (code === 4001 || code === 'ACTION_REJECTED') {
         setError('Transaction rejected by user');
       } else {
-        setError(err.message || 'Failed to deploy contract');
+        setError(getErrorMessage(err, 'Failed to deploy contract'));
       }
       setDeploymentStatus(null);
     } finally {

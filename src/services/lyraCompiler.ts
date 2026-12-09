@@ -4,6 +4,8 @@
  * 💫 Stay curious, keep creating 💡
  */
 
+import { getErrorMessage } from '../utils/errors';
+
 /**
  * Lyra Compiler Service
  * 
@@ -38,13 +40,36 @@ export interface CompileOutput {
   warnings: CompileError[];
 }
 
+export interface AbiParameter {
+  name: string;
+  type: string;
+  internalType?: string;
+  indexed?: boolean;
+  components?: AbiParameter[];
+}
+
+export interface AbiItem {
+  type: 'function' | 'constructor' | 'event' | 'error' | 'fallback' | 'receive';
+  name?: string;
+  inputs?: AbiParameter[];
+  outputs?: AbiParameter[];
+  stateMutability?: 'pure' | 'view' | 'nonpayable' | 'payable';
+  anonymous?: boolean;
+}
+
+export interface GasCost {
+  codeDepositCost: string;
+  executionCost: string;
+  totalCost: string;
+}
+
 export interface CompiledContract {
   name: string;
-  abi: any[];
+  abi: AbiItem[];
   bytecode: string;
   deployedBytecode: string;
   gasEstimates?: {
-    creation: { codeDepositCost: string; executionCost: string; totalCost: string };
+    creation: GasCost;
   };
 }
 
@@ -67,8 +92,47 @@ export interface SolcVersion {
   keccak256?: string;
 }
 
+/** The solc Emscripten module surface that this service calls. */
+interface SolcRuntime {
+  cwrap: (
+    name: string,
+    returnType: string | null,
+    argTypes: string[]
+  ) => (...args: string[]) => string;
+}
+
+/** Standard JSON interface exposed by a loaded compiler. */
+interface SolcCompiler {
+  compile: (input: string) => string;
+  version: () => string;
+}
+
+/** The parts of solc's standard JSON output that this service reads. */
+interface SolcOutput {
+  errors?: Array<{
+    severity: string;
+    message: string;
+    formattedMessage?: string;
+    sourceLocation?: CompileError['sourceLocation'];
+  }>;
+  contracts?: Record<
+    string,
+    Record<
+      string,
+      {
+        abi?: AbiItem[];
+        evm?: {
+          bytecode?: { object?: string };
+          deployedBytecode?: { object?: string };
+          gasEstimates?: { creation?: GasCost };
+        };
+      }
+    >
+  >;
+}
+
 // Cache for loaded compiler instances
-const compilerCache: Map<string, any> = new Map();
+const compilerCache: Map<string, SolcCompiler> = new Map();
 const importCache: Map<string, string> = new Map();
 
 /**
@@ -76,7 +140,7 @@ const importCache: Map<string, string> = new Map();
  */
 export class LyraCompiler {
   private currentVersion: string | null = null;
-  private solc: any = null;
+  private solc: SolcCompiler | null = null;
   private onProgress?: (message: string) => void;
 
   constructor(options?: { onProgress?: (message: string) => void }) {
@@ -118,8 +182,9 @@ export class LyraCompiler {
    */
   async loadVersion(version: string): Promise<void> {
     // Check cache first
-    if (compilerCache.has(version)) {
-      this.solc = compilerCache.get(version);
+    const cached = compilerCache.get(version);
+    if (cached) {
+      this.solc = cached;
       this.currentVersion = version;
       this.log(`Using cached compiler v${version}`);
       return;
@@ -150,7 +215,7 @@ export class LyraCompiler {
        
       const solcModule = new Function('module', 'exports', script + '\nreturn Module;');
       const module = { exports: {} };
-      const Module = solcModule(module, module.exports);
+      const Module: SolcRuntime = solcModule(module, module.exports);
       
       // Wrap with standard JSON interface
       this.solc = {
@@ -163,8 +228,8 @@ export class LyraCompiler {
       this.currentVersion = version;
       
       this.log(`Compiler v${version} loaded successfully`);
-    } catch (error: any) {
-      this.log(`Failed to load compiler: ${error.message}`);
+    } catch (error) {
+      this.log(`Failed to load compiler: ${getErrorMessage(error)}`);
       throw error;
     }
   }
@@ -322,8 +387,11 @@ export class LyraCompiler {
     };
 
     // Compile
+    if (!this.solc) {
+      throw new Error(`Compiler v${targetVersion} is not loaded`);
+    }
     const outputJson = this.solc.compile(JSON.stringify(compilerInput));
-    const output = JSON.parse(outputJson);
+    const output: SolcOutput = JSON.parse(outputJson);
 
     // Parse errors and warnings
     const errors: CompileError[] = [];
@@ -352,13 +420,15 @@ export class LyraCompiler {
 
     if (output.contracts && output.contracts[filename]) {
       for (const [name, contract] of Object.entries(output.contracts[filename])) {
-        const c = contract as any;
+        const c = contract;
         contracts.push({
           name,
           abi: c.abi || [],
           bytecode: c.evm?.bytecode?.object ? `0x${c.evm.bytecode.object}` : '',
           deployedBytecode: c.evm?.deployedBytecode?.object ? `0x${c.evm.deployedBytecode.object}` : '',
-          gasEstimates: c.evm?.gasEstimates?.creation,
+          gasEstimates: c.evm?.gasEstimates?.creation
+            ? { creation: c.evm.gasEstimates.creation }
+            : undefined,
         });
       }
     }

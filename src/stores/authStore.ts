@@ -8,6 +8,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { supabase, type UserProfile } from '@/lib/supabase';
 import { type User, type Session } from '@supabase/supabase-js';
+import { getErrorMessage } from '@/utils/errors';
 
 interface AuthState {
   user: User | null;
@@ -102,9 +103,9 @@ export const useAuthStore = create<AuthState>()(
           });
           
           return {};
-        } catch (error: any) {
+        } catch (error) {
           set({ isLoading: false });
-          return { error: error.message || 'Failed to sign in' };
+          return { error: getErrorMessage(error, 'Failed to sign in') };
         }
       },
 
@@ -130,9 +131,9 @@ export const useAuthStore = create<AuthState>()(
           });
           
           return {};
-        } catch (error: any) {
+        } catch (error) {
           set({ isLoading: false });
-          return { error: error.message || 'Failed to sign up' };
+          return { error: getErrorMessage(error, 'Failed to sign up') };
         }
       },
 
@@ -166,9 +167,9 @@ export const useAuthStore = create<AuthState>()(
           
           set({ isLoading: false });
           return {};
-        } catch (error: any) {
+        } catch (error) {
           set({ isLoading: false });
-          return { error: error.message || `Failed to sign in with ${provider}` };
+          return { error: getErrorMessage(error, `Failed to sign in with ${provider}`) };
         }
       },
 
@@ -192,9 +193,9 @@ export const useAuthStore = create<AuthState>()(
           }));
           
           return {};
-        } catch (error: any) {
+        } catch (error) {
           set({ isLoading: false });
-          return { error: error.message || 'Failed to update profile' };
+          return { error: getErrorMessage(error, 'Failed to update profile') };
         }
       },
     }),

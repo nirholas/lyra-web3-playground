@@ -26,11 +26,14 @@ interface ImportMeta {
 }
 
 // Ethereum provider types
+// Accepts a listener with any argument list (accountsChanged, chainChanged, ...)
+type EthereumEventHandler = (...args: never[]) => void;
+
 interface EthereumProvider {
   isMetaMask?: boolean;
-  request: (args: { method: string; params?: any[] }) => Promise<any>;
-  on: (event: string, handler: (...args: any[]) => void) => void;
-  removeListener: (event: string, handler: (...args: any[]) => void) => void;
+  request: <T = unknown>(args: { method: string; params?: unknown[] | Record<string, unknown> }) => Promise<T>;
+  on: (event: string, handler: EthereumEventHandler) => void;
+  removeListener: (event: string, handler: EthereumEventHandler) => void;
   selectedAddress?: string | null;
   chainId?: string;
 }

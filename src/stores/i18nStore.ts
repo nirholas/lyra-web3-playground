@@ -7,6 +7,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { translateAllStrings, getCachedTranslations, clearTranslationCache } from '@/services/translation';
+import { getErrorMessage } from '@/utils/errors';
 
 export type Language = 'en' | 'es' | 'zh' | 'fr' | 'de' | 'ja' | 'ko' | 'pt' | 'ru' | 'ar';
 
@@ -245,9 +246,9 @@ export const useI18n = create<I18nStore>()(
           const translations = await translateAllStrings(baseTranslations, lang);
           dynamicTranslations[lang] = translations;
           set({ isLoading: false });
-        } catch (error: any) {
+        } catch (error) {
           console.error('Failed to load translations:', error);
-          set({ isLoading: false, translationError: error.message });
+          set({ isLoading: false, translationError: getErrorMessage(error) });
         }
       },
       

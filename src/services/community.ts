@@ -9,6 +9,7 @@
  */
 import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { generateShareToken } from '@/utils/shareToken';
+import { getErrorMessage } from '@/utils/errors';
 
 // =============================================================================
 // TYPES
@@ -510,9 +511,9 @@ export async function shareProject(project: {
     const shareUrl = `${window.location.origin}/shared/${shareToken}`;
     
     return { data, error: null, shareUrl };
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error sharing project:', error);
-    return { data: null, error: error.message, shareUrl: null };
+    return { data: null, error: getErrorMessage(error), shareUrl: null };
   }
 }
 
@@ -555,9 +556,9 @@ export async function getSharedProject(shareToken: string): Promise<{ data: Shar
       .eq('id', data.id);
 
     return { data, error: null };
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error fetching shared project:', error);
-    return { data: null, error: error.message };
+    return { data: null, error: getErrorMessage(error) };
   }
 }
 
@@ -655,7 +656,7 @@ export async function getPublicProjects(options?: {
     }
 
     return { data, error: null, total: count || 0 };
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error fetching public projects:', error);
     // Fallback to sample data on error
     return { data: SAMPLE_COMMUNITY_PROJECTS, error: null, total: SAMPLE_COMMUNITY_PROJECTS.length };
@@ -682,9 +683,9 @@ export async function getMyProjects(): Promise<{ data: SharedProject[]; error: s
     if (error) throw error;
 
     return { data: data || [], error: null };
-  } catch (error: any) {
+  } catch (error) {
     console.error('Error fetching my projects:', error);
-    return { data: [], error: error.message };
+    return { data: [], error: getErrorMessage(error) };
   }
 }
 
@@ -708,8 +709,8 @@ export async function deleteProject(projectId: string): Promise<{ error: string 
     if (error) throw error;
 
     return { error: null };
-  } catch (error: any) {
-    return { error: error.message };
+  } catch (error) {
+    return { error: getErrorMessage(error) };
   }
 }
 
@@ -763,8 +764,8 @@ export async function forkProject(shareToken: string, walletAddress?: string): P
       .eq('id', original.id);
 
     return { data: fork, error: null };
-  } catch (error: any) {
-    return { data: null, error: error.message };
+  } catch (error) {
+    return { data: null, error: getErrorMessage(error) };
   }
 }
 
@@ -811,8 +812,8 @@ export async function likeProject(projectId: string, walletAddress?: string): Pr
 
       return { liked: true, error: null };
     }
-  } catch (error: any) {
-    return { liked: false, error: error.message };
+  } catch (error) {
+    return { liked: false, error: getErrorMessage(error) };
   }
 }
 
@@ -864,8 +865,8 @@ export async function addComment(projectId: string, content: string, walletAddre
     if (error) throw error;
 
     return { data, error: null };
-  } catch (error: any) {
-    return { data: null, error: error.message };
+  } catch (error) {
+    return { data: null, error: getErrorMessage(error) };
   }
 }
 
@@ -889,8 +890,8 @@ export async function getComments(projectId: string): Promise<{ data: ProjectCom
     if (error) throw error;
 
     return { data: data || [], error: null };
-  } catch (error: any) {
-    return { data: [], error: error.message };
+  } catch (error) {
+    return { data: [], error: getErrorMessage(error) };
   }
 }
 
@@ -933,8 +934,8 @@ export async function submitTemplate(template: {
     if (error) throw error;
 
     return { data, error: null };
-  } catch (error: any) {
-    return { data: null, error: error.message };
+  } catch (error) {
+    return { data: null, error: getErrorMessage(error) };
   }
 }
 
@@ -976,8 +977,8 @@ export async function getCommunityTemplates(options?: {
     if (error) throw error;
 
     return { data: data || [], error: null };
-  } catch (error: any) {
-    return { data: [], error: error.message };
+  } catch (error) {
+    return { data: [], error: getErrorMessage(error) };
   }
 }
 
@@ -1021,8 +1022,8 @@ export async function submitTutorial(tutorial: {
     if (error) throw error;
 
     return { data, error: null };
-  } catch (error: any) {
-    return { data: null, error: error.message };
+  } catch (error) {
+    return { data: null, error: getErrorMessage(error) };
   }
 }
 
