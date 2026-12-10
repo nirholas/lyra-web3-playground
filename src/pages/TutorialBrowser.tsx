@@ -22,7 +22,7 @@ import { computeCompletionPercent } from '@/utils/tutorialProgress';
 export default function TutorialBrowser() {
   useSEO({
     title: 'Tutorials',
-    description: 'Learn blockchain development with 50+ interactive tutorials. From Solidity basics to advanced DeFi and NFT development, all levels welcome.',
+    description: 'Learn blockchain development with interactive tutorials. From Solidity basics and ethers.js to React hooks and NFT minting.',
     path: '/tutorials'
   });
 

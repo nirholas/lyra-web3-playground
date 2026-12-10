@@ -74,7 +74,7 @@ const features = [
   {
     icon: <BookOpen className="w-6 h-6" />,
     title: 'Comprehensive Tutorials',
-    description: '50+ tutorials covering everything from Solidity basics to advanced DeFi development.'
+    description: 'Step-by-step tutorials from Solidity basics to ethers.js, React hooks and NFT minting.'
   },
   {
     icon: <Code2 className="w-6 h-6" />,

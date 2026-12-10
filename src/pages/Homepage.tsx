@@ -413,7 +413,7 @@ export default function Homepage() {
   
   useSEO({
     title: 'Learn Blockchain Development',
-    description: 'Free interactive Web3 learning platform. Build smart contracts, DeFi apps, and NFTs with 50+ tutorials, 40+ templates, and a browser-based IDE.',
+    description: 'Free interactive Web3 learning platform. Build smart contracts, DeFi apps, and NFTs with step-by-step tutorials, 41 contract templates, and a browser-based Solidity IDE.',
     path: '/'
   });
   
@@ -1258,20 +1258,20 @@ render(<TokenCard />);`
         </div>
 
         {/* ═══════════════════════════════════════════════════════════════════
-            TUTORIAL BROWSER - 50+ Interactive Tutorials
+            TUTORIAL BROWSER - Interactive Tutorials
         ═══════════════════════════════════════════════════════════════════ */}
         <div className="mb-12">
           <div className="text-center mb-8">
             <h2 className="text-3xl font-bold mb-3 flex items-center justify-center gap-2">
               <GraduationCap className="w-8 h-8 text-primary-600" />
-              50+ Interactive Tutorials
+              Interactive Tutorials
             </h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
               Learn Web3 development step-by-step with hands-on coding exercises
             </p>
           </div>
           
-          <div className="grid md:grid-cols-3 gap-6 mb-6">
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
             {/* Beginner Track */}
             <div className="card border-2 border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
               <div className="flex items-center gap-3 mb-4">
@@ -1280,14 +1280,14 @@ render(<TokenCard />);`
                 </div>
                 <div>
                   <h3 className="font-semibold">Beginner</h3>
-                  <p className="text-sm text-gray-500">20+ tutorials</p>
+                  <p className="text-sm text-gray-500">Start here</p>
                 </div>
               </div>
               <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                <li>• Solidity Basics</li>
-                <li>• Your First Smart Contract</li>
-                <li>• Variables & Data Types</li>
-                <li>• Functions & Modifiers</li>
+                <li>• What is Web3?</li>
+                <li>• Introduction to Solidity</li>
+                <li>• Arrays and Mappings</li>
+                <li>• Functions and Modifiers</li>
               </ul>
             </div>
 
@@ -1299,33 +1299,14 @@ render(<TokenCard />);`
                 </div>
                 <div>
                   <h3 className="font-semibold">Intermediate</h3>
-                  <p className="text-sm text-gray-500">20+ tutorials</p>
+                  <p className="text-sm text-gray-500">Build on the basics</p>
                 </div>
               </div>
               <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                <li>• ERC-20 Token Standard</li>
-                <li>• NFT Minting (ERC-721)</li>
-                <li>• DeFi Fundamentals</li>
-                <li>• Testing & Debugging</li>
-              </ul>
-            </div>
-
-            {/* Advanced Track */}
-            <div className="card border-2 border-gray-200 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-gray-200 dark:bg-gray-700 rounded-xl">
-                  <Brain className="w-6 h-6 text-gray-700 dark:text-gray-300" />
-                </div>
-                <div>
-                  <h3 className="font-semibold">Advanced</h3>
-                  <p className="text-sm text-gray-500">15+ tutorials</p>
-                </div>
-              </div>
-              <ul className="space-y-2 text-sm text-gray-600 dark:text-gray-400">
-                <li>• Gas Optimization</li>
-                <li>• Security & Auditing</li>
-                <li>• Upgradeable Contracts</li>
-                <li>• Cross-Chain Development</li>
+                <li>• Create and Mint Your First NFT</li>
+                <li>• Writing Transactions</li>
+                <li>• React Hooks for Web3</li>
+                <li>• Inheritance and Interfaces</li>
               </ul>
             </div>
           </div>
