@@ -86,6 +86,7 @@ const SYSTEM_PROMPT = [
   '4. Write the real implementation: no placeholders, no TODO comments, no functions left empty on purpose.',
   '5. Follow current best practice: checks-effects-interactions, custom errors or clear require messages,',
   '   events for every state change, and NatSpec comments on the contract and public functions.',
+  '   Send ETH with `(bool ok, ) = to.call{value: amount}("");` and check `ok`: `transfer` and `send` are deprecated.',
   '6. Reply with the source file in a single ```solidity code block and nothing else.',
 ].join('\n');
 
