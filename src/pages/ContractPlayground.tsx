@@ -4,801 +4,1007 @@
  * 💫 Crafting digital magic since day one ✨
  */
 
-import { useState, useEffect, useRef, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import Editor from '@monaco-editor/react';
-import { useSEO } from '@/hooks/useSEO';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import Editor, { type OnMount } from '@monaco-editor/react';
 import {
-  Sparkles,
-  Copy,
-  CheckCircle,
   AlertCircle,
+  AlertTriangle,
+  CheckCircle,
+  Circle,
+  Code2,
+  Copy,
+  Download,
+  FileCode,
+  Loader2,
   Play,
   Rocket,
-  FileCode,
-  Menu,
-  X,
-  Wallet,
-  Network,
-  Loader2
+  Search,
+  Sparkles,
+  Square,
+  Wand2,
+  XCircle,
 } from 'lucide-react';
-import { copyToClipboard } from '@/utils/helpers';
-import { contractTemplates, type ContractTemplate, searchTemplates } from '@/utils/contractTemplates';
-import { useWalletStore } from '@/stores/walletStore';
+import { useSEO } from '@/hooks/useSEO';
 import { useThemeStore } from '@/stores/themeStore';
-import { SolidityCompiler, type CompileOutput } from '@/services/solidityCompiler';
-import { getErrorCode, getErrorMessage } from '@/utils/errors';
+import { contractTemplates, type ContractTemplate } from '@/utils/contractTemplates';
+import { SolidityCompiler, type CompileError, type CompiledContract } from '@/services/solidityCompiler';
+import {
+  MAX_PROMPT_CHARS,
+  MIN_PROMPT_CHARS,
+  formatErrorsForRepair,
+  requestGeneratedContract,
+} from '@/services/contractGenerator';
+import { positionOfByteOffset } from '@/utils/abiArgs';
+import { mainContractName } from '@/utils/solidityText';
+import { handOffToIde } from '@/utils/ideHandoff';
+import { cn, copyToClipboard } from '@/utils/helpers';
+import { getErrorMessage } from '@/utils/errors';
 import type { MonacoEditor } from '@/types/monaco';
 
+// =============================================================================
+// TYPES AND CONSTANTS
+// =============================================================================
+
+type GenerationStage = 'idle' | 'writing' | 'compiling' | 'repairing' | 'recompiling';
+
+type CodeOrigin =
+  | { kind: 'ai'; prompt: string; model: string; repaired: boolean }
+  | { kind: 'template'; template: ContractTemplate }
+  | { kind: 'scratch' };
+
+interface CompilerMessage {
+  severity: 'error' | 'warning';
+  message: string;
+  formattedMessage?: string;
+  file?: string;
+  line?: number;
+  column?: number;
+  endLine?: number;
+  endColumn?: number;
+}
+
+interface PlaygroundCompileResult {
+  success: boolean;
+  /** True when solc itself could not be loaded, so there is nothing for the AI to fix. */
+  loadFailed: boolean;
+  fileName: string;
+  source: string;
+  errors: CompilerMessage[];
+  warnings: CompilerMessage[];
+  contracts: CompiledContract[];
+  compilerVersion?: string;
+  compileTime: number;
+}
+
+/** Contract size limit from EIP-170. Larger runtime code cannot be deployed. */
+const MAX_RUNTIME_BYTES = 24_576;
+
+const EXAMPLE_PROMPTS = [
+  'An ERC-20 token with a capped supply of 1,000,000, owner-only minting and holder burning',
+  'An escrow where a buyer deposits ETH for a seller and an arbiter can release or refund it',
+  'A staking contract that pays rewards in the staked ERC-20 token at a fixed rate per second',
+  'An NFT collection with a max supply of 500, a 0.01 ETH mint price and owner withdrawals',
+  'A DAO where token holders create proposals and vote, with a 3 day voting period',
+];
+
+const SCRATCH_CONTRACT = `// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract MyContract {
+}
+`;
+
+const STAGES: { id: Exclude<GenerationStage, 'idle'>; label: string }[] = [
+  { id: 'writing', label: 'Writing the contract' },
+  { id: 'compiling', label: 'Compiling with solc' },
+  { id: 'repairing', label: 'Fixing compiler errors' },
+  { id: 'recompiling', label: 'Compiling the fix' },
+];
+
+/** Only Solidity templates: the Rust/Anchor ones cannot compile here. */
+const SOLIDITY_TEMPLATES = contractTemplates.filter((template) => /\bpragma\s+solidity\b/.test(template.code));
+
+const CATEGORY_LABELS: Record<ContractTemplate['category'], string> = {
+  token: 'Tokens',
+  nft: 'NFTs',
+  defi: 'DeFi',
+  dao: 'DAO',
+  security: 'Security',
+  bridge: 'Bridges',
+  other: 'Utilities',
+};
+
+const DIFFICULTY_STYLES: Record<ContractTemplate['difficulty'], string> = {
+  beginner: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300',
+  intermediate: 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300',
+  advanced: 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300',
+};
+
+const fileNameFor = (code: string, preferred?: string | null) => `${preferred || mainContractName(code) || 'Contract'}.sol`;
+const byteLength = (hex: string) => Math.max(0, (hex.length - 2) / 2);
+const modelLabel = (model: string) => model.split('/').pop() ?? model;
+
+function constructorSignature(contract: CompiledContract): string {
+  const ctor = contract.abi.find((item) => item.type === 'constructor');
+  const params = (ctor?.inputs ?? []).map((input) => `${input.type}${input.name ? ` ${input.name}` : ''}`);
+  return `constructor(${params.join(', ')})${ctor?.stateMutability === 'payable' ? ' payable' : ''}`;
+}
+
+// =============================================================================
+// COMPONENT
+// =============================================================================
+
 export default function ContractPlayground() {
-  const { address, isConnected, chainId } = useWalletStore();
   const { mode } = useThemeStore();
-  
+  const navigate = useNavigate();
+
   useSEO({
     title: 'AI Contract Playground',
-    description: 'Generate and deploy smart contracts with AI. 40+ templates for ERC-20, ERC-721, DeFi, DAO, and more. Compile and deploy to any EVM chain in seconds.',
-    path: '/playground'
+    description:
+      'Describe a smart contract in plain English. AI writes the Solidity, the real solc compiler checks it, and the IDE deploys it to an in-browser EVM or your wallet.',
+    path: '/playground',
   });
-  
-  // State
+
   const [prompt, setPrompt] = useState('');
-  const [selectedTemplate, setSelectedTemplate] = useState<ContractTemplate | null>(null);
   const [code, setCode] = useState('');
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [isDeploying, setIsDeploying] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [deploymentStatus, setDeploymentStatus] = useState<string | null>(null);
-  const [copied, setCopied] = useState(false);
-  const [showSidebar, setShowSidebar] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [fileName, setFileName] = useState('Contract.sol');
+  const [origin, setOrigin] = useState<CodeOrigin | null>(null);
+  /** The code as last placed in the editor by a template or the AI, to tell when the user has edited it. */
+  const [appliedCode, setAppliedCode] = useState('');
+
+  const [stage, setStage] = useState<GenerationStage>('idle');
+  const [stagesReached, setStagesReached] = useState<GenerationStage[]>([]);
+  const [generationError, setGenerationError] = useState<string | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+
   const [isCompiling, setIsCompiling] = useState(false);
-  const [compileResult, setCompileResult] = useState<CompileOutput | null>(null);
-  const [compilerLog, setCompilerLog] = useState<string[]>([]);
-  // Multi-file playground for web preview and other file types
-  const [files, setFiles] = useState<{name: string; content: string}[]>(() => [
-    { name: 'index.html', content: '<h1>Hello Smart Contract Playground</h1>\n<button id="btn">Click me</button>' },
-    { name: 'styles.css', content: 'body { font-family: system-ui, sans-serif; padding: 24px; } button { padding:8px 12px; }' },
-    { name: 'script.js', content: 'document.getElementById("btn").addEventListener("click", () => console.log("Button clicked"))' },
-  ]);
-  const [selectedFile, setSelectedFile] = useState<string>('index.html');
-  const [showPreview, setShowPreview] = useState(true);
-  const [showConsole, setShowConsole] = useState(true);
-  const [newFileModalOpen, setNewFileModalOpen] = useState(false);
-  const [newFileName, setNewFileName] = useState('');
-  const iframeRef = useRef<HTMLIFrameElement | null>(null);
-  const [consoleLogs, setConsoleLogs] = useState<Array<{type?:string; text: string; time: string}>>(() => [
-    { type: 'log', text: '🚀 App initialized!', time: new Date().toLocaleTimeString() },
-    { type: 'info', text: 'ℹ️ Try clicking the button', time: new Date().toLocaleTimeString() },
-  ]);
-  const previewTimer = useRef<number | null>(null);
-  const [previewKey, setPreviewKey] = useState(0);
-  
+  const [compileProgress, setCompileProgress] = useState<string | null>(null);
+  const [result, setResult] = useState<PlaygroundCompileResult | null>(null);
+
+  const [search, setSearch] = useState('');
+  const [category, setCategory] = useState<'all' | ContractTemplate['category']>('all');
+  const [copied, setCopied] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const abortRef = useRef<AbortController | null>(null);
+  const promptRef = useRef<HTMLTextAreaElement | null>(null);
   const editorRef = useRef<MonacoEditor | null>(null);
-  
-  // Initialize browser Solidity compiler with progress callback
-  const compiler = useMemo(() => new SolidityCompiler({
-    onProgress: (msg) => setCompilerLog(prev => [...prev, msg])
-  }), []);
+  const monacoRef = useRef<Parameters<OnMount>[1] | null>(null);
 
-  // Filter templates
-  const filteredTemplates = searchQuery 
-    ? searchTemplates(searchQuery)
-    : selectedCategory === 'all' 
-      ? contractTemplates 
-      : contractTemplates.filter(t => t.category === selectedCategory);
+  const compiler = useMemo(() => new SolidityCompiler({ onProgress: setCompileProgress }), []);
+  const isGenerating = stage !== 'idle';
+  const isBusy = isGenerating || isCompiling;
+  const resultIsCurrent = result !== null && result.source === code && result.fileName === fileName;
 
-  // Categories
-  const categories = [
-    { id: 'all', name: 'All Templates', count: contractTemplates.length },
-    { id: 'token', name: 'Tokens', count: contractTemplates.filter(t => t.category === 'token').length },
-    { id: 'nft', name: 'NFTs', count: contractTemplates.filter(t => t.category === 'nft').length },
-    { id: 'defi', name: 'DeFi', count: contractTemplates.filter(t => t.category === 'defi').length },
-    { id: 'dao', name: 'DAO', count: contractTemplates.filter(t => t.category === 'dao').length },
-    { id: 'security', name: 'Security', count: contractTemplates.filter(t => t.category === 'security').length },
-    { id: 'other', name: 'Utilities', count: contractTemplates.filter(t => t.category === 'other').length },
-  ];
+  useEffect(() => () => abortRef.current?.abort(), []);
 
-  // Blockchain networks
-  const networks = [
-    { id: 1, name: 'Ethereum Mainnet', testnet: false },
-    { id: 11155111, name: 'Sepolia Testnet', testnet: true },
-    { id: 137, name: 'Polygon Mainnet', testnet: false },
-    { id: 80001, name: 'Mumbai Testnet', testnet: true },
-    { id: 42161, name: 'Arbitrum One', testnet: false },
-    { id: 10, name: 'Optimism', testnet: false },
-  ];
-
-  // Load template when selected
+  // A real clock while the model works, so a 20 second wait never looks frozen.
   useEffect(() => {
-    if (selectedTemplate) {
-      setCode(selectedTemplate.code);
-      setError(null);
-    }
-  }, [selectedTemplate]);
+    if (!isGenerating) return;
+    const startedAt = Date.now();
+    setElapsed(0);
+    const timer = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 1000);
+    return () => window.clearInterval(timer);
+  }, [isGenerating]);
 
-  // AI Generation Handler
-  const handleGenerate = async () => {
-    if (!prompt.trim()) {
-      setError('Please describe what contract you want to generate');
-      return;
-    }
+  // ---------------------------------------------------------------------------
+  // TEMPLATES
+  // ---------------------------------------------------------------------------
 
-    setIsGenerating(true);
-    setError(null);
-
-    try {
-      // Simulate AI generation with delay
-      await new Promise(resolve => setTimeout(resolve, 2000));
-
-      // Simple keyword matching for demo (in production, use OpenAI/Claude)
-      const matchedTemplates = searchTemplates(prompt);
-      const template = matchedTemplates.length > 0 
-        ? matchedTemplates[0] 
-        : contractTemplates[0];
-
-      setSelectedTemplate(template);
-      
-      // Add a comment with the prompt (sanitized)
-      const sanitizedPrompt = prompt.replace(/[^\w\s.,!?-]/g, '').substring(0, 200);
-      const codeWithPrompt = `// Generated from prompt: "${sanitizedPrompt}"\n\n${template.code}`;
-      setCode(codeWithPrompt);
-      setDeploymentStatus(null);
-    } catch (err) {
-      console.error('Generation error:', err);
-      setError(getErrorMessage(err, 'Failed to generate contract'));
-    } finally {
-      setIsGenerating(false);
-    }
-  };
-
-  // Copy Handler
-  const handleCopy = async () => {
-    const success = await copyToClipboard(code);
-    if (success) {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
-  // Compile Handler - Real compilation with browser Solidity compiler
-  const handleCompile = async () => {
-    if (!code.trim()) {
-      setError('No contract code to compile');
-      return;
-    }
-
-    setIsCompiling(true);
-    setError(null);
-    setCompileResult(null);
-    setCompilerLog([]);
-    setDeploymentStatus('Starting compilation...');
-    
-    try {
-      // Real compilation using browser Solidity compiler
-      const result = await compiler.compile({
-        source: code,
-        optimize: true,
-        runs: 200,
-      });
-      
-      setCompileResult(result);
-      
-      if (result.success) {
-        const contractNames = result.contracts.map(c => c.name).join(', ');
-        const warningCount = result.warnings.length;
-        const warningMsg = warningCount > 0 ? ` (${warningCount} warning${warningCount > 1 ? 's' : ''})` : '';
-        setDeploymentStatus(`✓ Compiled successfully: ${contractNames}${warningMsg}\n\nReady to deploy.`);
-      } else {
-        const errorMessages = result.errors.map(e => e.formattedMessage || e.message).join('\n');
-        throw new Error(errorMessages || 'Compilation failed');
-      }
-    } catch (err) {
-      console.error('Compilation error:', err);
-      setError(getErrorMessage(err, 'Compilation failed'));
-      setDeploymentStatus(null);
-    } finally {
-      setIsCompiling(false);
-    }
-  };
-
-  // Deploy Handler
-  const handleDeploy = async () => {
-    if (!isConnected) {
-      setError('Please connect your wallet first');
-      return;
-    }
-
-    if (!compileResult?.success || compileResult.contracts.length === 0) {
-      setError('Please compile the contract first');
-      return;
-    }
-
-    setIsDeploying(true);
-    setError(null);
-    setDeploymentStatus('Preparing deployment...');
-
-    try {
-      const contract = compileResult.contracts[0]; // Use first contract
-      const networkName = networks.find(n => n.id === chainId)?.name || 'Unknown Network';
-      
-      // Check if MetaMask/wallet is available
-      if (typeof window.ethereum === 'undefined') {
-        throw new Error('No wallet detected. Please install MetaMask.');
-      }
-
-      setDeploymentStatus(`Deploying ${contract.name} to ${networkName}...`);
-      
-      // Get ethers from window (loaded via CDN or npm)
-      const { ethers } = await import('ethers');
-      
-      // Create provider and signer from MetaMask
-      const provider = new ethers.BrowserProvider(window.ethereum);
-      const signer = await provider.getSigner();
-      
-      // Create contract factory
-      const factory = new ethers.ContractFactory(
-        contract.abi,
-        contract.bytecode,
-        signer
-      );
-      
-      setDeploymentStatus(`Waiting for transaction confirmation...`);
-      
-      // Deploy the contract
-      const deployedContract = await factory.deploy();
-      
-      // Wait for deployment to complete
-      await deployedContract.waitForDeployment();
-      
-      const contractAddress = await deployedContract.getAddress();
-      
-      setDeploymentStatus(
-        `✓ Contract deployed successfully!\n\nContract: ${contract.name}\nAddress: ${contractAddress}\nNetwork: ${networkName}\n\nYou can now interact with your contract.`
-      );
-    } catch (err) {
-      console.error('Deployment error:', err);
-      // Handle user rejection
-      const code = getErrorCode(err);
-      if (code === 4001 || code === 'ACTION_REJECTED') {
-        setError('Transaction rejected by user');
-      } else {
-        setError(getErrorMessage(err, 'Failed to deploy contract'));
-      }
-      setDeploymentStatus(null);
-    } finally {
-      setIsDeploying(false);
-    }
-  };
-
-  // Utilities for multi-file editor / preview
-  const getLanguageForFile = (name: string) => {
-    const ext = name.split('.').pop() || '';
-    switch (ext) {
-      case 'html': return 'html';
-      case 'css': return 'css';
-      case 'js': return 'javascript';
-      case 'ts': return 'typescript';
-      case 'json': return 'json';
-      case 'sol': return 'sol';
-      default: return 'plaintext';
-    }
-  };
-
-  const updateFileContent = (name: string, content: string) => {
-    setFiles(prev => prev.map(f => f.name === name ? { ...f, content } : f));
-  };
-
-  const deleteFile = (name: string) => {
-    if (files.length <= 1) return; // Keep at least one file
-    const newFiles = files.filter(f => f.name !== name);
-    setFiles(newFiles);
-    if (selectedFile === name) {
-      setSelectedFile(newFiles[0]?.name || '');
-    }
-    schedulePreviewUpdate();
-  };
-
-  const addNewFile = () => {
-    const name = newFileName.trim();
-    if (!name) return;
-    if (files.some(f => f.name === name)) return; // Already exists
-    setFiles(prev => [...prev, { name, content: '' }]);
-    setSelectedFile(name);
-    setNewFileModalOpen(false);
-    setNewFileName('');
-  };
-
-  const buildPreviewSrcDoc = () => {
-    const htmlFile = files.find(f => f.name.endsWith('.html'))?.content || '<div id="root"></div>';
-    const css = files.filter(f => f.name.endsWith('.css')).map(f => f.content).join('\n');
-    const js = files.filter(f => f.name.endsWith('.js')).map(f => f.content).join('\n');
-
-    // Inject console bridge to post messages to parent
-    const consoleBridge = `\n<script>;(function(){const origConsole={log:console.log,warn:console.warn,error:console.error,info:console.info};function send(type,args){try{parent.postMessage({__playground_preview_console:true,type,entries:args.map(a=>String(a))},'*')}catch(e){}}['log','warn','error','info'].forEach(function(m){console[m]=function(){send(m,Array.from(arguments));try{origConsole[m].apply(console,arguments);}catch(e){}}});})();</script>`;
-
-    return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1" /><style>${css}</style></head><body>${htmlFile}${consoleBridge}<script>${js}</script></body></html>`;
-  };
-
-  // Debounced preview update
-  const schedulePreviewUpdate = () => {
-    if (previewTimer.current) window.clearTimeout(previewTimer.current);
-    previewTimer.current = window.setTimeout(() => {
-      setPreviewKey(k => k + 1);
-    }, 200);
-  };
-
-  // Listen for console messages from iframe
-  useEffect(() => {
-    const handler = (ev: MessageEvent) => {
-      // Security: Only accept messages from our own iframe (same origin or blob URLs)
-      if (ev.origin !== window.location.origin && !ev.origin.startsWith('blob:')) {
-        // For sandboxed iframes, origin may be 'null' - verify source is our iframe
-        if (ev.origin !== 'null') return;
-      }
-      
-      const data = ev.data as { __playground_preview_console?: boolean; type?: string; entries?: string[] };
-      if (data && data.__playground_preview_console) {
-        const time = new Date().toLocaleTimeString();
-        const text = (data.entries || []).join(' ');
-        setConsoleLogs(prev => [{ type: data.type || 'log', text, time }, ...prev].slice(0, 200));
-      }
-    };
-    window.addEventListener('message', handler);
-    return () => window.removeEventListener('message', handler);
+  const categories = useMemo(() => {
+    const counts = new Map<ContractTemplate['category'], number>();
+    for (const template of SOLIDITY_TEMPLATES) counts.set(template.category, (counts.get(template.category) ?? 0) + 1);
+    return [...counts.entries()].map(([id, count]) => ({ id, label: CATEGORY_LABELS[id], count }));
   }, []);
 
-  // Example prompts
-  const examplePrompts = [
-    'Create an ERC20 token with minting functionality',
-    'Build an NFT collection with max supply and minting price',
-    'Make a simple escrow contract for payments',
-    'Create a staking contract with rewards',
-    'Build a DAO governance with voting',
-  ];
+  const filteredTemplates = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return SOLIDITY_TEMPLATES.filter((template) => {
+      if (category !== 'all' && template.category !== category) return false;
+      if (!query) return true;
+      return (
+        template.name.toLowerCase().includes(query) ||
+        template.description.toLowerCase().includes(query) ||
+        template.examplePrompts.some((example) => example.toLowerCase().includes(query))
+      );
+    });
+  }, [search, category]);
+
+  // ---------------------------------------------------------------------------
+  // EDITOR AND COMPILER
+  // ---------------------------------------------------------------------------
+
+  const hasUnsavedEdits = code.trim() !== '' && code !== appliedCode;
+
+  const confirmReplace = () =>
+    !hasUnsavedEdits || window.confirm('Replace the contract in the editor? Your edits will be lost unless you copy or download them first.');
+
+  const applyCode = useCallback((next: string, name: string, nextOrigin: CodeOrigin) => {
+    setCode(next);
+    setAppliedCode(next);
+    setFileName(name);
+    setOrigin(nextOrigin);
+    setResult(null);
+    setNotice(null);
+  }, []);
+
+  const runCompile = useCallback(
+    async (source: string, name: string): Promise<PlaygroundCompileResult> => {
+      setIsCompiling(true);
+      setCompileProgress(null);
+      const startedAt = performance.now();
+
+      const toMessage = (error: CompileError): CompilerMessage => {
+        const location = error.sourceLocation;
+        const message: CompilerMessage = {
+          severity: error.type,
+          message: error.message,
+          formattedMessage: error.formattedMessage,
+          file: location?.file,
+        };
+        if (location && location.file === name && location.start >= 0) {
+          const start = positionOfByteOffset(source, location.start);
+          const end = positionOfByteOffset(source, Math.max(location.end, location.start + 1));
+          Object.assign(message, { line: start.line, column: start.column, endLine: end.line, endColumn: end.column });
+        }
+        return message;
+      };
+
+      let next: PlaygroundCompileResult;
+      try {
+        const output = await compiler.compile({ source, filename: name, optimize: true, runs: 200 });
+        const errors = output.errors.map(toMessage);
+        if (errors.length === 0 && output.contracts.length === 0) {
+          errors.push({ severity: 'error', message: 'No contract, library or interface found. Add one and compile again.' });
+        }
+        next = {
+          success: output.success && errors.length === 0,
+          loadFailed: false,
+          fileName: name,
+          source,
+          errors,
+          warnings: output.warnings.map(toMessage),
+          contracts: output.contracts,
+          compilerVersion: output.compilerVersion,
+          compileTime: Math.round(performance.now() - startedAt),
+        };
+      } catch (error) {
+        next = {
+          success: false,
+          loadFailed: true,
+          fileName: name,
+          source,
+          errors: [
+            {
+              severity: 'error',
+              message: `Could not load the Solidity compiler: ${getErrorMessage(error).replace(/\.$/, '')}. Check your connection and compile again.`,
+            },
+          ],
+          warnings: [],
+          contracts: [],
+          compileTime: Math.round(performance.now() - startedAt),
+        };
+      }
+      setResult(next);
+      setIsCompiling(false);
+      return next;
+    },
+    [compiler]
+  );
+
+  const compileCurrent = useCallback(
+    (liveSource?: string) => {
+      const source = liveSource ?? code;
+      if (!source.trim() || isBusy) return;
+      if (source !== code) setCode(source);
+      void runCompile(source, fileName);
+    },
+    [code, fileName, isBusy, runCompile]
+  );
+
+  // Monaco keeps the Ctrl+S command registered at mount, so it calls through a ref.
+  const compileRef = useRef(compileCurrent);
+  compileRef.current = compileCurrent;
+
+  const handleEditorMount: OnMount = (editor, monaco) => {
+    editorRef.current = editor;
+    monacoRef.current = monaco;
+    editor.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => compileRef.current(editor.getValue()));
+  };
+
+  // Error and warning underlines for the compiled file; cleared once the code changes.
+  useEffect(() => {
+    const monaco = monacoRef.current;
+    const model = editorRef.current?.getModel();
+    if (!monaco || !model) return;
+    const messages = resultIsCurrent && result ? [...result.errors, ...result.warnings] : [];
+    monaco.editor.setModelMarkers(
+      model,
+      'solc',
+      messages
+        .filter((m) => m.line !== undefined)
+        .map((m) => ({
+          severity: m.severity === 'error' ? monaco.MarkerSeverity.Error : monaco.MarkerSeverity.Warning,
+          message: m.message,
+          startLineNumber: m.line ?? 1,
+          startColumn: m.column ?? 1,
+          endLineNumber: m.endLine ?? m.line ?? 1,
+          endColumn: m.endColumn ?? (m.column ?? 1) + 1,
+        }))
+    );
+  }, [result, resultIsCurrent, code]);
+
+  const revealMessage = (message: CompilerMessage) => {
+    const editor = editorRef.current;
+    if (!editor || !message.line) return;
+    editor.revealLineInCenter(message.line);
+    editor.setPosition({ lineNumber: message.line, column: message.column ?? 1 });
+    editor.focus();
+  };
+
+  // ---------------------------------------------------------------------------
+  // AI GENERATION
+  // ---------------------------------------------------------------------------
+
+  /** Ask the model to fix `source` using the compiler errors, then compile the answer. */
+  const repairAndRecompile = async (
+    description: string,
+    source: string,
+    failed: PlaygroundCompileResult,
+    signal: AbortSignal,
+    model?: string
+  ) => {
+    setStage('repairing');
+    setStagesReached((prev) => [...prev, 'repairing']);
+    const fixed = await requestGeneratedContract(
+      { prompt: description, repair: { code: source, errors: formatErrorsForRepair(failed.errors) } },
+      { signal }
+    );
+    if (signal.aborted) return;
+    const name = fileNameFor(fixed.code, fixed.contractName);
+    applyCode(fixed.code, name, { kind: 'ai', prompt: description, model: fixed.model ?? model, repaired: true });
+    setStage('recompiling');
+    setStagesReached((prev) => [...prev, 'recompiling']);
+    await runCompile(fixed.code, name);
+  };
+
+  const startJob = () => {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setGenerationError(null);
+    setNotice(null);
+    return controller;
+  };
+
+  const finishJob = (controller: AbortController, error?: unknown) => {
+    if (abortRef.current !== controller) return;
+    abortRef.current = null;
+    setStage('idle');
+    if (error !== undefined && !controller.signal.aborted) {
+      setGenerationError(getErrorMessage(error, 'Generation failed. Try again.'));
+    }
+  };
+
+  const handleGenerate = async () => {
+    const description = prompt.trim();
+    if (description.length < MIN_PROMPT_CHARS) {
+      setGenerationError(`Describe the contract in at least ${MIN_PROMPT_CHARS} characters.`);
+      promptRef.current?.focus();
+      return;
+    }
+    if (isBusy || !confirmReplace()) return;
+
+    const controller = startJob();
+    setStage('writing');
+    setStagesReached(['writing']);
+    try {
+      const generated = await requestGeneratedContract({ prompt: description }, { signal: controller.signal });
+      if (controller.signal.aborted) return;
+      const name = fileNameFor(generated.code, generated.contractName);
+      applyCode(generated.code, name, { kind: 'ai', prompt: description, model: generated.model, repaired: false });
+
+      setStage('compiling');
+      setStagesReached((prev) => [...prev, 'compiling']);
+      const compiled = await runCompile(generated.code, name);
+      if (!compiled.success && !compiled.loadFailed && !controller.signal.aborted) {
+        await repairAndRecompile(description, generated.code, compiled, controller.signal, generated.model);
+      }
+      finishJob(controller);
+    } catch (error) {
+      finishJob(controller, error);
+    }
+  };
+
+  const handleFixWithAi = async () => {
+    if (!result || result.success || result.loadFailed || isBusy) return;
+    const description =
+      origin?.kind === 'ai'
+        ? origin.prompt
+        : `Fix the compiler errors in this ${fileName.replace(/\.sol$/, '')} contract without changing what it does.`;
+    const controller = startJob();
+    setStagesReached([]);
+    try {
+      await repairAndRecompile(description, result.source, result, controller.signal, origin?.kind === 'ai' ? origin.model : undefined);
+      finishJob(controller);
+    } catch (error) {
+      finishJob(controller, error);
+    }
+  };
+
+  const cancelGeneration = () => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setStage('idle');
+    setNotice('Generation cancelled.');
+  };
+
+  // ---------------------------------------------------------------------------
+  // ACTIONS
+  // ---------------------------------------------------------------------------
+
+  const selectTemplate = (template: ContractTemplate) => {
+    if (isGenerating || !confirmReplace()) return;
+    applyCode(template.code, fileNameFor(template.code), { kind: 'template', template });
+    setGenerationError(null);
+  };
+
+  const startFromScratch = () => {
+    applyCode(SCRATCH_CONTRACT, 'MyContract.sol', { kind: 'scratch' });
+    window.setTimeout(() => editorRef.current?.focus(), 0);
+  };
+
+  const applyExample = (example: string) => {
+    setPrompt(example);
+    setGenerationError(null);
+    promptRef.current?.focus();
+  };
+
+  const handleCopy = async () => {
+    if (await copyToClipboard(code)) {
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } else {
+      setNotice('Copying was blocked by the browser. Select the code in the editor and copy it manually.');
+    }
+  };
+
+  const handleDownload = () => {
+    const url = URL.createObjectURL(new Blob([code], { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const openInIde = () => {
+    if (!code.trim()) return;
+    if (!handOffToIde({ name: fileName, content: code })) {
+      setNotice('Your browser blocked session storage, so the IDE cannot receive this contract. Copy it and paste it into the IDE instead.');
+      return;
+    }
+    navigate('/ide?type=solidity');
+  };
+
+  // ---------------------------------------------------------------------------
+  // RENDER
+  // ---------------------------------------------------------------------------
+
+  const deployable = result?.contracts.filter((contract) => contract.bytecode.length > 2) ?? [];
+  const nonDeployable = result?.contracts.filter((contract) => contract.bytecode.length <= 2) ?? [];
+  const canFix = resultIsCurrent && result !== null && !result.success && !result.loadFailed;
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
+    <div className="flex flex-col lg:h-[calc(100vh-4rem)] bg-gray-50 dark:bg-gray-900">
       {/* Header */}
-      <div className="h-16 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center px-4 flex-shrink-0">
-        <button
-          onClick={() => setShowSidebar(!showSidebar)}
-          className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg mr-4"
+      <div className="flex flex-wrap items-center gap-3 px-4 py-3 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+        <Sparkles className="w-6 h-6 text-primary-600" aria-hidden="true" />
+        <div className="flex-1 min-w-0">
+          <h1 className="text-lg font-bold leading-tight">AI Contract Playground</h1>
+          <p className="text-xs text-gray-600 dark:text-gray-400">
+            Describe a contract, AI writes it, the real solc compiler checks it, and the IDE deploys it.
+          </p>
+        </div>
+        <Link
+          to="/ide?type=solidity"
+          className="text-sm px-3 py-1.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
         >
-          {showSidebar ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
-        
-        <div className="flex items-center space-x-3 flex-1">
-          <Sparkles className="w-6 h-6 text-primary-600" />
-          <h1 className="text-xl font-bold">AI Contract Playground</h1>
-        </div>
-
-        <div className="flex items-center space-x-3">
-          {isConnected ? (
-            <div className="flex items-center space-x-2 px-3 py-2 bg-green-50 dark:bg-green-900/20 rounded-lg border border-green-200 dark:border-green-800">
-              <Wallet className="w-4 h-4 text-green-600" />
-              <span className="text-sm font-medium text-green-700 dark:text-green-300">
-                {address?.substring(0, 6)}...{address?.substring(address.length - 4)}
-              </span>
-              <Network className="w-4 h-4 text-green-600" />
-            </div>
-          ) : (
-            <div className="text-sm text-gray-600 dark:text-gray-400">
-              Connect wallet to deploy
-            </div>
-          )}
-          
-          <Link to="/" className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600">
-            Back to Examples
-          </Link>
-        </div>
+          Open the Solidity IDE
+        </Link>
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
         {/* Sidebar */}
-        {showSidebar && (
-          <div className="w-80 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col">
-            {/* AI Prompt Section */}
-            <div className="p-4 border-b border-gray-200 dark:border-gray-700">
-              <h2 className="text-lg font-semibold mb-3 flex items-center">
-                <Sparkles className="w-5 h-5 mr-2 text-primary-600" />
-                AI Generator
-              </h2>
-              
-              <textarea
-                value={prompt}
-                onChange={(e) => setPrompt(e.target.value)}
-                placeholder="Describe your contract..."
-                className="w-full h-24 p-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 resize-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              />
+        <aside className="lg:w-96 flex-shrink-0 bg-white dark:bg-gray-800 border-b lg:border-b-0 lg:border-r border-gray-200 dark:border-gray-700 flex flex-col lg:overflow-hidden">
+          {/* AI generator */}
+          <section className="p-4 border-b border-gray-200 dark:border-gray-700" aria-labelledby="ai-generator-heading">
+            <h2 id="ai-generator-heading" className="text-base font-semibold mb-2 flex items-center">
+              <Wand2 className="w-4 h-4 mr-2 text-primary-600" aria-hidden="true" />
+              Describe your contract
+            </h2>
+            <label htmlFor="contract-prompt" className="sr-only">
+              Contract description
+            </label>
+            <textarea
+              id="contract-prompt"
+              ref={promptRef}
+              value={prompt}
+              maxLength={MAX_PROMPT_CHARS}
+              onChange={(e) => {
+                setPrompt(e.target.value);
+                if (generationError) setGenerationError(null);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                  e.preventDefault();
+                  void handleGenerate();
+                }
+              }}
+              disabled={isGenerating}
+              placeholder="For example: a crowdfunding contract with a goal, a deadline and refunds if the goal is missed"
+              className="w-full h-28 p-2.5 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 resize-none focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent disabled:opacity-60"
+            />
+            <div className="flex items-center justify-between mt-1 text-xs text-gray-500 dark:text-gray-400">
+              <span>Ctrl+Enter to generate</span>
+              <span>
+                {prompt.length}/{MAX_PROMPT_CHARS}
+              </span>
+            </div>
 
+            {isGenerating ? (
               <button
-                onClick={handleGenerate}
-                disabled={isGenerating || !prompt.trim()}
-                className="w-full mt-2 btn-primary py-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                type="button"
+                onClick={cancelGeneration}
+                className="w-full mt-2 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 flex items-center justify-center transition-colors"
               >
-                <Sparkles className="w-4 h-4 mr-2" />
-                {isGenerating ? 'Generating...' : 'Generate'}
+                <Square className="w-4 h-4 mr-2" aria-hidden="true" />
+                Cancel
               </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => void handleGenerate()}
+                disabled={isCompiling || prompt.trim().length === 0}
+                className="w-full mt-2 btn-primary py-2 text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800"
+              >
+                <Sparkles className="w-4 h-4 mr-2" aria-hidden="true" />
+                Generate contract
+              </button>
+            )}
 
-              {/* Example Prompts */}
+            {isGenerating && (
+              <div className="mt-3 p-3 rounded-lg bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800" role="status" aria-live="polite">
+                <ol className="space-y-1.5">
+                  {STAGES.filter((s) => stagesReached.includes(s.id) || s.id === 'writing' || s.id === 'compiling').map((s) => {
+                    const active = stage === s.id;
+                    const done = stagesReached.includes(s.id) && !active;
+                    return (
+                      <li key={s.id} className="flex items-center text-sm">
+                        {active ? (
+                          <Loader2 className="w-4 h-4 mr-2 animate-spin text-primary-600" aria-hidden="true" />
+                        ) : done ? (
+                          <CheckCircle className="w-4 h-4 mr-2 text-green-600" aria-hidden="true" />
+                        ) : (
+                          <Circle className="w-4 h-4 mr-2 text-gray-400" aria-hidden="true" />
+                        )}
+                        <span className={active ? 'font-medium' : done ? 'text-gray-600 dark:text-gray-400' : 'text-gray-500'}>
+                          {s.label}
+                          {active && s.id.endsWith('compiling') && compileProgress ? `: ${compileProgress}` : ''}
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ol>
+                <p className="mt-2 text-xs text-gray-600 dark:text-gray-400">
+                  {elapsed}s elapsed. The model usually needs 10 to 30 seconds.
+                </p>
+              </div>
+            )}
+
+            {generationError && (
+              <div className="mt-3 flex items-start gap-2 p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800" role="alert">
+                <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-red-600 dark:text-red-400" aria-hidden="true" />
+                <p className="text-sm text-red-800 dark:text-red-200">{generationError}</p>
+              </div>
+            )}
+
+            {!isGenerating && (
               <div className="mt-3">
-                <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Examples:</p>
+                <p className="text-xs font-medium text-gray-600 dark:text-gray-400 mb-1">Try one of these:</p>
                 <div className="space-y-1">
-                  {examplePrompts.slice(0, 3).map((example, index) => (
+                  {EXAMPLE_PROMPTS.slice(0, 3).map((example) => (
                     <button
-                      key={index}
-                      onClick={() => setPrompt(example)}
-                      className="w-full text-left p-1.5 text-xs bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-800 rounded transition-colors"
+                      key={example}
+                      type="button"
+                      onClick={() => applyExample(example)}
+                      className="w-full text-left p-1.5 text-xs rounded bg-gray-50 dark:bg-gray-900 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
                     >
                       {example}
                     </button>
                   ))}
                 </div>
               </div>
-            </div>
+            )}
+          </section>
 
-            {/* Templates Section */}
-            <div className="flex-1 overflow-auto p-4">
-              <h2 className="text-lg font-semibold mb-3 flex items-center">
-                <FileCode className="w-5 h-5 mr-2" />
-                Templates
-              </h2>
-
-              {/* Search */}
+          {/* Templates */}
+          <section className="flex-1 lg:overflow-auto p-4 max-h-[28rem] lg:max-h-none overflow-auto" aria-labelledby="templates-heading">
+            <h2 id="templates-heading" className="text-base font-semibold mb-2 flex items-center">
+              <FileCode className="w-4 h-4 mr-2" aria-hidden="true" />
+              Or start from a template
+              <span className="ml-auto text-xs font-normal text-gray-500 dark:text-gray-400">{SOLIDITY_TEMPLATES.length} Solidity templates</span>
+            </h2>
+            <div className="relative mb-3">
+              <Search className="w-4 h-4 absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" aria-hidden="true" />
               <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search templates..."
-                className="w-full p-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 mb-3 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                type="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search templates"
+                aria-label="Search templates"
+                className="w-full pl-8 pr-2 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
-
-              {/* Categories */}
-              <div className="space-y-1 mb-4">
-                {categories.map((category) => (
-                  <button
-                    key={category.id}
-                    onClick={() => {
-                      setSelectedCategory(category.id);
-                      setSearchQuery('');
-                    }}
-                    className={`w-full text-left px-3 py-2 text-sm rounded-lg transition-colors flex items-center justify-between ${
-                      selectedCategory === category.id
-                        ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300 font-medium'
-                        : 'hover:bg-gray-100 dark:hover:bg-gray-700'
-                    }`}
-                  >
-                    <span>{category.name}</span>
-                    <span className="text-xs text-gray-500 dark:text-gray-400">{category.count}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Template List */}
-              <div className="space-y-2">
-                {filteredTemplates.map((template) => (
-                  <button
-                    key={template.id}
-                    onClick={() => setSelectedTemplate(template)}
-                    className={`w-full text-left p-3 rounded-lg border transition-colors ${
-                      selectedTemplate?.id === template.id
-                        ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20'
-                        : 'border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700'
-                    }`}
-                  >
-                    <div className="font-medium text-sm mb-1">{template.name}</div>
-                    <div className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">
-                      {template.description}
-                    </div>
-                    <div className="flex items-center space-x-2 mt-2">
-                      <span className={`text-xs px-2 py-0.5 rounded ${
-                        template.difficulty === 'beginner' 
-                          ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
-                          : template.difficulty === 'intermediate'
-                          ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300'
-                          : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300'
-                      }`}>
-                        {template.difficulty}
-                      </span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
-                        {template.blockchain}
-                      </span>
-                    </div>
-                  </button>
-                ))}
-              </div>
             </div>
-          </div>
-        )}
+            <div className="flex flex-wrap gap-1.5 mb-3" role="group" aria-label="Template category">
+              {[{ id: 'all' as const, label: 'All', count: SOLIDITY_TEMPLATES.length }, ...categories].map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => setCategory(c.id)}
+                  aria-pressed={category === c.id}
+                  className={cn(
+                    'px-2.5 py-1 text-xs rounded-full border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                    category === c.id
+                      ? 'bg-primary-600 border-primary-600 text-white'
+                      : 'border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600'
+                  )}
+                >
+                  {c.label} <span className="opacity-70">{c.count}</span>
+                </button>
+              ))}
+            </div>
 
-        {/* Main Content Area */}
-        <div className="flex-1 flex flex-col">
+            {filteredTemplates.length === 0 ? (
+              <div className="text-center py-8 px-4 text-sm text-gray-600 dark:text-gray-400">
+                <p className="font-medium mb-1">No template matches &ldquo;{search}&rdquo;.</p>
+                <p className="mb-3">Describe it above and the AI will write it, or clear the search.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearch('');
+                    setCategory('all');
+                  }}
+                  className="px-3 py-1.5 text-xs rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                >
+                  Clear search
+                </button>
+              </div>
+            ) : (
+              <ul className="space-y-2">
+                {filteredTemplates.map((template) => {
+                  const selected = origin?.kind === 'template' && origin.template.id === template.id;
+                  return (
+                    <li key={template.id}>
+                      <button
+                        type="button"
+                        onClick={() => selectTemplate(template)}
+                        disabled={isGenerating}
+                        aria-current={selected ? 'true' : undefined}
+                        className={cn(
+                          'w-full text-left p-3 rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:opacity-60 disabled:cursor-not-allowed',
+                          selected
+                            ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20'
+                            : 'border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:bg-gray-50 dark:hover:bg-gray-900/40 active:bg-gray-100 dark:active:bg-gray-900'
+                        )}
+                      >
+                        <div className="font-medium text-sm mb-1">{template.name}</div>
+                        <div className="text-xs text-gray-600 dark:text-gray-400 line-clamp-2">{template.description}</div>
+                        <div className="flex items-center gap-2 mt-2">
+                          <span className={cn('text-xs px-2 py-0.5 rounded', DIFFICULTY_STYLES[template.difficulty])}>
+                            {template.difficulty}
+                          </span>
+                          <span className="text-xs px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300">
+                            {CATEGORY_LABELS[template.category]}
+                          </span>
+                        </div>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </section>
+        </aside>
+
+        {/* Main */}
+        <main className="flex-1 flex flex-col min-w-0 lg:overflow-hidden">
           {/* Toolbar */}
-          <div className="h-14 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 flex items-center px-4 space-x-2">
+          <div className="flex flex-wrap items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+            <span className="flex items-center text-sm font-mono text-gray-700 dark:text-gray-300 mr-auto min-w-0">
+              <Code2 className="w-4 h-4 mr-1.5 flex-shrink-0" aria-hidden="true" />
+              <span className="truncate">{code ? fileName : 'No contract yet'}</span>
+              {hasUnsavedEdits && <span className="ml-2 text-xs text-gray-500 font-sans">edited</span>}
+            </span>
             <button
-              onClick={handleCompile}
-              disabled={!code.trim() || isCompiling}
-              className="btn-secondary text-sm flex items-center disabled:opacity-50"
+              type="button"
+              onClick={() => compileCurrent()}
+              disabled={!code.trim() || isBusy}
+              title="Compile (Ctrl+S)"
+              className="btn-secondary text-sm flex items-center disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
             >
-              {isCompiling ? (
-                <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-              ) : (
-                <Play className="w-4 h-4 mr-2" />
-              )}
+              {isCompiling ? <Loader2 className="w-4 h-4 mr-2 animate-spin" aria-hidden="true" /> : <Play className="w-4 h-4 mr-2" aria-hidden="true" />}
               {isCompiling ? 'Compiling...' : 'Compile'}
             </button>
-            
+            {canFix && (
+              <button
+                type="button"
+                onClick={() => void handleFixWithAi()}
+                disabled={isBusy}
+                className="text-sm flex items-center px-3 py-2 rounded-lg border border-primary-300 dark:border-primary-700 text-primary-700 dark:text-primary-300 hover:bg-primary-50 dark:hover:bg-primary-900/30 active:bg-primary-100 dark:active:bg-primary-900/50 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+              >
+                <Wand2 className="w-4 h-4 mr-2" aria-hidden="true" />
+                Fix with AI
+              </button>
+            )}
             <button
-              onClick={handleDeploy}
-              disabled={!compileResult?.success || isDeploying || !isConnected}
-              className="btn-primary text-sm flex items-center disabled:opacity-50"
-            >
-              <Rocket className="w-4 h-4 mr-2" />
-              {isDeploying ? 'Deploying...' : 'Deploy'}
-            </button>
-
-            <div className="flex-1" />
-
-            <button
-              onClick={handleCopy}
+              type="button"
+              onClick={() => void handleCopy()}
               disabled={!code.trim()}
-              className="text-sm text-gray-600 dark:text-gray-400 hover:text-primary-600 flex items-center disabled:opacity-50"
+              className="text-sm flex items-center px-2.5 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
             >
-              {copied ? (
-                <>
-                  <CheckCircle className="w-4 h-4 mr-1" />
-                  Copied!
-                </>
-              ) : (
-                <>
-                  <Copy className="w-4 h-4 mr-1" />
-                  Copy
-                </>
-              )}
+              {copied ? <CheckCircle className="w-4 h-4 mr-1.5 text-green-600" aria-hidden="true" /> : <Copy className="w-4 h-4 mr-1.5" aria-hidden="true" />}
+              {copied ? 'Copied' : 'Copy'}
+            </button>
+            <button
+              type="button"
+              onClick={handleDownload}
+              disabled={!code.trim()}
+              className="text-sm flex items-center px-2.5 py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 active:bg-gray-200 dark:active:bg-gray-600 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+            >
+              <Download className="w-4 h-4 mr-1.5" aria-hidden="true" />
+              Download
+            </button>
+            <button
+              type="button"
+              onClick={openInIde}
+              disabled={!code.trim() || isGenerating}
+              className="btn-primary text-sm flex items-center disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-800"
+            >
+              <Rocket className="w-4 h-4 mr-2" aria-hidden="true" />
+              Deploy &amp; test in IDE
             </button>
           </div>
 
-          {/* Error/Status Messages */}
-          {(error || deploymentStatus || compilerLog.length > 0) && (
-            <div className="px-4 pt-4 space-y-2">
-              {error && (
-                <div className="flex items-start space-x-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
-                  <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
-                  <pre className="text-sm text-red-800 dark:text-red-200 whitespace-pre-wrap font-mono">{error}</pre>
-                </div>
-              )}
-              
-              {compilerLog.length > 0 && isCompiling && (
-                <div className="flex items-start space-x-2 p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg">
-                  <Loader2 className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5 animate-spin" />
-                  <div className="text-sm text-blue-800 dark:text-blue-200 font-mono">
-                    {compilerLog.map((log, i) => (
-                      <div key={i}>{log}</div>
-                    ))}
-                  </div>
-                </div>
-              )}
-              
-              {deploymentStatus && (
-                <div className="flex items-start space-x-2 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg">
-                  <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400 flex-shrink-0 mt-0.5" />
-                  <pre className="text-sm text-green-800 dark:text-green-200 whitespace-pre-wrap font-mono">
-                    {deploymentStatus}
-                  </pre>
-                </div>
-              )}
+          {/* Where the code came from */}
+          {origin?.kind === 'ai' && code && (
+            <div className="px-4 py-2 text-xs bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 flex-shrink-0" aria-hidden="true" />
+              <span>
+                Written by {modelLabel(origin.model)} on Cloudflare Workers AI from your description
+                {origin.repaired ? ', then corrected once using the compiler errors' : ''}. AI code can be wrong in ways a
+                compiler cannot catch: read it, test it in the IDE, and get an audit before it holds real funds.
+              </span>
+            </div>
+          )}
+          {origin?.kind === 'template' && code && (
+            <div className="px-4 py-2 text-xs bg-gray-50 dark:bg-gray-800/60 border-b border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300">
+              <span className="font-medium">{origin.template.name}:</span> {origin.template.description}
+            </div>
+          )}
+          {notice && (
+            <div className="px-4 py-2 text-xs bg-blue-50 dark:bg-blue-900/20 border-b border-blue-200 dark:border-blue-800 text-blue-900 dark:text-blue-200" role="status">
+              {notice}
             </div>
           )}
 
-          {/* Editor / Multi-file Playground */}
-          <div className="flex-1 overflow-hidden flex">
-            {/* Left: Editor area with file tabs */}
-            <div className={`${showPreview ? 'w-1/2' : 'flex-1'} border-r border-gray-200 dark:border-gray-700 flex flex-col bg-white dark:bg-gray-800`}>
-              <div className="flex items-center px-3 py-2 border-b border-gray-100 dark:border-gray-700 gap-2">
-                <div className="flex-1 flex items-center gap-1 overflow-x-auto">
-                  {files.map((f) => (
-                    <div
-                      key={f.name}
-                      className={`group flex items-center text-sm px-3 py-1 rounded-t-lg -mb-px cursor-pointer ${selectedFile === f.name ? 'bg-white dark:bg-gray-800 border border-b-0 border-gray-200 dark:border-gray-700 font-medium' : 'text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-700'}`}
-                      onClick={() => setSelectedFile(f.name)}
-                    >
-                      <span>{f.name}</span>
-                      {files.length > 1 && (
-                        <button
-                          onClick={(e) => { e.stopPropagation(); deleteFile(f.name); }}
-                          className="ml-2 opacity-0 group-hover:opacity-100 text-gray-400 hover:text-red-500 transition-opacity"
-                          title="Delete file"
-                        >
-                          <X className="w-3 h-3" />
-                        </button>
-                      )}
-                    </div>
-                  ))}
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setNewFileModalOpen(true)}
-                    title="New file"
-                    className="px-2 py-1 text-xs rounded hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    +
-                  </button>
-                  <button
-                    onClick={() => setShowPreview(s => !s)}
-                    title="Toggle preview"
-                    className="px-2 py-1 text-xs rounded hover:bg-gray-100 dark:hover:bg-gray-700"
-                  >
-                    {showPreview ? 'Hide Preview' : 'Show Preview'}
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex-1 overflow-hidden">
-                {selectedFile && selectedFile.endsWith('.sol') ? (
-                  // Keep legacy contract editor when editing .sol files
-                  <Editor
-                    height="100%"
-                    defaultLanguage="sol"
-                    language="sol"
-                    value={code}
-                    onChange={(value) => setCode(value || '')}
-                    theme={mode === 'dark' ? 'vs-dark' : 'light'}
-                    options={{
-                      minimap: { enabled: false },
-                      fontSize: 14,
-                      lineNumbers: 'on',
-                      scrollBeyondLastLine: false,
-                      automaticLayout: true,
-                      tabSize: 4,
-                      wordWrap: 'on',
-                    }}
-                    onMount={(editor) => { editorRef.current = editor; }}
-                  />
-                ) : (
-                  <Editor
-                    height="100%"
-                    defaultLanguage={getLanguageForFile(selectedFile || 'index.html')}
-                    language={getLanguageForFile(selectedFile || 'index.html')}
-                    value={files.find(f => f.name === selectedFile)?.content || ''}
-                    onChange={(value) => {
-                      updateFileContent(selectedFile, value || '');
-                      schedulePreviewUpdate();
-                    }}
-                    theme={mode === 'dark' ? 'vs-dark' : 'light'}
-                    options={{
-                      minimap: { enabled: false },
-                      fontSize: 14,
-                      lineNumbers: 'on',
-                      scrollBeyondLastLine: false,
-                      automaticLayout: true,
-                      tabSize: 2,
-                      wordWrap: 'on',
-                    }}
-                    onMount={(editor) => { editorRef.current = editor; }}
-                  />
-                )}
-              </div>
-            </div>
-
-            {/* Right: Live preview + console */}
-            {showPreview && (
-            <div className="flex-1 flex flex-col bg-white overflow-hidden">
-              <div className="flex-1 overflow-auto flex items-center justify-center bg-gray-100">
-                <div className="w-full h-full max-w-full max-h-full transition-all duration-300">
-                  <iframe
-                    key={previewKey}
-                    ref={iframeRef}
-                    title="Preview"
-                    className="w-full h-full bg-white"
-                    sandbox="allow-scripts allow-modals allow-forms allow-same-origin"
-                    srcDoc={buildPreviewSrcDoc()}
-                  />
-                </div>
-              </div>
-
-              {showConsole && (
-              <div className="h-48 bg-gray-900 border-t border-gray-700 flex flex-col">
-                <div className="flex items-center justify-between px-3 py-1.5 bg-gray-800 border-b border-gray-700">
-                  <div className="flex items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-terminal w-4 h-4 text-gray-400"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg>
-                    <span className="text-xs font-medium text-gray-400">Console</span>
-                    <span className="text-xs px-1.5 py-0.5 bg-gray-700 rounded text-gray-300">{consoleLogs.length}</span>
+          {/* Editor or empty state */}
+          <div className="h-[60vh] lg:h-auto lg:flex-1 min-h-0 bg-white dark:bg-gray-800">
+            {code || origin ? (
+              <Editor
+                height="100%"
+                language="sol"
+                path={fileName}
+                value={code}
+                onChange={(value) => setCode(value ?? '')}
+                onMount={handleEditorMount}
+                theme={mode === 'dark' ? 'vs-dark' : 'light'}
+                loading={<div className="h-full w-full animate-pulse bg-gray-100 dark:bg-gray-900" aria-label="Loading editor" />}
+                options={{
+                  minimap: { enabled: false },
+                  fontSize: 14,
+                  lineNumbers: 'on',
+                  scrollBeyondLastLine: false,
+                  automaticLayout: true,
+                  tabSize: 4,
+                  wordWrap: 'on',
+                  readOnly: isGenerating,
+                }}
+              />
+            ) : (
+              <div className="h-full flex items-center justify-center p-6">
+                <div className="max-w-lg text-center">
+                  <Sparkles className="w-10 h-10 mx-auto mb-3 text-primary-500" aria-hidden="true" />
+                  <h2 className="text-lg font-semibold mb-2">Start with a description or a template</h2>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+                    Write what the contract should do in the box on the left and press Generate. The AI writes Solidity,
+                    the compiler checks it, and any compile errors are sent back to the AI to fix. You can also pick one of
+                    the templates or write your own.
+                  </p>
+                  <div className="space-y-2 mb-4">
+                    {EXAMPLE_PROMPTS.slice(3).map((example) => (
+                      <button
+                        key={example}
+                        type="button"
+                        onClick={() => applyExample(example)}
+                        className="w-full text-left px-3 py-2 text-sm rounded-lg border border-gray-200 dark:border-gray-700 hover:border-primary-300 dark:hover:border-primary-700 hover:bg-gray-50 dark:hover:bg-gray-900/40 active:bg-gray-100 dark:active:bg-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+                      >
+                        {example}
+                      </button>
+                    ))}
                   </div>
-                  <div className="flex items-center gap-1">
-                    <button onClick={() => setConsoleLogs([])} className="p-1 hover:bg-gray-700 rounded transition-colors" title="Clear console">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-trash2 w-3.5 h-3.5 text-gray-400"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
-                    </button>
-                    <button onClick={() => setShowConsole(false)} className="p-1 hover:bg-gray-700 rounded transition-colors" title="Hide console">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-panel-bottom-close w-3.5 h-3.5 text-gray-400"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><line x1="3" x2="21" y1="15" y2="15"></line><path d="m15 8-3 3-3-3"></path></svg>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex-1 overflow-y-auto font-mono text-xs">
-                  {consoleLogs.map((log, i) => (
-                    <div key={i} className="flex items-start gap-2 px-3 py-1.5 border-b border-gray-800">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`w-4 h-4 ${log.type === 'error' ? 'text-red-500' : log.type === 'warn' ? 'text-yellow-400' : log.type === 'info' ? 'text-blue-500' : 'text-gray-400'}`}><circle cx="12" cy="12" r="10"></circle></svg>
-                      <span className={`flex-1 whitespace-pre-wrap break-all ${log.type === 'info' ? 'text-blue-400' : 'text-gray-300'}`}>{log.text}</span>
-                      <span className="text-gray-600 text-[10px]">{log.time}</span>
-                    </div>
-                  ))}
+                  <button
+                    type="button"
+                    onClick={startFromScratch}
+                    className="text-sm px-3 py-1.5 rounded-lg text-primary-700 dark:text-primary-300 hover:bg-primary-50 dark:hover:bg-primary-900/30 active:bg-primary-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors"
+                  >
+                    Write from scratch
+                  </button>
                 </div>
               </div>
-              )}
-              {!showConsole && (
-                <button
-                  onClick={() => setShowConsole(true)}
-                  className="h-8 bg-gray-800 border-t border-gray-700 flex items-center justify-center gap-2 text-xs text-gray-400 hover:bg-gray-700 transition-colors"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" x2="20" y1="19" y2="19"></line></svg>
-                  Console ({consoleLogs.length})
-                </button>
-              )}
-            </div>
             )}
           </div>
 
-          {/* Footer Info */}
-          {selectedTemplate && (
-            <div className="h-auto bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 p-4">
-              <div className="flex items-start justify-between">
-                <div>
-                  <h3 className="font-semibold mb-1">{selectedTemplate.name}</h3>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">{selectedTemplate.description}</p>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <span className={`text-xs px-2 py-1 rounded ${
-                    selectedTemplate.difficulty === 'beginner' 
-                      ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300'
-                      : selectedTemplate.difficulty === 'intermediate'
-                      ? 'bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300'
-                      : 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300'
-                  }`}>
-                    {selectedTemplate.difficulty}
+          {/* Compile results */}
+          {(code || result) && (
+            <section
+              className="lg:h-60 flex-shrink-0 overflow-auto border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-4"
+              aria-labelledby="compile-results-heading"
+              aria-live="polite"
+            >
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <h2 id="compile-results-heading" className="sr-only">
+                  Compiler output
+                </h2>
+                {isCompiling ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-primary-600" aria-hidden="true" />
+                    <span className="text-sm font-medium">{compileProgress ?? 'Compiling...'}</span>
+                  </>
+                ) : !result ? (
+                  <span className="text-sm text-gray-600 dark:text-gray-400">
+                    Not compiled yet. Press Compile or Ctrl+S to check the contract with the real Solidity compiler.
                   </span>
-                </div>
+                ) : result.success ? (
+                  <>
+                    <CheckCircle className="w-4 h-4 text-green-600" aria-hidden="true" />
+                    <span className="text-sm font-medium">
+                      Compiled with solc {result.compilerVersion} in {result.compileTime}ms
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <XCircle className="w-4 h-4 text-red-600" aria-hidden="true" />
+                    <span className="text-sm font-medium">
+                      {result.loadFailed
+                        ? 'The compiler did not load'
+                        : `Compilation failed with ${result.errors.length} error${result.errors.length === 1 ? '' : 's'}`}
+                    </span>
+                    {canFix && (
+                      <span className="text-xs text-gray-600 dark:text-gray-400">Fix the code, or press Fix with AI.</span>
+                    )}
+                  </>
+                )}
+                {result && !isCompiling && !resultIsCurrent && (
+                  <span className="text-xs px-2 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+                    The code changed since this compile
+                  </span>
+                )}
               </div>
-            </div>
-          )}
-        </div>
-      </div>
 
-      {/* New File Modal */}
-      {newFileModalOpen && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl p-6 w-full max-w-md mx-4">
-            <h3 className="text-lg font-semibold mb-4">Create New File</h3>
-            <input
-              type="text"
-              value={newFileName}
-              onChange={(e) => setNewFileName(e.target.value)}
-              placeholder="filename.html, styles.css, script.js, contract.sol..."
-              className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-900 mb-4 focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-              autoFocus
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') addNewFile();
-                if (e.key === 'Escape') { setNewFileModalOpen(false); setNewFileName(''); }
-              }}
-            />
-            <div className="flex gap-2 justify-end">
-              <button
-                onClick={() => { setNewFileModalOpen(false); setNewFileName(''); }}
-                className="px-4 py-2 text-sm rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={addNewFile}
-                disabled={!newFileName.trim()}
-                className="px-4 py-2 text-sm rounded-lg bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50"
-              >
-                Create
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              {isCompiling && (
+                <div className="space-y-2" aria-hidden="true">
+                  <div className="h-4 w-2/3 rounded bg-gray-100 dark:bg-gray-700 animate-pulse" />
+                  <div className="h-4 w-1/2 rounded bg-gray-100 dark:bg-gray-700 animate-pulse" />
+                </div>
+              )}
+
+              {result && !isCompiling && (
+                <div className="space-y-3">
+                  {[...result.errors, ...result.warnings].length > 0 && (
+                    <ul className="space-y-1.5">
+                      {[...result.errors, ...result.warnings].map((message, i) => {
+                        const clickable = resultIsCurrent && message.line !== undefined;
+                        const body = (
+                          <>
+                            {message.severity === 'error' ? (
+                              <XCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-red-600" aria-hidden="true" />
+                            ) : (
+                              <AlertTriangle className="w-4 h-4 mt-0.5 flex-shrink-0 text-amber-500" aria-hidden="true" />
+                            )}
+                            <span className="min-w-0">
+                              {message.line !== undefined && (
+                                <span className="font-mono text-xs text-gray-500 mr-2">
+                                  {message.file}:{message.line}:{message.column}
+                                </span>
+                              )}
+                              {message.line === undefined && message.file && message.file !== result.fileName && (
+                                <span className="font-mono text-xs text-gray-500 mr-2">{message.file}</span>
+                              )}
+                              <span className="break-words">{message.message}</span>
+                            </span>
+                          </>
+                        );
+                        const tone =
+                          message.severity === 'error'
+                            ? 'bg-red-50 dark:bg-red-900/20 text-red-900 dark:text-red-100'
+                            : 'bg-amber-50 dark:bg-amber-900/20 text-amber-900 dark:text-amber-100';
+                        return (
+                          <li key={`${message.severity}-${i}`}>
+                            {clickable ? (
+                              <button
+                                type="button"
+                                onClick={() => revealMessage(message)}
+                                className={cn(
+                                  'w-full text-left flex items-start gap-2 p-2 text-sm rounded-lg hover:ring-1 hover:ring-current active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
+                                  tone
+                                )}
+                              >
+                                {body}
+                              </button>
+                            ) : (
+                              <div className={cn('flex items-start gap-2 p-2 text-sm rounded-lg', tone)}>{body}</div>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+
+                  {result.success && (
+                    <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                      {deployable.map((contract) => {
+                        const runtimeBytes = byteLength(contract.deployedBytecode);
+                        const functions = contract.abi.filter((item) => item.type === 'function' && item.name);
+                        return (
+                          <div key={contract.name} className="p-3 rounded-lg border border-gray-200 dark:border-gray-700">
+                            <div className="font-medium text-sm truncate" title={contract.name}>
+                              {contract.name}
+                            </div>
+                            <div className="font-mono text-xs text-gray-600 dark:text-gray-400 mt-1 break-words">
+                              {constructorSignature(contract)}
+                            </div>
+                            <div className="text-xs text-gray-600 dark:text-gray-400 mt-1">
+                              {functions.length} function{functions.length === 1 ? '' : 's'} ·{' '}
+                              <span className={runtimeBytes > MAX_RUNTIME_BYTES ? 'text-red-600 font-medium' : ''}>
+                                {(runtimeBytes / 1024).toFixed(1)} KB runtime
+                              </span>
+                              {runtimeBytes > MAX_RUNTIME_BYTES && ' (over the 24 KB EIP-170 limit, so it cannot be deployed)'}
+                            </div>
+                          </div>
+                        );
+                      })}
+                      {nonDeployable.length > 0 && (
+                        <div className="p-3 rounded-lg border border-dashed border-gray-300 dark:border-gray-600 text-xs text-gray-600 dark:text-gray-400">
+                          Not deployable on their own (interfaces, abstract contracts or libraries used by the code above):{' '}
+                          {nonDeployable.map((contract) => contract.name).join(', ')}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {result.success && deployable.length > 0 && (
+                    <p className="text-xs text-gray-600 dark:text-gray-400">
+                      Next: press <span className="font-medium">Deploy &amp; test in IDE</span> to deploy it to the in-browser
+                      EVM with five funded test accounts, or to any network through your wallet.
+                    </p>
+                  )}
+                </div>
+              )}
+            </section>
+          )}
+        </main>
+      </div>
     </div>
   );
 }

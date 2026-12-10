@@ -15,7 +15,7 @@ import {
   Moon, Sun, Menu, X, Zap, BookOpen, Users, 
   Compass, ChevronDown, Code2, GraduationCap, Rocket,
   FileCode, Terminal, Layers, ArrowRight, Play, Sparkles,
-  FlaskConical, Code
+  FlaskConical, Code, Wand2
 } from 'lucide-react';
 import { useThemeStore } from '@/stores/themeStore';
 import WalletConnect from './WalletConnect';
@@ -198,10 +198,11 @@ export default function NavBar() {
   const learnItems: DropdownItem[] = [
     { label: 'Documentation', href: '/docs', icon: BookOpen, description: 'Comprehensive guides and API references', iconColor: 'text-blue-500' },
     { label: 'Tutorials', href: '/tutorials', icon: GraduationCap, description: 'Step-by-step learning paths', iconColor: 'text-emerald-500' },
-    { label: 'Examples', href: '/playground', icon: FileCode, description: 'Ready-to-use code templates', iconColor: 'text-amber-500' },
+    { label: 'Examples', href: '/examples', icon: FileCode, description: 'Ready-to-use code templates', iconColor: 'text-amber-500' },
   ];
 
   const buildItems: DropdownItem[] = [
+    { label: 'AI Contract Playground', href: '/playground', icon: Wand2, description: 'Describe a contract, AI writes and compiles it', badge: 'New', iconColor: 'text-amber-500' },
     { label: 'AI Sandbox', href: '/sandbox', icon: Sparkles, description: 'AI-powered coding environment', badge: 'New', iconColor: 'text-violet-500' },
     { label: 'Web Sandbox', href: '/ide?type=web', icon: Terminal, description: 'HTML, CSS, JS, React, Vue', iconColor: 'text-blue-500' },
     { label: 'Solidity IDE', href: '/ide?type=solidity', icon: Code, description: 'Smart contract development', iconColor: 'text-purple-500' },

@@ -1,6 +1,7 @@
 // Cloudflare Workers deployment for the Smart Contract Playground.
 // Static files come from dist/ through Workers Static Assets; the Worker in
-// worker/ only runs for /api/* (translation via Workers AI, cached in KV).
+// worker/ only runs for /api/*: UI translation (Workers AI, cached in KV) and
+// Solidity contract generation (Workers AI, rate limited per visitor).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "smart-contract-playground",
@@ -21,6 +22,13 @@
     {
       "binding": "TRANSLATIONS",
       "id": "c89cb9d05b1a45c8904de468d75289de"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "GENERATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 6, "period": 60 }
     }
   ],
   "observability": {
