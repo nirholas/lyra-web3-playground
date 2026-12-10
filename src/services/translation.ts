@@ -6,17 +6,16 @@
 
 import { getErrorMessage } from '../utils/errors';
 
-// Use serverless function in production, local server in dev
+// Production is served by the Cloudflare Worker in worker/; dev uses the local Express server
 const getTranslateUrl = () => {
   if (import.meta.env.PROD) {
-    // In production, use Vercel serverless function
     return '/api/translate';
   }
   // In development, use local Express server
   return (import.meta.env.VITE_API_URL || 'http://localhost:3001/api') + '/translate';
 };
 
-const CACHE_KEY = 'lyra-translations-cache';
+const CACHE_KEY = 'playground-translations-cache';
 const CACHE_VERSION = 1;
 
 interface TranslationCache {
@@ -89,7 +88,7 @@ export function clearTranslationCache(): void {
 }
 
 /**
- * Translate texts using the server API (which calls Groq)
+ * Translate texts using the translation API
  */
 export async function translateTexts(
   texts: Record<string, string>,
@@ -130,6 +129,12 @@ export async function translateTexts(
 
     const data = await response.json();
     
+    if (data.fallback) {
+      // The server returned the source text untranslated; caching it would pin
+      // this language to English until the cache expires.
+      return { translations: texts, fromCache: false, error: data.error || 'Translation unavailable' };
+    }
+
     if (data.translations) {
       // Merge with existing cache
       const existingCache = getCachedTranslations(targetLanguage) || {};
@@ -138,8 +143,7 @@ export async function translateTexts(
       
       return { 
         translations: mergedTranslations, 
-        fromCache: false,
-        error: data.fallback ? 'Used fallback translations' : undefined
+        fromCache: false
       };
     }
 
@@ -175,10 +179,12 @@ export async function translateAllStrings(
   }
 
   let allTranslations: Record<string, string> = cached ? { ...cached } : {};
-  
+  let complete = true;
+
   for (const batch of batches) {
-    const { translations } = await translateTexts(batch, targetLanguage);
+    const { translations, error } = await translateTexts(batch, targetLanguage);
     allTranslations = { ...allTranslations, ...translations };
+    if (error) complete = false;
     
     // Small delay between batches to respect rate limits
     if (batches.length > 1) {
@@ -186,8 +192,10 @@ export async function translateAllStrings(
     }
   }
 
-  // Cache the complete translations
-  cacheTranslations(targetLanguage, allTranslations);
+  // Cache only a fully translated set; a failed batch holds source text
+  if (complete) {
+    cacheTranslations(targetLanguage, allTranslations);
+  }
   
   return allTranslations;
 }
