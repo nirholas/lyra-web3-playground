@@ -247,10 +247,12 @@ pragma solidity ^0.8.20;
  * - Secure withdrawal patterns
  * - Events for off-chain tracking
  * 
- * Try these interactions:
- * 1. Call deposit() with some ETH value
- * 2. Wait a bit, then call getRewards() to see earned yield
- * 3. Call withdraw() to get your ETH + rewards back
+ * Try these interactions (on the JavaScript VM, with free play ETH):
+ * 1. Call deposit() with a value of at least 0.01 ether
+ * 2. Wait a bit, then call calculateRewards(yourAddress) to see earned yield
+ * 3. From the deploying account, call fundVault() with some ETH so the
+ *    vault can pay rewards
+ * 4. Call withdraw() to get your ETH + rewards back
  */
 
 contract StakingVault {

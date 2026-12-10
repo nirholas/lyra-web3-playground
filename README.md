@@ -15,15 +15,27 @@ Smart Contract Playground (formerly Lyra Web3 Playground) is a free, browser-bas
 
 ---
 
-## Start in 30 seconds
+## Start here: your first contract, with no wallet and no funds
 
-1. Open the [Solidity IDE](https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity).
-2. Pick a template, or paste your own contract.
-3. Press **Compile** (or `Ctrl+S`), then deploy to the in-browser JavaScript VM and call its functions.
+This path runs entirely in your browser tab. You do not need a wallet, an account, an API key, test ETH or real money, and nothing you do can cost anything.
 
-Or describe the contract you want in the [AI Contract Playground](https://smart-contract-playground.nirholas.workers.dev/playground): AI writes it, the compiler checks it, and one click opens it in the IDE to deploy.
+1. Open the [Solidity IDE](https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity). It opens with an example contract, `StakingVault.sol`.
+2. Press **Compile** (or `Ctrl+S`). Errors and warnings appear under the editor.
+3. Open the **Deploy** panel. Leave the environment on **JavaScript VM**: a real EVM running in this tab with five test accounts funded with play ETH. Press **Deploy**.
+4. Call the deployed contract. Send `0.01` ether to `deposit()`, then read `totalDeposits` and `getStakeInfo(<your account>)` to see the state change. Try sending `0.001` ether to `deposit()` to see a revert reason ("Below minimum deposit").
+5. Reload the page to reset everything and start again.
 
-When you are ready for a real network, connect MetaMask and deploy to a testnet such as Sepolia.
+When that works, pick another of the templates, or describe a contract in the [AI Contract Playground](https://smart-contract-playground.nirholas.workers.dev/playground): AI writes it, the compiler checks it, and one click opens it in the IDE. For guided exercises, see [Who is this for?](#who-is-this-for) below.
+
+### Later, and only when you choose to: real networks
+
+| Step | Needs | Costs |
+|---|---|---|
+| JavaScript VM (the path above) | Nothing | Nothing. Play ETH in your browser tab |
+| Testnet, such as Sepolia | A browser wallet such as MetaMask, plus free test ETH from a faucet | Nothing. Test ETH has no value |
+| Mainnet | A browser wallet holding real ETH | Real money. Every deploy and transaction pays gas, and deployed contracts cannot be undone |
+
+Choose **Browser wallet** in the Deploy panel to use a testnet or mainnet: the IDE deploys to whatever network your wallet is connected to, so check the network in your wallet before you confirm. Stay on the JavaScript VM or a testnet while learning, and never paste a private key or seed phrase into any website, this one included.
 
 ## Environments
 
