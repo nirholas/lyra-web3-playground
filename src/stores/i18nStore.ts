@@ -54,7 +54,7 @@ export const baseTranslations: Record<string, string> = {
     'hero.cta.explore': 'Explore Examples',
     
     // Features
-    'features.title': 'Revolutionary Features',
+    'features.title': 'Features',
     'features.ai.title': 'AI Code Whisperer',
     'features.ai.description': 'Real-time AI analysis with voice control',
     'features.timemachine.title': 'Time Machine',
@@ -63,7 +63,7 @@ export const baseTranslations: Record<string, string> = {
     'features.exploit.description': 'Learn security by hacking safely',
     'features.arena.title': 'Collaborative Arena',
     'features.arena.description': 'Code with AI teammates',
-    'features.neural.title': 'Neural Gas Oracle',
+    'features.neural.title': 'Gas Pattern Scanner',
     'features.neural.description': 'ML-powered gas optimization',
     'features.crosschain.title': 'Cross-Chain Dream Weaver',
     'features.crosschain.description': 'Simulated multi-chain rollout planner',

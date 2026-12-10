@@ -151,7 +151,7 @@ export default function ContractTimeMachine({
   };
 
   const simulateFuture = async () => {
-    onLog('info', '🔮 Simulating contract execution across multiple scenarios...');
+    onLog('info', '🔮 Running a scripted what-if simulation. Outcomes are random and your contract is not executed.');
     
     // Simulate different scenarios
     const scenarios = [
@@ -170,7 +170,7 @@ export default function ContractTimeMachine({
       const result: SimulationResult = {
         success,
         gasUsed: estimateGas(currentCode) * (Math.random() * 0.5 + 0.75),
-        outcome: success ? '✅ Executed successfully' : '❌ Transaction reverted',
+        outcome: success ? '✅ Simulated: succeeded' : '❌ Simulated: reverted',
         stateChanges: {
           balance: success ? 'increased' : 'unchanged',
           storage: success ? 'updated' : 'reverted'
@@ -179,7 +179,7 @@ export default function ContractTimeMachine({
       };
 
       results.push(result);
-      onLog(success ? 'success' : 'error', `${scenario.name}: ${result.outcome}`);
+      onLog('info', `${scenario.name}: ${result.outcome}`);
     }
 
     setSimulationResults(results);
@@ -362,7 +362,7 @@ export default function ContractTimeMachine({
                           snapshot.securityScore > 80 ? 'text-green-600' : 
                           snapshot.securityScore > 60 ? 'text-yellow-600' : 'text-red-600'
                         }`} />
-                        <span>Security: {snapshot.securityScore}/100</span>
+                        <span>Keyword score: {snapshot.securityScore}/100</span>
                       </div>
                     )}
                   </div>
@@ -403,7 +403,7 @@ export default function ContractTimeMachine({
             {simulationResults.map((result, i) => (
               <div key={i} className={`flex items-center justify-between ${result.success ? 'text-green-700' : 'text-red-700'}`}>
                 <span>Scenario {i + 1}</span>
-                <span>{(result.gasUsed / 1000).toFixed(1)}k gas</span>
+                <span>~{(result.gasUsed / 1000).toFixed(1)}k gas (illustrative)</span>
               </div>
             ))}
           </div>

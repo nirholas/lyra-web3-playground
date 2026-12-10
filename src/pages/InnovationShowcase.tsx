@@ -15,7 +15,6 @@ import {
   Sparkles,
   Rocket,
   Target,
-  Award,
   Code2,
   Heart,
   Globe,
@@ -25,7 +24,7 @@ import {
 export default function InnovationShowcase() {
   useSEO({
     title: 'Innovation Lab',
-    description: 'Cutting-edge Web3 development tools: AI Code Whisperer, Contract Time Machine, Exploit Lab, Neural Gas Oracle, and Cross-Chain DreamWeaver.',
+    description: 'Experimental concept demos: AI Code Whisperer, Contract Time Machine, Exploit Lab, Gas Pattern Scanner, and Cross-Chain DreamWeaver.',
     path: '/innovation'
   });
 
@@ -33,46 +32,46 @@ export default function InnovationShowcase() {
     {
       icon: <Brain className="w-12 h-12" />,
       title: 'AI Code Whisperer',
-      description: 'Real-time AI analysis with voice control. Detects vulnerabilities, optimizes gas, and suggests improvements as you type.',
+      description: 'Rule-based checks that run as you type and flag a few well-known vulnerability and gas patterns. No AI model is called and the voice control is simulated.',
       gradient: 'from-purple-600 to-blue-600',
-      stats: ['94% accuracy', 'Voice-enabled', 'Auto-fix'],
-      demo: 'Live vulnerability detection in milliseconds',
+      stats: ['Rule-based', 'Simulated voice', 'Not an audit'],
+      demo: 'Pattern checks that re-run on every edit',
       link: '/innovation/ai-whisperer'
     },
     {
       icon: <History className="w-12 h-12" />,
       title: 'Contract Time Machine',
-      description: 'Travel through your code\'s evolution. Fork realities, simulate futures, and explore alternative implementations.',
+      description: 'Save snapshots of your code, restore or fork them, and run a scripted what-if simulation. Snapshots stay in your browser and the simulated outcomes are random.',
       gradient: 'from-indigo-600 to-purple-600',
-      stats: ['Time travel', 'Fork realities', 'Predict outcomes'],
-      demo: 'Replay your entire development journey',
+      stats: ['Snapshots', 'Forks', 'Simulated outcomes'],
+      demo: 'Restore any snapshot you saved',
       link: '/innovation/time-machine'
     },
     {
       icon: <Shield className="w-12 h-12" />,
       title: 'Ethical Exploit Lab',
-      description: 'Learn security by attacking your own contracts. Test reentrancy, overflows, and flash loan attacks in a safe sandbox.',
+      description: 'Step through six simulated attack scenarios such as reentrancy, overflow and flash loans. A keyword scan picks the scenarios, and outcomes are scripted and random. Nothing runs against a real contract.',
       gradient: 'from-red-600 to-orange-600',
-      stats: ['6 attack vectors', '100% ethical', 'Real exploits'],
-      demo: 'Hack yourself before hackers do',
+      stats: ['6 scenarios', 'Simulation', 'Educational'],
+      demo: 'Walk through how each attack works',
       link: '/innovation/exploit-lab'
     },
     {
       icon: <Users className="w-12 h-12" />,
       title: 'Collaborative Arena',
-      description: 'Code with AI teammates. Compete in challenges, earn bounties, and learn from AI mentors in real-time.',
+      description: 'Work through three challenges with scripted AI teammates. The teammates post canned suggestions and test results are random, so it is a UI demo of the idea.',
       gradient: 'from-violet-600 to-fuchsia-600',
-      stats: ['Live collab', 'AI teammates', 'Earn rewards'],
-      demo: 'Multi-player coding with AI assistants',
+      stats: ['3 challenges', 'Scripted teammates', 'In-app points'],
+      demo: 'See how a collaborative session could look',
       link: '/innovation/arena'
     },
     {
       icon: <Zap className="w-12 h-12" />,
-      title: 'Neural Gas Oracle',
-      description: 'ML-powered gas optimization. Train neural networks on 100k+ contracts to predict and reduce gas costs.',
+      title: 'Gas Pattern Scanner',
+      description: 'Counts gas-heavy patterns in your Solidity (storage mappings, loops, external calls) with pattern matching and lists the usual fixes. It does not measure or predict gas.',
       gradient: 'from-cyan-600 to-blue-600',
-      stats: ['3 ML models', 'Live predictions', '70% savings'],
-      demo: 'AI learns from blockchain to save you gas',
+      stats: ['Heuristic', 'Pattern matching', 'No gas numbers'],
+      demo: 'Spot the usual gas hotspots in your code',
       link: '/innovation/gas-oracle'
     },
     {
@@ -81,7 +80,7 @@ export default function InnovationShowcase() {
       description: 'A simulated multi-chain rollout across 8 networks with illustrative cost estimates. Nothing is sent on chain; real deploys happen in the Solidity IDE.',
       gradient: 'from-emerald-600 to-teal-600',
       stats: ['8 networks modelled', 'Simulation', 'No wallet needed'],
-      demo: 'One contract, infinite chains',
+      demo: 'Walk through a multi-chain rollout without a wallet',
       link: '/innovation/cross-chain'
     }
   ];
@@ -105,12 +104,12 @@ export default function InnovationShowcase() {
           </div>
           
           <h1 className="text-7xl font-black mb-6 bg-gradient-to-r from-white via-purple-200 to-pink-200 bg-clip-text text-transparent">
-            The Future of<br />Web3 Development
+            Experiments for<br />Learning Web3
           </h1>
           
           <p className="text-2xl text-purple-200 mb-4 max-w-3xl mx-auto">
-            AI-powered, time-traveling, vulnerability-testing, collaborative coding platform
-            that makes building smart contracts feel like magic ✨
+            Six small demos for learning smart contracts: rule-based code checks, code snapshots,
+            simulated attacks, scripted AI teammates, a gas pattern scanner and a multi-chain rollout walkthrough.
           </p>
           
           <p className="text-sm text-amber-300/80 mb-8 max-w-2xl mx-auto bg-amber-500/10 px-4 py-2 rounded-lg border border-amber-500/20">
@@ -135,12 +134,10 @@ export default function InnovationShowcase() {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-4 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-2 gap-8 max-w-md mx-auto">
             {[
-              { icon: <Brain />, label: 'AI Concepts', value: '5+' },
               { icon: <Target />, label: 'Demo Features', value: '6' },
-              { icon: <Shield />, label: 'Attack Types', value: '6' },
-              { icon: <Award />, label: 'Learning Paths', value: '3' }
+              { icon: <Shield />, label: 'Attack Types', value: '6' }
             ].map((stat, i) => (
               <div key={i} className="bg-white/10 backdrop-blur-lg rounded-xl p-6 border border-white/20">
                 <div className="text-4xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
@@ -160,7 +157,7 @@ export default function InnovationShowcase() {
           <div className="text-center mb-12">
             <h2 className="text-5xl font-black mb-4">Innovation Lab</h2>
             <p className="text-xl text-purple-200">
-              Exploring the future of Web3 development. These concept demos showcase what's possible.
+              Small experiments that show an idea. Each card says what its code really does.
             </p>
             <span className="inline-block mt-3 px-3 py-1 bg-amber-500/20 text-amber-300 text-sm rounded-full border border-amber-500/30">
               🔬 Experimental • Concept Demos
@@ -233,14 +230,14 @@ export default function InnovationShowcase() {
               },
               {
                 step: '2',
-                title: 'AI Analyzes',
-                description: 'Real-time AI detects vulnerabilities, optimizes gas, and suggests improvements',
+                title: 'Checks Run',
+                description: 'Rule-based checks flag known vulnerability and gas patterns as you edit',
                 icon: <Brain className="w-8 h-8" />
               },
               {
                 step: '3',
-                title: 'Deploy & Learn',
-                description: 'Test exploits, collaborate with AI, and travel through code history',
+                title: 'Explore & Learn',
+                description: 'Try the simulated attacks, scripted teammates and code snapshots',
                 icon: <Rocket className="w-8 h-8" />
               }
             ].map((step, i) => (
@@ -262,15 +259,14 @@ export default function InnovationShowcase() {
 
         {/* Tech Stack */}
         <div className="text-center mb-20">
-          <h2 className="text-4xl font-black mb-8">Powered By Cutting-Edge AI</h2>
+          <h2 className="text-4xl font-black mb-8">What They Are Built With</h2>
           <div className="flex items-center justify-center space-x-8 flex-wrap gap-4">
             {[
-              'LSTM Networks',
-              'Transformer Models',
-              'Pattern Recognition',
-              'Real-time Analysis',
-              'Neural Gas Prediction',
-              'Voice Control'
+              'Keyword and regex checks',
+              'Scripted simulations',
+              'In-browser state',
+              'No AI model calls',
+              'No wallet needed'
             ].map((tech, i) => (
               <div
                 key={i}
@@ -284,9 +280,9 @@ export default function InnovationShowcase() {
 
         {/* CTA */}
         <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-12 text-center">
-          <h2 className="text-5xl font-black mb-6">Ready to Experience the Future?</h2>
+          <h2 className="text-5xl font-black mb-6">Try the Demos</h2>
           <p className="text-2xl mb-8 text-white/90">
-            Join thousands of developers learning Web3 with AI superpowers
+            Open the sandbox, write some Solidity and switch on a demo panel
           </p>
           <Link
             to="/sandbox"
@@ -302,10 +298,10 @@ export default function InnovationShowcase() {
         <div className="text-center mt-16 text-purple-300">
           <Heart className="w-6 h-6 inline text-pink-500 animate-pulse" />
           <p className="mt-4">
-            Built with passion for the Web3 community
+            Experimental demos. For real compiles, tests and deploys use the Solidity IDE.
           </p>
           <p className="text-sm mt-2 text-purple-400">
-            Featuring AI Code Whisperer • Time Machine • Exploit Lab • Collaborative Arena • Neural Gas Oracle
+            AI Code Whisperer • Time Machine • Exploit Lab • Collaborative Arena • Gas Pattern Scanner • Dream Weaver
           </p>
         </div>
       </div>

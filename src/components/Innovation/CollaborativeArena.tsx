@@ -256,10 +256,10 @@ export default function CollaborativeArena({
     if (!challenge) return;
 
     // Simulate testing
-    onLog('info', '🧪 Testing solution...');
+    onLog('info', '🧪 Simulated test run (the result is random, your code is not executed)...');
     
     setTimeout(() => {
-      const success = Math.random() > 0.3; // 70% success rate for demo
+      const success = Math.random() > 0.3;
       
       if (success) {
         endChallenge(true);
@@ -269,8 +269,8 @@ export default function CollaborativeArena({
           prev.map(p => ({ ...p, score: p.score + 50 }))
         );
       } else {
-        addMessage('system', '❌ Tests failed. Check the hints!', 'system');
-        onLog('error', '❌ Solution doesn\'t pass all test cases');
+        addMessage('system', '❌ Simulated test run failed. The result is random, try submitting again.', 'system');
+        onLog('warning', '❌ Simulated test run failed (random outcome)');
       }
     }, 1500);
   };

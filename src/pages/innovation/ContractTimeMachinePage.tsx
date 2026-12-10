@@ -68,7 +68,7 @@ export default function ContractTimeMachinePage() {
                 <Sparkles className="w-6 h-6 text-yellow-300" />
               </h1>
               <p className="text-indigo-200 mt-1">
-                Travel through code history, fork realities, and simulate future executions
+                Save snapshots of your code, fork them, and run a scripted what-if simulation
               </p>
             </div>
           </div>
@@ -129,19 +129,19 @@ export default function ContractTimeMachinePage() {
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-indigo-600 dark:text-indigo-400">⏪ Time Travel</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Navigate through every version of your code with precision
+              Restore any snapshot you saved. Snapshots live in this browser tab and are not shared.
             </p>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-purple-600 dark:text-purple-400">🔀 Fork Reality</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Create parallel timelines to explore different implementations
+              Branch from a snapshot to try a different implementation.
             </p>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-blue-600 dark:text-blue-400">🔮 Future Simulation</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Predict how your contract will behave under various conditions
+              Runs four scripted scenarios with random outcomes. It does not execute your contract and predicts nothing.
             </p>
           </div>
         </div>

@@ -65,7 +65,7 @@ export default function AICodeWhispererPage() {
                 <Sparkles className="w-6 h-6 text-yellow-300" />
               </h1>
               <p className="text-purple-200 mt-1">
-                Real-time vulnerability detection, gas optimization, and security insights powered by AI
+                Rule-based checks for common vulnerabilities and gas pitfalls as you type. A concept demo: no AI model is called.
               </p>
             </div>
           </div>
@@ -79,7 +79,7 @@ export default function AICodeWhispererPage() {
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
             <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-3">
               <h2 className="font-semibold text-gray-900 dark:text-white">Smart Contract Code</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">Edit the code to see AI analysis in real-time</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">Edit the code to re-run the rule checks</p>
             </div>
             <textarea
               value={code}
@@ -126,19 +126,19 @@ export default function AICodeWhispererPage() {
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-purple-600 dark:text-purple-400">🔍 Vulnerability Detection</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Detects 94% of common smart contract vulnerabilities instantly
+              Flags a handful of well-known patterns with text matching (reentrancy ordering, unchecked low-level calls, pre-0.8 arithmetic). It is not an audit and misses most issues.
             </p>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-blue-600 dark:text-blue-400">⚡ Gas Optimization</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              AI-powered suggestions to reduce gas costs by up to 70%
+              Points out loops and gives the standard advice. It does not measure gas.
             </p>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-green-600 dark:text-green-400">🎤 Voice Control</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Hands-free coding with voice commands and dictation
+              Simulated: no microphone is used. It runs one sample command to show the flow.
             </p>
           </div>
         </div>

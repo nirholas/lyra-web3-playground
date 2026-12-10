@@ -844,7 +844,7 @@ render(<TokenCard />);`
         <div className="mb-12">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold mb-2">41 Contract Templates</h2>
-            <p className="text-gray-600 dark:text-gray-400">Browse our library of production-ready smart contracts</p>
+            <p className="text-gray-600 dark:text-gray-400">Browse the library of Solidity and Solana contract templates</p>
           </div>
           <div className="bg-white dark:bg-black rounded-xl shadow-lg dark:shadow-[0_0_30px_rgba(255,255,255,0.04)] border border-gray-200 dark:border-white/10 overflow-hidden">
             <div className="max-h-96 overflow-y-auto p-4">
@@ -1167,7 +1167,7 @@ render(<TokenCard />);`
               </div>
             </Link>
 
-            {/* Neural Gas Oracle */}
+            {/* Gas Pattern Scanner */}
             <Link to="/innovation" className="group card border-dashed hover:border-gray-500 dark:hover:border-gray-400 transition-all">
               <div className="flex items-start justify-between mb-4">
                 <div className="p-3 bg-gray-200 dark:bg-gray-700 rounded-xl group-hover:scale-110 transition-transform">
@@ -1178,14 +1178,14 @@ render(<TokenCard />);`
                 </span>
               </div>
               <h3 className="text-xl font-semibold mb-2 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">
-                Neural Gas Oracle
+                Gas Pattern Scanner
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                Machine learning-powered gas prediction and optimization with multiple neural network models.
+                Scans your Solidity for gas-heavy patterns (storage mappings, loops, external calls) and lists the usual fixes. Pattern matching, not a trained model.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">ML Models</span>
-                <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">Optimize</span>
+                <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">Heuristic</span>
+                <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">Gas tips</span>
               </div>
             </Link>
 

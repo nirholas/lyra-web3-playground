@@ -23,31 +23,31 @@ export default function InnovationTour({ onClose }: { onClose: () => void }) {
   const steps: TourStep[] = [
     {
       title: 'Welcome to Innovation Mode!',
-      description: 'Experience the future of Web3 development with AI-powered tools that make learning smart contracts feel like magic.',
+      description: 'Six concept demos for learning smart contracts. They run in your browser and are simulations or rule-based checks, not production tools.',
       feature: 'Overview',
       emoji: '🚀',
       gradient: 'from-purple-600 to-pink-600',
-      preview: '6 revolutionary features await you'
+      preview: '6 concept demos to try'
     },
     {
       title: 'AI Code Whisperer',
-      description: 'Get real-time vulnerability detection, gas optimization suggestions, and security insights as you type. Voice control included!',
-      feature: 'Real-time AI Analysis',
+      description: 'Rule-based checks for a few well-known vulnerability and gas patterns as you type. No AI model is called, and the voice control is simulated.',
+      feature: 'Rule-Based Code Checks',
       emoji: '🧠',
       gradient: 'from-purple-600 to-blue-600',
-      preview: 'Detects 94% of vulnerabilities instantly'
+      preview: 'Flags a few known patterns as you type'
     },
     {
       title: 'Contract Time Machine',
-      description: 'Travel through your code history, fork realities to explore alternatives, and simulate future executions. Never lose progress again!',
+      description: 'Save snapshots of your code, fork them to try alternatives, and run a scripted what-if simulation. Snapshots stay in your browser.',
       feature: 'Time Travel & Forking',
       emoji: '⏰',
       gradient: 'from-indigo-600 to-purple-600',
-      preview: 'Explore infinite parallel realities'
+      preview: 'Snapshots, forks and what-if runs'
     },
     {
       title: 'Ethical Exploit Laboratory',
-      description: 'Learn security by attacking your own contracts. Test reentrancy, overflows, and 6 other attack vectors in a safe sandbox.',
+      description: 'Learn security by attacking your own contracts. Step through 6 simulated attack scenarios, including reentrancy and overflow. Outcomes are scripted, nothing runs against a real contract.',
       feature: 'Security Testing',
       emoji: '🛡️',
       gradient: 'from-red-600 to-orange-600',
@@ -55,35 +55,35 @@ export default function InnovationTour({ onClose }: { onClose: () => void }) {
     },
     {
       title: 'Collaborative Arena',
-      description: 'Code with AI teammates! Summon CodePilot, Professor AI, or Security Auditor. Compete in challenges and earn bounties.',
+      description: 'Code with scripted AI teammates (CodePilot, Professor AI, Security Auditor) and work through challenges for in-app points. The teammates post canned suggestions.',
       feature: 'AI Collaboration',
       emoji: '👥',
       gradient: 'from-violet-600 to-fuchsia-600',
-      preview: 'Real-time coding with AI mentors'
+      preview: 'Scripted teammates, in-app points'
     },
     {
-      title: 'Neural Gas Oracle',
-      description: 'ML models trained on 100k+ contracts predict and optimize gas costs. 3 neural networks with 94% accuracy.',
-      feature: 'ML-Powered Optimization',
+      title: 'Gas Pattern Scanner',
+      description: 'Counts gas-heavy patterns in your Solidity (mappings, loops, external calls) and lists the standard fixes. Pattern matching, not a trained model.',
+      feature: 'Gas Pattern Scan',
       emoji: '🔮',
       gradient: 'from-cyan-600 to-blue-600',
-      preview: 'Save up to 70% on gas costs'
+      preview: 'See which lines usually cost the most gas'
     },
     {
       title: 'Cross-Chain Dream Weaver',
-      description: 'Deploy to 8 blockchains with one click. Smart AI deployment, auto-bridge setup, and cost optimization included.',
-      feature: 'Multi-Chain Deployment',
+      description: 'A simulated rollout across 8 networks with illustrative cost estimates. Nothing is sent on chain.',
+      feature: 'Multi-Chain Simulation',
       emoji: '🌐',
       gradient: 'from-emerald-600 to-teal-600',
-      preview: 'One contract, infinite chains'
+      preview: 'Walk through a multi-chain rollout without a wallet'
     },
     {
       title: 'Ready to Build?',
-      description: 'Click the "Activate Innovation" button in the sandbox to unlock all these revolutionary features. The future of Web3 development is here!',
+      description: 'Click the "Activate Innovation" button in the sandbox to try all of these concept demos.',
       feature: 'Get Started',
       emoji: '✨',
       gradient: 'from-pink-600 to-purple-600',
-      preview: 'Let\'s change the game together'
+      preview: 'Everything runs locally in your browser'
     }
   ];
 
@@ -140,13 +140,13 @@ export default function InnovationTour({ onClose }: { onClose: () => void }) {
                 <div className="text-3xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
                   6
                 </div>
-                <div className="text-xs text-purple-200">Revolutionary Features</div>
+                <div className="text-xs text-purple-200">Concept Demos</div>
               </div>
               <div className="p-4 bg-white/5 rounded-lg text-center">
                 <div className="text-3xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">
-                  94%
+                  0
                 </div>
-                <div className="text-xs text-purple-200">AI Accuracy</div>
+                <div className="text-xs text-purple-200">Wallets or AI calls needed</div>
               </div>
               <div className="p-4 bg-white/5 rounded-lg text-center">
                 <div className="text-3xl font-black bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-2">

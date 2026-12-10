@@ -12,7 +12,6 @@ import {
   Shield,
   Zap,
   Eye,
-  TrendingUp,
   AlertTriangle,
   CheckCircle2,
   XCircle,
@@ -30,8 +29,6 @@ interface AIInsight {
   message: string;
   code?: string;
   fix?: string;
-  confidence: number;
-  gasImpact?: number;
   line?: number;
 }
 
@@ -63,7 +60,7 @@ export default function AICodeWhisperer({
     "🧠 Analyzing contract architecture...",
     "🔍 Detecting potential vulnerabilities...",
     "⚡ Computing gas optimizations...",
-    "🎯 Learning from 10,000+ contracts...",
+    "🎯 Matching known vulnerability patterns...",
     "🛡️ Checking security patterns...",
     "💎 Discovering best practices...",
     "🚀 Predicting deployment scenarios...",
@@ -84,27 +81,21 @@ export default function AICodeWhisperer({
     };
   }, [code, predictiveMode]);
 
-  const analyzeCode = async (contractCode: string) => {
+  const analyzeCode = (contractCode: string) => {
     setIsAnalyzing(true);
     const thinkingPhrase = thinkingPhrases[Math.floor(Math.random() * thinkingPhrases.length)];
     setAiThinking(thinkingPhrase);
-
-    // Simulate advanced AI analysis
-    await new Promise(resolve => setTimeout(resolve, 800));
 
     const newInsights: AIInsight[] = [];
 
     // 1. Gas Optimization Detection
     if (contractCode.includes('for') || contractCode.includes('while')) {
-      const gasImpact = Math.floor(Math.random() * 50000) + 10000;
       newInsights.push({
         id: `gas-${Date.now()}`,
         type: 'optimization',
-        severity: gasImpact > 30000 ? 'warning' : 'info',
-        title: '⚡ Gas Optimization Detected',
-        message: `Loop detected. Potential gas savings: ~${gasImpact.toLocaleString()} gas`,
-        confidence: 0.87,
-        gasImpact,
+        severity: 'info',
+        title: '⚡ Loop Found',
+        message: 'The source contains a loop. Gas cost grows with every iteration, so an unbounded loop can run out of gas.',
         fix: 'Consider using mappings or limiting loop iterations'
       });
     }
@@ -119,7 +110,6 @@ export default function AICodeWhisperer({
           severity: 'critical',
           title: '🚨 Reentrancy Vulnerability',
           message: 'External call before state update. Critical reentrancy risk detected!',
-          confidence: 0.94,
           fix: 'Use ReentrancyGuard or Checks-Effects-Interactions pattern'
         });
       }
@@ -133,7 +123,6 @@ export default function AICodeWhisperer({
         severity: 'success',
         title: '✅ Good Security Pattern',
         message: 'Access control detected. Consider using OpenZeppelin AccessControl for role-based permissions.',
-        confidence: 0.91
       });
     }
 
@@ -146,7 +135,6 @@ export default function AICodeWhisperer({
         severity: 'critical',
         title: '⚠️ Overflow Risk',
         message: 'Pre-0.8 Solidity without SafeMath. Use Solidity ^0.8.0 or SafeMath library.',
-        confidence: 0.99
       });
     }
 
@@ -158,7 +146,6 @@ export default function AICodeWhisperer({
         severity: 'warning',
         title: '❌ Unchecked Return Value',
         message: 'Low-level call without checking return value. Always verify success.',
-        confidence: 0.89,
         fix: '(bool success, ) = target.call(...); require(success);'
       });
     }
@@ -169,9 +156,8 @@ export default function AICodeWhisperer({
         id: `predict-${Date.now()}`,
         type: 'prediction',
         severity: 'info',
-        title: '🔮 AI Prediction',
-        message: 'Based on similar contracts, users will likely need: pause(), burn(), and snapshot() functions',
-        confidence: 0.76
+        title: '🔮 Common Token Extensions',
+        message: 'Token contracts commonly add pause(), burn() and snapshot() through the OpenZeppelin ERC20 extensions.'
       });
     }
 
@@ -181,9 +167,8 @@ export default function AICodeWhisperer({
         id: `learn-${Date.now()}`,
         type: 'learning',
         severity: 'info',
-        title: '💡 Pattern Recognition',
-        message: 'This contract structure matches 43 successful audited contracts. You\'re on the right track!',
-        confidence: 0.81
+        title: '💡 Contract Size',
+        message: 'This contract is long. Splitting logic into libraries or separate contracts keeps it readable and under the 24 KB deployed-size limit.'
       });
     }
 
@@ -195,16 +180,16 @@ export default function AICodeWhisperer({
     if (autoFix) {
       const criticalIssues = newInsights.filter(i => i.severity === 'critical');
       if (criticalIssues.length > 0) {
-        onLog('info', `🤖 AI detected ${criticalIssues.length} critical issues. Auto-fixing...`);
+        onLog('warning', `Rule check found ${criticalIssues.length} critical issue(s). Review the suggested fixes in the panel.`);
       }
     }
   };
 
-  // Voice Commands (Simulated - in production use Web Speech API)
+  // Voice control is simulated: no microphone is used and a sample command runs after a delay
   const toggleVoiceControl = () => {
     setIsListening(!isListening);
     if (!isListening) {
-      onLog('info', '🎤 Voice control activated. Try: "Fix vulnerabilities", "Optimize gas", "Explain contract"');
+      onLog('info', '🎤 Voice control is a simulation: the microphone is not used and one sample command runs after 3 seconds.');
       simulateVoiceCommands();
     } else {
       onLog('info', '🔇 Voice control deactivated');
@@ -212,7 +197,6 @@ export default function AICodeWhisperer({
   };
 
   const simulateVoiceCommands = () => {
-    // In production, integrate Web Speech API
     const commands = [
       "analyze security",
       "optimize gas usage", 
@@ -334,7 +318,7 @@ export default function AICodeWhisperer({
               onChange={(e) => setAutoFix(e.target.checked)}
               className="rounded"
             />
-            <span>Auto-fix</span>
+            <span>Flag critical issues in log</span>
           </label>
           <label className="flex items-center space-x-2 cursor-pointer">
             <input
@@ -343,7 +327,7 @@ export default function AICodeWhisperer({
               onChange={(e) => setPredictiveMode(e.target.checked)}
               className="rounded"
             />
-            <span>Predictive Mode</span>
+            <span>Check as you type</span>
           </label>
         </div>
       </div>
@@ -372,7 +356,7 @@ export default function AICodeWhisperer({
         {insights.length === 0 && !isAnalyzing && (
           <div className="text-center py-12 text-gray-500 dark:text-gray-400">
             <Brain className="w-16 h-16 mx-auto mb-4 opacity-20" />
-            <p className="text-sm">AI is ready to analyze your code</p>
+            <p className="text-sm">Ready to check your code</p>
             <p className="text-xs mt-2">Start typing or click Analyze</p>
           </div>
         )}
@@ -398,21 +382,11 @@ export default function AICodeWhisperer({
                   <span className="font-semibold text-sm">{insight.title}</span>
                 </div>
               </div>
-              <div className="text-xs bg-white/50 dark:bg-black/20 px-2 py-1 rounded-full">
-                {Math.round(insight.confidence * 100)}% confident
-              </div>
             </div>
 
             <p className="text-sm text-gray-700 dark:text-gray-300 mb-3">
               {insight.message}
             </p>
-
-            {insight.gasImpact && (
-              <div className="flex items-center space-x-1 text-xs text-green-600 dark:text-green-400 mb-2">
-                <TrendingUp className="w-3 h-3" />
-                <span>Save ~{insight.gasImpact.toLocaleString()} gas</span>
-              </div>
-            )}
 
             {insight.fix && (
               <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-700">
@@ -427,7 +401,7 @@ export default function AICodeWhisperer({
                   className="mt-2 w-full px-3 py-2 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-lg text-sm font-medium hover:from-purple-700 hover:to-blue-700 transition-all"
                 >
                   <Wand2 className="w-4 h-4 inline mr-2" />
-                  Apply AI Fix
+                  Apply Fix
                 </button>
               </div>
             )}
@@ -442,7 +416,7 @@ export default function AICodeWhisperer({
             🎯 {insights.length} insights found
           </span>
           <span className="text-gray-600 dark:text-gray-400">
-            ⚡ AI Model: GPT-4 Turbo
+            Rule-based checks, no AI model
           </span>
         </div>
       </div>

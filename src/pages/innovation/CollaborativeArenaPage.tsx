@@ -72,7 +72,7 @@ export default function CollaborativeArenaPage() {
                 <Sparkles className="w-6 h-6 text-yellow-300" />
               </h1>
               <p className="text-violet-200 mt-1">
-                Code with AI teammates, compete in challenges, and earn bounties
+                Work through challenges with scripted AI teammates and collect in-app points
               </p>
             </div>
           </div>
@@ -131,19 +131,19 @@ export default function CollaborativeArenaPage() {
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-violet-600 dark:text-violet-400">🤖 CodePilot</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Your AI pair programmer that suggests completions and fixes
+              Posts canned coding suggestions. No AI model is called.
             </p>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-fuchsia-600 dark:text-fuchsia-400">👨‍🏫 Professor AI</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Explains concepts and provides educational guidance
+              Posts canned explanations of common concepts.
             </p>
           </div>
           <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
             <h3 className="font-semibold text-pink-600 dark:text-pink-400">🛡️ Security Auditor</h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              Reviews your code for vulnerabilities and best practices
+              Posts canned security reminders. It does not read your code.
             </p>
           </div>
         </div>
