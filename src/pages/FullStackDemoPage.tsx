@@ -226,7 +226,7 @@ export default function FullStackDemoPage() {
   useSEO({
     title: 'Full-Stack Web3 Demo',
     description: 'Interactive full-stack Web3 demo with editable React components, smart contract integration, and live preview. Experience blockchain development hands-on.',
-    path: '/fullstack'
+    path: '/fullstack-demo'
   });
 
   const [showTemplateSelector, setShowTemplateSelector] = useState(false);

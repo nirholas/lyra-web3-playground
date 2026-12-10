@@ -1,7 +1,9 @@
 // Cloudflare Workers deployment for the Smart Contract Playground.
-// Static files come from dist/ through Workers Static Assets; the Worker in
-// worker/ only runs for /api/*: UI translation (Workers AI, cached in KV) and
-// Solidity contract generation (Workers AI, rate limited per visitor).
+// Static files come from dist/ through Workers Static Assets. The Worker in
+// worker/ runs for /api/* (UI translation with Workers AI cached in KV, and
+// Solidity contract generation with Workers AI, rate limited per visitor) and
+// for every page navigation, so unknown paths answer 404 and each route gets
+// its own head. Only the hashed bundles under /assets/ skip the Worker.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "smart-contract-playground",
@@ -12,8 +14,8 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
-    "run_worker_first": ["/api/*"]
+    "not_found_handling": "none",
+    "run_worker_first": ["/*", "!/assets/*"]
   },
   "ai": {
     "binding": "AI"

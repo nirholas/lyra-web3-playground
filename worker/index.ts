@@ -1,12 +1,18 @@
 /**
  * Cloudflare Worker for the Smart Contract Playground.
  *
- * Static files in dist/ are served by Workers Static Assets without invoking
- * this script (see wrangler.jsonc). Only requests under /api/ run here.
+ * Static files in dist/ come from Workers Static Assets. Requests under /api/
+ * and every page navigation run here (see run_worker_first in wrangler.jsonc;
+ * only the hashed bundles under /assets/ skip the Worker) so that:
+ *  - a path that matches no route in worker/routes.ts answers 404 with the app
+ *    shell, which renders the in-app "page not found" screen, and
+ *  - each real route gets its own title, description and canonical in the HTML.
  */
 
 import { parseTranslateRequest, translate, type TranslateEnv } from './translate';
 import { generateContract, parseGenerateRequest, type GenerateEnv } from './generateContract';
+import { applyPageMeta, resolvePage } from './pageMeta';
+import { matchRoute } from './routes';
 
 interface Env extends TranslateEnv, GenerateEnv {
   ASSETS: Fetcher;
@@ -88,6 +94,28 @@ async function handleGenerateContract(request: Request, env: Env): Promise<Respo
   }
 }
 
+/** Serve the app shell (the built index.html) with the head written for this path. */
+async function serveShell(request: Request, env: Env, url: URL): Promise<Response> {
+  const shell = await env.ASSETS.fetch(new Request(new URL('/', url), { method: 'GET' }));
+  if (!shell.ok) return shell;
+
+  const page = resolvePage(url.pathname);
+  const html = applyPageMeta(await shell.text(), page);
+  // Keep the security headers that public/_headers puts on the shell, drop the ones
+  // that describe the unmodified body.
+  const headers = new Headers(shell.headers);
+  for (const name of ['Content-Length', 'Content-Encoding', 'ETag']) headers.delete(name);
+  headers.set('Content-Type', 'text/html; charset=utf-8');
+  headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
+  if (page.noindex) headers.set('X-Robots-Tag', 'noindex');
+  return new Response(request.method === 'HEAD' ? null : html, { status: page.status, headers });
+}
+
+/** A path whose last segment has a file extension is a file request, not a page. */
+function looksLikeFile(pathname: string): boolean {
+  return /\.[A-Za-z0-9]{1,8}$/.test(pathname);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -108,6 +136,15 @@ export default {
       return json({ error: `No API route at ${url.pathname}` }, 404);
     }
 
-    return env.ASSETS.fetch(request);
+    const isRead = request.method === 'GET' || request.method === 'HEAD';
+    if (isRead && matchRoute(url.pathname)) {
+      return serveShell(request, env, url);
+    }
+
+    const asset = await env.ASSETS.fetch(request);
+    if (isRead && asset.status === 404 && !looksLikeFile(url.pathname)) {
+      return serveShell(request, env, url);
+    }
+    return asset;
   },
 } satisfies ExportedHandler<Env>;

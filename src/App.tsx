@@ -42,6 +42,7 @@ import AboutPage from './pages/AboutPage';
 const ContractPlayground = lazy(() => import('./pages/ContractPlayground'));
 const InteractiveSandbox = lazy(() => import('./components/Sandbox/InteractiveSandbox'));
 const SandboxPage = lazy(() => import('./pages/SandboxPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 const DocsPage = lazy(() => import('./pages/DocsPage'));
 const DocArticlePage = lazy(() => import('./pages/DocArticlePage'));
 const DocCategoryPage = lazy(() => import('./pages/DocCategoryPage'));
@@ -110,6 +111,7 @@ function AppContent() {
           <Suspense fallback={<PageLoader message="Loading IDE..." />}>
             <Routes>
               <Route path="/ide" element={<SandboxPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </div>
@@ -157,6 +159,7 @@ function AppContent() {
               <Route path="/contribute" element={<ContributePage />} />
               <Route path="/explore" element={<ExplorePage />} />
               <Route path="/shared/:token" element={<SharedProjectPage />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </Suspense>
         </main>

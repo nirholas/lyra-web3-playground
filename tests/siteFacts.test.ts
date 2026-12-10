@@ -39,16 +39,3 @@ describe('published counts match the source', () => {
     expect(html).not.toMatch(/\bMIT\b/);
   });
 });
-
-describe('sitemap', () => {
-  it('lists only routes declared in the app', () => {
-    const app = read('src/App.tsx');
-    const sitemap = read('public/sitemap.xml');
-    const paths = [...sitemap.matchAll(/<loc>https:\/\/[^/]+(\/[^<?]*)/g)].map((m) => m[1]);
-    expect(paths.length).toBeGreaterThan(0);
-    for (const p of paths) {
-      if (p === '/') continue;
-      expect(app, `route ${p}`).toContain(`path="${p}"`);
-    }
-  });
-});

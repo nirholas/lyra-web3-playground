@@ -39,6 +39,7 @@
     "test": "vitest",
     "test:ui": "vitest --ui",
     "test:coverage": "vitest --coverage",
+    "sitemap": "node scripts/generate-sitemap.mjs",
     "attribution": "node scripts/inject-attribution.js",
     "build:cloudflare": "npm run build",
     "preview:cloudflare": "npm run build && wrangler dev --port 8787",

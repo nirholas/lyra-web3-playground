@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/</loc></url>
-  <url><loc>https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/ide</loc></url>
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/playground</loc></url>
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/tutorials</loc></url>
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/examples</loc></url>

@@ -12,6 +12,7 @@ Requires Node.js 22.20+ or 24.5+ (`engines` in `package.json`).
 | Dev server (port 3000) | `npm run dev` |
 | Type-check app and Worker, then build `dist/` | `npm run build` |
 | Tests (Vitest) | `npm test` (use `npx vitest run` for a single non-watch pass) |
+| Rewrite `public/sitemap.xml` from `worker/routes.ts` | `npm run sitemap` |
 | Lint (fails above 20 warnings) | `npm run lint` |
 | Serve site and Worker locally (port 8787) | `npm run preview:cloudflare` |
 | Deploy to Cloudflare Workers (owner only) | `npm run deploy:cloudflare` |
@@ -24,7 +25,7 @@ The optional Express backend in `server/` is self-hosted and has its own `packag
 - `src/utils/contractTemplates.ts`: the contract template library (41 entries)
 - `src/data/tutorials.ts`: the tutorials (14 entries)
 - `src/services/`: browser services (compiler, translation, contract generator, market data)
-- `worker/`: Cloudflare Worker (`index.ts`, `generateContract.ts`, `translate.ts`)
+- `worker/`: Cloudflare Worker (`index.ts`, `routes.ts` route table, `pageMeta.ts` per-route head, `generateContract.ts`, `translate.ts`)
 - `public/`: files served as-is, including `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `openapi.json`, `.well-known/`
 - `tests/`: Vitest tests, one file per module
 - `wrangler.jsonc`: Worker, static assets, AI, KV and rate limit bindings
@@ -32,7 +33,7 @@ The optional Express backend in `server/` is self-hosted and has its own `packag
 ## Rules for changes
 
 - When a template or tutorial is added or removed, update the counts in `README.md`, `index.html`, `public/llms.txt`, `public/llms-full.txt`, `public/ai.txt`, the root `llms.txt` and `llms-full.txt` (copies of the `public/` files), and `public/.well-known/ai-plugin.json`.
-- Keep `public/sitemap.xml` limited to routes that exist in `src/App.tsx`.
+- A new page needs the `<Route>` in `src/App.tsx`, an entry in `worker/routes.ts` (title, description, `sitemap: true` if indexable) and `npm run sitemap`. Without the entry the Worker answers 404 for it. `tests/routes.test.ts` enforces this.
 - Do not claim "open source" or the MIT license in new copy: the repository license is all rights reserved.
 - Follow the existing code style and add a test beside the existing ones for any bug fix.
 - See `CONTRIBUTING.md` for the pull request workflow.

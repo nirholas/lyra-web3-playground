@@ -8,14 +8,16 @@ https://smart-contract-playground.nirholas.workers.dev runs on Cloudflare Worker
 | Worker name | `smart-contract-playground` |
 | Configuration | [`wrangler.jsonc`](../wrangler.jsonc) |
 | Static files | `dist/` (built by Vite) |
-| Worker code | [`worker/`](../worker/), runs only for `/api/*` |
+| Worker code | [`worker/`](../worker/), runs for `/api/*` and every page navigation (not for `/assets/*`) |
 | Deploy command | `npm run deploy:cloudflare` |
 
 ## How requests are served
 
-- **Static files.** Every request outside `/api/` is served straight from `dist/` by Workers Static Assets. The Worker script does not run, so these requests use no Worker CPU time. Unknown paths such as `/sandbox` or `/ide` return `index.html` (`not_found_handling: single-page-application`), and React Router renders the page.
+- **Hashed bundles.** Requests under `/assets/` are served straight from `dist/` by Workers Static Assets and never reach the Worker.
+- **Pages.** `run_worker_first: ["/*", "!/assets/*"]` sends every other request to [`worker/index.ts`](../worker/index.ts). A path that matches a route in [`worker/routes.ts`](../worker/routes.ts) (the table mirrors the `<Route>` list in `src/App.tsx`) gets `index.html` with that route's own title, description and canonical written into the head ([`worker/pageMeta.ts`](../worker/pageMeta.ts)). A path that matches no route and no file answers HTTP 404 with the same shell, marked `noindex`, and React renders the in-app "Page not found" screen. Other files (`robots.txt`, `llms.txt`, images) come from `dist/` unchanged. `not_found_handling` is `none`, so a missing file is a real 404.
+- **Adding a page.** Add the `<Route>` in `src/App.tsx`, the matching entry in `worker/routes.ts`, and run `npm run sitemap`. `tests/routes.test.ts` fails if the three disagree.
 - **Headers.** [`public/_headers`](../public/_headers) adds security headers to every response and a one-year immutable cache to the hashed files in `/assets/`.
-- **API.** `run_worker_first: ["/api/*"]` sends API requests to [`worker/index.ts`](../worker/index.ts):
+- **API.** `/api/*` requests are handled by the same Worker:
 
 | Route | Method | Purpose |
 |---|---|---|
@@ -31,7 +33,7 @@ Contract generation uses `@cf/qwen/qwen2.5-coder-32b-instruct` on the same `AI` 
 
 | Limit (free plan) | This site |
 |---|---|
-| 100,000 Worker requests per day | Only `/api/*` requests count. Static files are free and unlimited |
+| 100,000 Worker requests per day | `/api/*` calls and page navigations count (page views, `robots.txt`, `llms.txt`, images). Hashed bundles under `/assets/` do not |
 | 10 ms CPU per request | The Worker waits on Workers AI and KV, which is not CPU time |
 | 20,000 static files, 25 MiB each | About 620 files, the largest under 10 MiB |
 | Workers AI: 10,000 neurons per day | Translation runs once per batch and language, then is served from KV. A contract generation costs 60 to 120 neurons, so about 100 a day |

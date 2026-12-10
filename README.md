@@ -135,7 +135,7 @@ Every `VITE_` value is inlined into the client bundle and is public. Never put a
 
 ## Deploy to Cloudflare (free plan)
 
-The live site runs on Cloudflare Workers with Static Assets. The built app in `dist/` is served from Cloudflare's edge, and a small Worker in [`worker/`](worker/) answers `/api/*`. Everything fits the Workers free plan.
+The live site runs on Cloudflare Workers with Static Assets. The built app in `dist/` is served from Cloudflare's edge, and a small Worker in [`worker/`](worker/) answers `/api/*`, writes each route's own title and canonical into the HTML and returns a real 404 for unknown paths. Everything fits the Workers free plan.
 
 ```bash
 npx wrangler login              # or export CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
@@ -159,7 +159,7 @@ The Express backend in [`server/`](server/) (server-side compile, deploy, faucet
 │   ├── hooks/           React hooks
 │   ├── examples/        Example projects
 │   └── utils/           Helpers and the contract template library
-├── worker/              Cloudflare Worker for /api/* (translation, contract generation)
+├── worker/              Cloudflare Worker: /api/* (translation, contract generation), route table, per-route head, 404
 ├── server/              Optional self-hosted Express backend
 ├── tests/               Vitest tests
 ├── docs/                Documentation
