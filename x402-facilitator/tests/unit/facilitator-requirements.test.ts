@@ -148,3 +148,41 @@ describe('Facilitator.verify requirements binding', () => {
     expect(res).toMatchObject({ isValid: false, invalidReason: 'Asset mismatch' });
   });
 });
+
+// Regression: with no requirements, verify fell back to the requirements-unaware
+// legacy check and settle broadcast whatever the payer had signed; and an
+// authorization that was already settled could pass /verify again.
+describe('Facilitator fails closed', () => {
+  const config = {
+    privateKey: '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80',
+    chains: [{ chainId: 8453, rpcUrl: 'https://base.example.com' }],
+  };
+
+  beforeEach(() => {
+    mockVerifyTypedData.mockReset();
+    mockVerifyTypedData.mockResolvedValue(true);
+  });
+
+  it('rejects verify when no requirements are supplied', async () => {
+    const facilitator = new Facilitator(config as ConstructorParameters<typeof Facilitator>[0]);
+    const res = await facilitator.verify(makePayment());
+    expect(res.isValid).toBe(false);
+    expect(res).toMatchObject({ invalidReason: expect.stringContaining('requirements') });
+  });
+
+  it('refuses to settle when no requirements are supplied', async () => {
+    const facilitator = new Facilitator(config as ConstructorParameters<typeof Facilitator>[0]);
+    const res = await facilitator.settle(makePayment());
+    expect(res.success).toBe(false);
+    expect(res.errorReason).toContain('requirements');
+  });
+
+  it('rejects verify for an authorization whose nonce was already settled', async () => {
+    const { createMemoryNonceStore } = await import('../../src/core/nonce-store.js');
+    const nonceStore = createMemoryNonceStore();
+    await nonceStore.set('8453', PAYER, NONCE, now + 3600);
+    const facilitator = new Facilitator({ ...config, nonceStore } as ConstructorParameters<typeof Facilitator>[0]);
+    const res = await facilitator.verify(makePayment(), makeRequirements());
+    expect(res).toMatchObject({ isValid: false, invalidReason: 'Authorization already settled' });
+  });
+});
