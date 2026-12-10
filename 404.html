@@ -1,25 +1,22 @@
-<!--
-  ✨ built by nich
-  �� GitHub: github.com/nirholas
-  💫 Trust the process, enjoy the journey 🎢
--->
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Lyra Web3 Playground</title>
-    <script>
-      // GitHub Pages SPA redirect helper for custom domain
-      // Redirects to index.html with the path as a query param for client-side routing
-      const path = window.location.pathname.replace(/^\/?/, '');
-      if (path) {
-        window.location.href = window.location.origin + '/?redirect=' + path;
-      } else {
-        window.location.href = window.location.origin + '/';
-      }
-    </script>
-  </head>
-  <body>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <title>Smart Contract Playground has moved</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://smart-contract-playground.nirholas.workers.dev/">
+  <meta http-equiv="refresh" content="0; url=https://smart-contract-playground.nirholas.workers.dev/">
+  <script>
+    (function () {
+      var path = location.pathname.replace(/^\/(smart-contract-playground|lyra-web3-playground)/, '') || '/';
+      location.replace('https://smart-contract-playground.nirholas.workers.dev' + path + location.search + location.hash);
+    })();
+  </script>
+  <style>body{font-family:system-ui,sans-serif;max-width:36rem;margin:4rem auto;padding:0 1rem;line-height:1.5}</style>
+</head>
+<body>
+  <h1>Smart Contract Playground has moved</h1>
+  <p>The playground now lives at <a href="https://smart-contract-playground.nirholas.workers.dev/">smart-contract-playground.nirholas.workers.dev</a>.</p>
+</body>
 </html>
