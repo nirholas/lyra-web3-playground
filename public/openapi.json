@@ -2,70 +2,43 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Smart Contract Playground API",
-    "description": "API for compiling Solidity code, generating AI-assisted smart contracts, and accessing contract templates. Use this API to integrate Smart Contract Playground's blockchain development tools.",
+    "description": "The public endpoints of the Smart Contract Playground Cloudflare Worker: Solidity contract generation with Workers AI, UI translation, and a health check. No authentication. Contract generation is limited to 6 requests per minute per client.",
     "version": "1.0.0",
     "contact": {
-      "name": "Smart Contract Playground",
-      "url": "https://smart-contract-playground.nirholas.workers.dev"
+      "name": "nirholas",
+      "url": "https://github.com/nirholas/smart-contract-playground"
     },
     "license": {
-      "name": "MIT",
-      "url": "https://opensource.org/licenses/MIT"
+      "name": "All rights reserved",
+      "url": "https://github.com/nirholas/smart-contract-playground/blob/main/LICENSE"
     }
   },
   "servers": [
     {
-      "url": "http://localhost:3001/api",
-      "description": "Self-hosted backend from the server/ directory (npm run dev inside server/)"
+      "url": "https://smart-contract-playground.nirholas.workers.dev",
+      "description": "Production Worker"
     }
   ],
   "paths": {
-    "/compile": {
-      "post": {
-        "operationId": "compileSolidity",
-        "summary": "Compile Solidity Code",
-        "description": "Compiles Solidity smart contract code and returns ABI, bytecode, and any compilation errors or warnings.",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": ["code"],
-                "properties": {
-                  "code": {
-                    "type": "string",
-                    "description": "Solidity source code to compile"
-                  },
-                  "version": {
-                    "type": "string",
-                    "description": "Solidity compiler version (e.g., '0.8.24')",
-                    "default": "0.8.24"
-                  },
-                  "optimize": {
-                    "type": "boolean",
-                    "description": "Enable optimizer",
-                    "default": true
-                  }
-                }
-              }
-            }
-          }
-        },
+    "/api/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Health check",
         "responses": {
           "200": {
-            "description": "Compilation result",
+            "description": "The Worker is running",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "success": { "type": "boolean" },
-                    "abi": { "type": "array" },
-                    "bytecode": { "type": "string" },
-                    "errors": { "type": "array" },
-                    "warnings": { "type": "array" }
-                  }
+                    "ok": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "ok"
+                  ]
                 }
               }
             }
@@ -73,27 +46,44 @@
         }
       }
     },
-    "/ai/generate": {
+    "/api/generate-contract": {
       "post": {
         "operationId": "generateContract",
-        "summary": "AI Contract Generation",
-        "description": "Generate a smart contract based on a natural language description using AI.",
+        "summary": "Generate a Solidity contract from a description",
+        "description": "Runs @cf/qwen/qwen2.5-coder-32b-instruct on Cloudflare Workers AI and returns one Solidity source file. Include repair to ask the model to fix a file that failed to compile.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["prompt"],
+                "required": [
+                  "prompt"
+                ],
                 "properties": {
                   "prompt": {
                     "type": "string",
-                    "description": "Natural language description of the contract to generate"
+                    "minLength": 10,
+                    "maxLength": 2000,
+                    "description": "What the contract should do"
                   },
-                  "contractType": {
-                    "type": "string",
-                    "enum": ["erc20", "erc721", "erc1155", "defi", "custom"],
-                    "description": "Type of contract to generate"
+                  "repair": {
+                    "type": "object",
+                    "required": [
+                      "code",
+                      "errors"
+                    ],
+                    "properties": {
+                      "code": {
+                        "type": "string",
+                        "maxLength": 60000,
+                        "description": "Solidity source that failed to compile"
+                      },
+                      "errors": {
+                        "type": "string",
+                        "description": "Compiler error text (truncated to 8000 characters)"
+                      }
+                    }
                   }
                 }
               }
@@ -102,15 +92,70 @@
         },
         "responses": {
           "200": {
-            "description": "Generated contract",
+            "description": "A generated contract",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
+                  "required": [
+                    "code",
+                    "contractName",
+                    "model"
+                  ],
                   "properties": {
-                    "code": { "type": "string" },
-                    "explanation": { "type": "string" }
+                    "code": {
+                      "type": "string"
+                    },
+                    "contractName": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "model": {
+                      "type": "string"
+                    }
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request body",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The model did not return a Solidity contract",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Workers AI is unavailable or its daily free allowance is used up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -118,27 +163,59 @@
         }
       }
     },
-    "/ai/explain": {
+    "/api/translate": {
       "post": {
-        "operationId": "explainContract",
-        "summary": "AI Contract Explanation",
-        "description": "Get a detailed explanation of Solidity code in plain English.",
+        "operationId": "translate",
+        "summary": "Translate UI strings",
+        "description": "Translates a batch of strings with Workers AI. Results are cached in Workers KV.",
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": ["code"],
+                "required": [
+                  "texts",
+                  "targetLanguage"
+                ],
                 "properties": {
-                  "code": {
-                    "type": "string",
-                    "description": "Solidity code to explain"
+                  "texts": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "description": "Key to English text"
                   },
-                  "detail": {
+                  "targetLanguage": {
                     "type": "string",
-                    "enum": ["brief", "detailed", "beginner"],
-                    "default": "detailed"
+                    "enum": [
+                      "en",
+                      "es",
+                      "zh",
+                      "fr",
+                      "de",
+                      "ja",
+                      "ko",
+                      "pt",
+                      "ru",
+                      "ar"
+                    ]
+                  },
+                  "sourceLanguage": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "es",
+                      "zh",
+                      "fr",
+                      "de",
+                      "ja",
+                      "ko",
+                      "pt",
+                      "ru",
+                      "ar"
+                    ],
+                    "default": "en"
                   }
                 }
               }
@@ -147,54 +224,52 @@
         },
         "responses": {
           "200": {
-            "description": "Code explanation",
+            "description": "Translated strings",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "explanation": { "type": "string" },
-                    "securityNotes": { "type": "array" },
-                    "gasEstimate": { "type": "string" }
+                    "translations": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "cached": {
+                      "type": "boolean"
+                    }
                   }
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "/templates": {
-      "get": {
-        "operationId": "listTemplates",
-        "summary": "List Contract Templates",
-        "description": "Get a list of all available smart contract templates.",
-        "parameters": [
-          {
-            "name": "category",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": ["token", "nft", "defi", "governance", "utility"]
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of templates",
+          },
+          "400": {
+            "description": "Invalid request body",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "id": { "type": "string" },
-                      "name": { "type": "string" },
-                      "description": { "type": "string" },
-                      "category": { "type": "string" }
-                    }
-                  }
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "The model answer was incomplete",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The translation service is unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -204,6 +279,18 @@
     }
   },
   "components": {
-    "schemas": {}
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
   }
 }

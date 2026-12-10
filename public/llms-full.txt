@@ -1,0 +1,66 @@
+# Smart Contract Playground
+
+> Smart Contract Playground is a free, browser-based Solidity IDE. Write, compile, test and deploy smart contracts with no install and no wallet. Formerly Lyra Web3 Playground.
+
+Site: https://smart-contract-playground.nirholas.workers.dev
+Source: https://github.com/nirholas/smart-contract-playground
+Author: nirholas (https://github.com/nirholas)
+Licence: all rights reserved, see https://github.com/nirholas/smart-contract-playground/blob/main/LICENSE
+
+## What it does
+
+- Compiles Solidity with the official solc compiler, loaded on demand and run in a Web Worker. The compiler version follows the file's pragma, or is chosen by hand (0.6.x and later).
+- Resolves OpenZeppelin imports automatically (Contracts 4.9.6 by default; pin another version with @openzeppelin/contracts@5.1.0/...).
+- Underlines compiler errors and warnings in the editor and lists them.
+- Deploys to an in-browser EVM (ethereumjs) with five funded test accounts: constructor arguments, payable calls, return values, revert reasons and gas used.
+- Deploys through an injected wallet such as MetaMask to whichever EVM network the wallet is connected to. The site does not pick a network or hold a key.
+- Copies the ABI and bytecode.
+
+## Content counts (read from the source)
+
+- 41 contract templates in src/utils/contractTemplates.ts: 37 Solidity (ERC-20 variants, ERC-721, ERC-1155, ERC-4626 vault, staking, DEX and liquidity pool, lending, flash loan, governance and DAO, multisig, escrow, vesting, NFT marketplace, soulbound token, lottery and more) and 4 Solana programs written with Anchor (SPL token, NFT, staking, escrow). The Solana programs are shown as code; the browser compiler targets Solidity only.
+- 14 interactive tutorials in src/data/tutorials.ts (10 beginner, 4 intermediate).
+- 15 runnable examples on the Examples page.
+- 10 interface languages: English, Spanish, Chinese, French, German, Japanese, Korean, Portuguese, Russian and Arabic (right-to-left layout for Arabic). Translations come from Cloudflare Workers AI and are cached in Workers KV.
+
+## AI features
+
+- AI contract playground (https://smart-contract-playground.nirholas.workers.dev/playground): the Worker endpoint /api/generate-contract sends the description to Cloudflare Workers AI (model @cf/qwen/qwen2.5-coder-32b-instruct). The browser compiles the returned Solidity with solc; if it fails, the compiler errors go back to the model once and the corrected file is compiled again. No API key is needed from the visitor. Limits: 6 generations per minute per visitor, and a shared free daily allowance that resets at 00:00 UTC.
+- The Sandbox AI panel on /sandbox generates a contract through the same endpoint. Its Explain and Test modes need the optional self-hosted backend in server/ and are not offered on the hosted site.
+- The Playground Assistant chat on the home page is not a language model. It answers from a built-in knowledge base by pattern matching.
+
+## Pages
+
+- https://smart-contract-playground.nirholas.workers.dev/ : home, template browser, assistant chat
+- https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity : Solidity IDE
+- https://smart-contract-playground.nirholas.workers.dev/ide?type=web : multi-file web sandbox with live preview
+- https://smart-contract-playground.nirholas.workers.dev/playground : AI contract playground
+- https://smart-contract-playground.nirholas.workers.dev/sandbox : full-stack sandbox
+- https://smart-contract-playground.nirholas.workers.dev/tutorials and https://smart-contract-playground.nirholas.workers.dev/learn : tutorials and interactive lessons
+- https://smart-contract-playground.nirholas.workers.dev/examples : runnable examples
+- https://smart-contract-playground.nirholas.workers.dev/innovation : experimental tools (AI code whisperer, contract time machine, exploit lab, gas oracle, cross-chain tool)
+- https://smart-contract-playground.nirholas.workers.dev/markets : live crypto prices, DeFi TVL and chain statistics from public APIs
+- https://smart-contract-playground.nirholas.workers.dev/docs and https://smart-contract-playground.nirholas.workers.dev/faq : documentation
+
+## Public API (Cloudflare Worker, no authentication)
+
+- GET /api/health returns {"ok": true}
+- POST /api/generate-contract with {"prompt": "..."} (10 to 2000 characters) returns {"code", "contractName", "model"}. Add {"repair": {"code", "errors"}} to fix a file that failed to compile.
+- POST /api/translate with {"texts": {"key": "English text"}, "targetLanguage": "es"} returns {"translations", "cached"}
+
+OpenAPI description: https://smart-contract-playground.nirholas.workers.dev/openapi.json
+
+## Run it yourself
+
+Requires Node.js 22.20+ or 24.5+.
+
+    git clone https://github.com/nirholas/smart-contract-playground.git
+    cd smart-contract-playground
+    npm install
+    npm run dev
+
+The dev server listens on http://localhost:3000. The site is deployed to Cloudflare Workers with "npm run deploy:cloudflare" (see docs/deploy-cloudflare.md).
+
+## Cost and keys
+
+Free to use. No account, no API key and no cryptocurrency are needed to write, compile and test contracts in the browser. A real network deployment needs a wallet and that network's gas token.

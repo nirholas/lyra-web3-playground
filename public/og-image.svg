@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
@@ -10,9 +10,11 @@
     </linearGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect x="80" y="200" width="120" height="120" rx="24" fill="url(#accent)"/>
-  <text x="140" y="290" font-family="Arial, sans-serif" font-size="80" font-weight="bold" fill="white" text-anchor="middle">L</text>
-  <text x="230" y="290" font-family="Arial, sans-serif" font-size="72" font-weight="bold" fill="white">Smart Contract Playground</text>
-  <text x="80" y="380" font-family="Arial, sans-serif" font-size="32" fill="#94a3b8">Learn blockchain development with interactive examples</text>
-  <text x="80" y="440" font-family="Arial, sans-serif" font-size="28" fill="#0ea5e9">smart-contract-playground.nirholas.workers.dev</text>
+  <rect x="80" y="130" width="150" height="150" rx="30" fill="url(#accent)"/>
+  <text x="155" y="230" font-family="Arial, Helvetica, sans-serif" font-size="80" font-weight="bold" fill="white" text-anchor="middle">SC</text>
+  <text x="270" y="195" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="bold" fill="white">Smart Contract</text>
+  <text x="270" y="285" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="bold" fill="white">Playground</text>
+  <text x="80" y="390" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#cbd5e1">Write, compile, test and deploy Solidity</text>
+  <text x="80" y="438" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#cbd5e1">in your browser. No install, no wallet needed.</text>
+  <text x="80" y="540" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#0ea5e9">smart-contract-playground.nirholas.workers.dev</text>
 </svg>

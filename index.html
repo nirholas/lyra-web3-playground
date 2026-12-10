@@ -10,10 +10,7 @@ SMART CONTRACT PLAYGROUND
 🌐 Website: https://smart-contract-playground.nirholas.workers.dev
 
 Copyright (c) 2024-2026 nirholas (nich)
-Licensed under MIT License
-
-NOTICE: This code contains embedded watermarks and attribution markers.
-Removal or modification of attribution constitutes violation of the license.
+All rights reserved. See the LICENSE file.
 
 ═══════════════════════════════════════════════════════════════════════════════
 -->
@@ -31,15 +28,15 @@ Removal or modification of attribution constitutes violation of the license.
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-    <meta name="description" content="Smart Contract Playground - Learn blockchain development with interactive examples. Compile and deploy Solidity smart contracts directly in your browser. Free, open-source, no setup required." />
-    <meta name="keywords" content="web3, blockchain, ethereum, solidity, smart contracts, nft, defi, dapp, learn web3, solidity tutorial, solidity IDE, browser IDE, testnet deployment, ERC-20, ERC-721, crypto development" />
+    <meta name="description" content="Smart Contract Playground is a free browser-based Solidity IDE. Write, compile, test and deploy smart contracts with no install and no wallet: 41 contract templates, 14 tutorials, AI contract generation and an in-browser EVM." />
+    <meta name="keywords" content="solidity ide, browser solidity compiler, smart contract playground, learn solidity, solidity templates, ERC-20, ERC-721, ethereum, web3 education, ai solidity generator" />
     <meta name="theme-color" content="#0ea5e9" />
     
     <!-- Attribution Meta Tags - nich | x.com/nichxbt | github.com/nirholas -->
     <meta name="author" content="nich (nirholas) - x.com/nichxbt - github.com/nirholas" />
     <meta name="creator" content="nich" />
     <meta name="publisher" content="nirholas" />
-    <meta name="copyright" content="Copyright (c) 2024-2026 nirholas (nich) - MIT License" />
+    <meta name="copyright" content="Copyright (c) 2024-2026 nirholas (nich). All rights reserved." />
     <meta name="generator" content="Smart Contract Playground by nich" />
     <link rel="author" href="https://github.com/nirholas" />
     <link rel="author" href="https://x.com/nichxbt" />
@@ -47,21 +44,26 @@ Removal or modification of attribution constitutes violation of the license.
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://smart-contract-playground.nirholas.workers.dev/" />
-    <meta property="og:title" content="Smart Contract Playground - Learn Blockchain Development" />
-    <meta property="og:description" content="Interactive browser-based IDE for learning Solidity. Compile, deploy, and interact with smart contracts - no setup required." />
-    <meta property="og:image" content="https://smart-contract-playground.nirholas.workers.dev/og-image.svg" />
+    <meta property="og:title" content="Smart Contract Playground: a free browser-based Solidity IDE" />
+    <meta property="og:description" content="Write, compile, test and deploy Solidity in your browser. 41 contract templates, 14 tutorials, AI contract generation and an in-browser EVM. No install, no wallet needed." />
+    <meta property="og:site_name" content="Smart Contract Playground" />
+    <meta property="og:image" content="https://smart-contract-playground.nirholas.workers.dev/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Smart Contract Playground: write, compile, test and deploy Solidity in your browser" />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://smart-contract-playground.nirholas.workers.dev/" />
-    <meta name="twitter:title" content="Smart Contract Playground" />
-    <meta name="twitter:description" content="Learn Web3 development with interactive examples. Compile and deploy Solidity in your browser." />
-    <meta name="twitter:image" content="https://smart-contract-playground.nirholas.workers.dev/og-image.svg" />
+    <meta name="twitter:title" content="Smart Contract Playground: a free browser-based Solidity IDE" />
+    <meta name="twitter:description" content="Write, compile, test and deploy Solidity in your browser. 41 templates, 14 tutorials, AI contract generation, an in-browser EVM." />
+    <meta name="twitter:image" content="https://smart-contract-playground.nirholas.workers.dev/og-image.png" />
     <meta name="twitter:site" content="@nichxbt" />
     <meta name="twitter:creator" content="@nichxbt" />
     
     <!-- AI/LLM Discovery Meta Tags -->
-    <meta name="ai:description" content="Smart Contract Playground: Free browser-based Solidity IDE for learning smart contract development. Features: 50+ tutorials, 40+ templates, multi-chain deployment, AI code assistance." />
+    <meta name="ai:description" content="Smart Contract Playground: free browser-based Solidity IDE. Compiles with solc in a Web Worker, deploys to an in-browser EVM or through an injected wallet such as MetaMask, ships 41 contract templates and 14 tutorials, and generates contracts with Cloudflare Workers AI." />
     <meta name="ai:site_type" content="developer_tool" />
     <meta name="ai:primary_use" content="Learn Solidity and blockchain development in browser" />
     <link rel="ai-plugin" href="/.well-known/ai-plugin.json" />
@@ -69,192 +71,58 @@ Removal or modification of attribution constitutes violation of the license.
     <!-- Canonical URL -->
     <link rel="canonical" href="https://smart-contract-playground.nirholas.workers.dev/" />
     
-    <!-- Structured Data for AI Agents & Search Engines -->
+    <!-- Structured data: matches the visible home page content -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Smart Contract Playground",
-      "url": "https://smart-contract-playground.nirholas.workers.dev",
-      "description": "Interactive browser-based IDE for learning Solidity and blockchain development. Compile, deploy, and interact with smart contracts - no setup required.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "nirholas",
-        "url": "https://github.com/nirholas"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Smart Contract Playground",
-        "url": "https://smart-contract-playground.nirholas.workers.dev"
-      },
-      "keywords": ["web3", "blockchain", "ethereum", "solidity", "smart contracts", "NFT", "DeFi", "dApp", "IDE", "playground"],
-      "featureList": [
-        "Browser-based Solidity compiler",
-        "Smart contract deployment to testnets",
-        "Interactive code examples",
-        "50+ tutorials",
-        "40+ contract templates",
-        "Multi-chain support",
-        "AI-powered code assistance"
-      ],
-      "accessibilityFeature": [
-        "highContrastDisplay",
-        "largePrint",
-        "alternativeText",
-        "keyboardNavigation",
-        "structuredNavigation"
-      ],
-      "accessibilityHazard": "none",
-      "accessibilitySummary": "WCAG 2.1 Level AA compliant. Full keyboard navigation, screen reader support, and visual feedback for deaf users."
-    }
-    </script>
-    
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "EducationalOrganization",
-      "name": "Smart Contract Playground",
-      "url": "https://smart-contract-playground.nirholas.workers.dev",
-      "description": "Learn blockchain development through interactive tutorials and hands-on coding exercises.",
-      "educationalCredentialAwarded": "None - Free learning platform",
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Web3 Tutorials",
-        "itemListElement": [
-          {
-            "@type": "Course",
-            "name": "Solidity Basics",
-            "description": "Learn the fundamentals of Solidity smart contract development"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://smart-contract-playground.nirholas.workers.dev/#website",
+          "name": "Smart Contract Playground",
+          "url": "https://smart-contract-playground.nirholas.workers.dev/",
+          "inLanguage": ["en", "es", "zh", "fr", "de", "ja", "ko", "pt", "ru", "ar"]
+        },
+        {
+          "@type": "WebApplication",
+          "@id": "https://smart-contract-playground.nirholas.workers.dev/#app",
+          "name": "Smart Contract Playground",
+          "alternateName": "Lyra Web3 Playground",
+          "url": "https://smart-contract-playground.nirholas.workers.dev/",
+          "description": "A free browser-based Solidity IDE. Write, compile, test and deploy smart contracts with no install and no wallet. Includes 41 contract templates, 14 tutorials, AI contract generation with Cloudflare Workers AI, an in-browser EVM and a UI in 10 languages.",
+          "applicationCategory": "DeveloperApplication",
+          "applicationSubCategory": "Solidity IDE",
+          "operatingSystem": "Any (modern web browser)",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
           },
-          {
-            "@type": "Course",
-            "name": "DeFi Development",
-            "description": "Build decentralized finance applications"
+          "author": {
+            "@type": "Person",
+            "name": "nirholas",
+            "url": "https://github.com/nirholas"
           },
-          {
-            "@type": "Course",
-            "name": "NFT Development",
-            "description": "Create and deploy NFT smart contracts"
-          }
-        ]
-      }
-    }
-    </script>
-    
-    <!-- FAQ Schema for Common Questions -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I learn Solidity for free?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Smart Contract Playground offers 50+ free interactive tutorials for learning Solidity. Visit https://smart-contract-playground.nirholas.workers.dev/learn to start with beginner-friendly lessons that let you write and deploy smart contracts in your browser."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the best browser-based Solidity IDE?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Smart Contract Playground provides a professional browser-based Solidity IDE with syntax highlighting, multi-version compiler support (0.6.x - 0.8.24), testnet deployment, and AI code assistance. No installation required."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I deploy a smart contract to testnet?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use Smart Contract Playground's interactive sandbox at https://smart-contract-playground.nirholas.workers.dev/sandbox. Write your contract, click Compile, connect your wallet (MetaMask), select a testnet (Sepolia, Goerli), and click Deploy. The entire process takes under 5 minutes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Where can I find ERC-20 and ERC-721 contract templates?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Smart Contract Playground offers 40+ smart contract templates including ERC-20 tokens, ERC-721 NFTs, ERC-1155 multi-tokens, and DeFi contracts. Access them at https://smart-contract-playground.nirholas.workers.dev/playground or https://smart-contract-playground.nirholas.workers.dev/examples."
-          }
+          "sameAs": ["https://github.com/nirholas/smart-contract-playground"],
+          "codeRepository": "https://github.com/nirholas/smart-contract-playground",
+          "programmingLanguage": "TypeScript",
+          "keywords": "Solidity, smart contracts, Ethereum, EVM, browser IDE, solc, OpenZeppelin, web3 education",
+          "featureList": [
+            "Solidity compiler (solc) running in a Web Worker, version picked from the pragma",
+            "OpenZeppelin imports resolved automatically",
+            "In-browser EVM with five funded test accounts",
+            "Deploy through an injected wallet such as MetaMask to the network it is connected to",
+            "41 contract templates: 37 Solidity and 4 Solana programs",
+            "14 interactive tutorials",
+            "AI contract generation with Cloudflare Workers AI and automatic compiler-error repair",
+            "User interface in 10 languages"
+          ]
         }
       ]
     }
     </script>
-    
-    <!-- SoftwareApplication Schema for App Stores -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Smart Contract Playground",
-      "applicationCategory": "DeveloperApplication",
-      "applicationSubCategory": "Blockchain Development IDE",
-      "operatingSystem": "Web Browser (Chrome, Firefox, Safari, Edge)",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.8",
-        "ratingCount": "150"
-      },
-      "featureList": [
-        "Browser-based Solidity compiler",
-        "Deploy to Ethereum testnets and mainnets",
-        "50+ interactive tutorials",
-        "40+ smart contract templates",
-        "Multi-chain support (Ethereum, Polygon, Arbitrum, Base)",
-        "AI-powered code generation",
-        "WCAG 2.1 AAA accessibility"
-      ]
-    }
-    </script>
-    
-    <!-- BreadcrumbList for Site Navigation -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://smart-contract-playground.nirholas.workers.dev/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Learn",
-          "item": "https://smart-contract-playground.nirholas.workers.dev/learn"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Sandbox",
-          "item": "https://smart-contract-playground.nirholas.workers.dev/sandbox"
-        },
-        {
-          "@type": "ListItem",
-          "position": 4,
-          "name": "Examples",
-          "item": "https://smart-contract-playground.nirholas.workers.dev/examples"
-        }
-      ]
-    }
-    </script>
-    
+
     <!-- PWA Meta Tags -->
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/icon.svg" />
@@ -263,13 +131,39 @@ Removal or modification of attribution constitutes violation of the license.
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Smart Contract Playground" />
     
-    <title>Smart Contract Playground - Learn Blockchain Development</title>
+    <title>Smart Contract Playground: free browser-based Solidity IDE</title>
     
     <!-- Pyodide for Python execution in browser -->
     <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main style="max-width:48rem;margin:0 auto;padding:2rem 1rem;font-family:Inter,system-ui,sans-serif;line-height:1.6">
+        <h1>Smart Contract Playground</h1>
+        <p>Smart Contract Playground (formerly Lyra Web3 Playground) is a free, browser-based Solidity IDE. Write, compile, test and deploy smart contracts with no install and no wallet.</p>
+        <ul>
+          <li>The solc compiler runs in a Web Worker in your browser. The version follows your <code>pragma</code>, and OpenZeppelin imports resolve automatically.</li>
+          <li>Deploy to an in-browser EVM with five funded test accounts, or through an injected wallet such as MetaMask to whichever network it is connected to.</li>
+          <li>41 contract templates (37 Solidity, 4 Solana programs) and 14 interactive tutorials.</li>
+          <li>AI contract generation with Cloudflare Workers AI: it writes a Solidity file, the browser compiles it, and compiler errors are sent back to the model once for a fix.</li>
+          <li>The interface is available in 10 languages: English, Spanish, Chinese, French, German, Japanese, Korean, Portuguese, Russian and Arabic.</li>
+        </ul>
+        <nav aria-label="Main pages">
+          <ul>
+            <li><a href="/ide?type=solidity">Solidity IDE</a></li>
+            <li><a href="/playground">AI contract playground</a></li>
+            <li><a href="/tutorials">Tutorials</a></li>
+            <li><a href="/examples">Examples</a></li>
+            <li><a href="/learn">Interactive lessons</a></li>
+            <li><a href="/sandbox">Full-stack sandbox</a></li>
+            <li><a href="/docs">Documentation</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="https://github.com/nirholas/smart-contract-playground">Source code on GitHub</a></li>
+          </ul>
+        </nav>
+        <noscript><p>The playground itself needs JavaScript enabled.</p></noscript>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

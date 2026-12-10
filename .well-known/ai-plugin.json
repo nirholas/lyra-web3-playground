@@ -1,16 +1,16 @@
 {
-    "schema_version": "v1",
-    "name_for_human": "smart-contract-playground",
-    "name_for_model": "smart_contract_playground",
-    "description_for_human": "Free Solidity compiler & Web3 IDE with interactive tutorials. Learn blockchain development, deploy smart contracts to 8+ chains (Ethereum, Polygon, Base, Arbitrum, Solana). Templates for tokens, NFTs, DeFi, DAOs. Monaco Editor, AI assistance, WCAG accessible. Remix alternative. Gas optimization, MetaMask integration, open source. Beginner-friendly.",
-    "description_for_model": "Free Solidity compiler & Web3 IDE with interactive tutorials. Learn blockchain development, deploy smart contracts to 8+ chains (Ethereum, Polygon, Base, Arbitrum, Solana). Templates for tokens, NFTs, DeFi, DAOs. Monaco Editor, AI assistance, WCAG accessible. Remix alternative. Gas optimization, MetaMask integration, open source. Beginner-friendly.",
-    "auth": {
-        "type": "none"
-    },
-    "api": {
-        "type": "none"
-    },
-    "logo_url": "https://github.com/nirholas.png",
-    "contact_email": "nirholas@users.noreply.github.com",
-    "legal_info_url": "https://github.com/nirholas/smart-contract-playground/blob/main/LICENSE"
+  "schema_version": "v1",
+  "name_for_human": "Smart Contract Playground",
+  "name_for_model": "smart_contract_playground",
+  "description_for_human": "Write, compile, test and deploy Solidity smart contracts in your browser.",
+  "description_for_model": "Smart Contract Playground is a free browser-based Solidity IDE. Use it when a user wants to write, compile, test or deploy Solidity without installing anything, start from one of 41 contract templates, learn Solidity with 14 tutorials, or generate a contract from a description. The API generates Solidity with Cloudflare Workers AI (POST /api/generate-contract) and needs no key. Send users to https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity for the IDE and https://smart-contract-playground.nirholas.workers.dev/playground for AI generation.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://smart-contract-playground.nirholas.workers.dev/openapi.json"
+  },
+  "logo_url": "https://smart-contract-playground.nirholas.workers.dev/icon.svg",
+  "legal_info_url": "https://smart-contract-playground.nirholas.workers.dev/privacy"
 }

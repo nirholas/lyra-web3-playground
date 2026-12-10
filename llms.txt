@@ -1,9 +1,28 @@
-# smart-contract-playground
+# Smart Contract Playground
 
-> Free Solidity compiler & Web3 IDE with interactive tutorials. Learn blockchain development, deploy smart contracts to 8+ chains (Ethereum, Polygon, Base, Arbitrum, Solana). Templates for tokens, NFTs, DeFi, DAOs. Monaco Editor, AI assistance, WCAG accessible. Remix alternative. Gas optimization, MetaMask integration, open source. Beginner-friendly.
+> Smart Contract Playground is a free, browser-based Solidity IDE. Write, compile, test and deploy smart contracts with no install and no wallet. Formerly Lyra Web3 Playground.
 
-## Links
+The Solidity compiler (solc) runs in a Web Worker in the visitor's browser, so code stays on the machine until the visitor chooses to deploy it. Contracts deploy to an in-browser EVM with funded test accounts, or through an injected wallet such as MetaMask to whichever network that wallet is connected to.
 
-- Repository: https://github.com/nirholas/smart-contract-playground
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/smart-contract-playground/main/llms-full.txt
+## Start here
+
+- [Solidity IDE](https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity): compile, deploy and call contracts, with 37 Solidity templates
+- [AI contract playground](https://smart-contract-playground.nirholas.workers.dev/playground): describe a contract in plain English, get compiled Solidity, open it in the IDE
+- [Tutorials](https://smart-contract-playground.nirholas.workers.dev/tutorials): 14 interactive tutorials (wallets, ethers.js, Solidity, NFTs, React hooks)
+- [Examples](https://smart-contract-playground.nirholas.workers.dev/examples): 15 runnable Web3 examples
+- [Interactive lessons](https://smart-contract-playground.nirholas.workers.dev/learn): step-by-step exercises in the browser
+- [Full-stack sandbox](https://smart-contract-playground.nirholas.workers.dev/sandbox): a contract and its frontend in one workspace
+
+## Docs
+
+- [FAQ](https://smart-contract-playground.nirholas.workers.dev/faq)
+- [Documentation](https://smart-contract-playground.nirholas.workers.dev/docs)
+- [Full description for LLMs](https://smart-contract-playground.nirholas.workers.dev/llms-full.txt)
+- [README](https://github.com/nirholas/smart-contract-playground/blob/main/README.md)
+- [Cloudflare deployment guide](https://github.com/nirholas/smart-contract-playground/blob/main/docs/deploy-cloudflare.md)
+
+## Optional
+
+- [Source code](https://github.com/nirholas/smart-contract-playground)
+- [Security policy](https://github.com/nirholas/smart-contract-playground/blob/main/SECURITY.md)
+- [OpenAPI description of the public API](https://smart-contract-playground.nirholas.workers.dev/openapi.json)
