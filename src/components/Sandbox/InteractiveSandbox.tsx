@@ -694,7 +694,7 @@ export default function InteractiveSandbox() {
                     : 'text-gray-600 dark:text-gray-400 hover:bg-cyan-100 dark:hover:bg-cyan-900/30'
                 }`}
               >
-                🔮 Neural Gas
+                🔮 Gas Scanner
               </button>
               <button
                 onClick={() => setActivePanel('crosschain')}

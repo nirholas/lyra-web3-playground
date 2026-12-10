@@ -1,7 +1,7 @@
 /**
  * ✨ built by nich
  * 🌐 GitHub: github.com/nirholas
- * 💫 Neural Gas Oracle Standalone Page
+ * 💫 Gas Pattern Scanner Standalone Page
  */
 
 import { useState } from 'react';
@@ -84,11 +84,11 @@ export default function NeuralGasOraclePage() {
             </div>
             <div>
               <h1 className="text-3xl font-bold flex items-center gap-2">
-                Neural Gas Oracle
+                Gas Pattern Scanner
                 <Sparkles className="w-6 h-6 text-yellow-300" />
               </h1>
               <p className="text-cyan-200 mt-1">
-                ML-powered gas prediction and optimization with 94% accuracy
+                Pattern-matching scan of your Solidity for gas-heavy code, with the usual fixes. A heuristic, not a trained model.
               </p>
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function NeuralGasOraclePage() {
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
             <div className="border-b border-gray-200 dark:border-gray-700 px-4 py-3">
               <h2 className="font-semibold text-gray-900 dark:text-white">Contract to Analyze</h2>
-              <p className="text-sm text-gray-500 dark:text-gray-400">AI will predict and optimize gas usage</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">The scanner counts gas-relevant patterns in this code</p>
             </div>
             <textarea
               value={code}
@@ -112,7 +112,7 @@ export default function NeuralGasOraclePage() {
             />
           </div>
 
-          {/* Neural Gas Oracle Panel */}
+          {/* Gas Pattern Scanner Panel */}
           <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
             <NeuralGasOracle 
               code={code}
@@ -124,7 +124,7 @@ export default function NeuralGasOraclePage() {
         {/* Logs */}
         {logs.length > 0 && (
           <div className="mt-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4">
-            <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Optimization Log</h3>
+            <h3 className="font-semibold text-gray-900 dark:text-white mb-3">Scan Log</h3>
             <div className="space-y-2 max-h-48 overflow-y-auto">
               {logs.slice(-10).reverse().map((log, i) => (
                 <div 
@@ -143,44 +143,14 @@ export default function NeuralGasOraclePage() {
           </div>
         )}
 
-        {/* ML Models */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
-            <h3 className="font-semibold text-cyan-600 dark:text-cyan-400">🧠 LSTM Predictor</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              94% accuracy trained on 100k+ contracts
-            </p>
-          </div>
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
-            <h3 className="font-semibold text-blue-600 dark:text-blue-400">🔄 Transformer Optimizer</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              91% accuracy for pattern-based optimizations
-            </p>
-          </div>
-          <div className="bg-white dark:bg-gray-800 rounded-lg p-4 shadow">
-            <h3 className="font-semibold text-indigo-600 dark:text-indigo-400">🎯 Pattern Matcher</h3>
-            <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">
-              89% accuracy for common gas patterns
-            </p>
-          </div>
-        </div>
-
-        {/* Savings Stats */}
-        <div className="mt-6 bg-gradient-to-r from-cyan-500 to-blue-500 rounded-xl p-6 text-white">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-            <div>
-              <div className="text-3xl font-bold">70%</div>
-              <div className="text-cyan-100">Max Gas Savings</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold">100k+</div>
-              <div className="text-cyan-100">Contracts Analyzed</div>
-            </div>
-            <div>
-              <div className="text-3xl font-bold">$2.5M</div>
-              <div className="text-cyan-100">Total Savings Achieved</div>
-            </div>
-          </div>
+        {/* What it does */}
+        <div className="mt-8 bg-white dark:bg-gray-800 rounded-lg p-6 shadow">
+          <h3 className="font-semibold text-cyan-600 dark:text-cyan-400">What this tool does</h3>
+          <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+            It strips comments, then counts mappings, dynamic arrays, loops, external calls, revert strings and events
+            with regular expressions and lists the standard fix for each. There is no machine-learning model, no gas
+            measurement and no price prediction behind it. To see real gas numbers, compile the contract in the IDE.
+          </p>
         </div>
       </div>
     </div>
