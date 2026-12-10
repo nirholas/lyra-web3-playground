@@ -1850,6 +1850,8 @@ import "@openzeppelin/contracts/token/ERC20/extensions/ERC4626.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 
 contract TokenizedVault is ERC4626, Ownable {
+    using SafeERC20 for IERC20;
+
     uint256 public performanceFee = 1000; // 10% in basis points
     uint256 public constant FEE_DENOMINATOR = 10000;
     
@@ -1877,17 +1879,17 @@ contract TokenizedVault is ERC4626, Ownable {
     function _withdraw(
         address caller,
         address receiver,
-        address owner,
+        address shareOwner,
         uint256 assets,
         uint256 shares
     ) internal override {
         uint256 fee = (assets * performanceFee) / FEE_DENOMINATOR;
         uint256 assetsAfterFee = assets - fee;
         
-        super._withdraw(caller, receiver, owner, assetsAfterFee, shares);
+        super._withdraw(caller, receiver, shareOwner, assetsAfterFee, shares);
         
         if (fee > 0) {
-            IERC20(asset()).transfer(owner(), fee);
+            IERC20(asset()).safeTransfer(owner(), fee);
             emit FeesCollected(fee);
         }
     }
