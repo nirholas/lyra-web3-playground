@@ -336,7 +336,7 @@ contract MyNFT is ERC721 {
           <Users className="w-12 h-12 mx-auto mb-4 text-blue-600 dark:text-blue-400" />
           <h2 className="text-2xl font-bold mb-4">Can't find what you're looking for?</h2>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Join our community and get help from thousands of developers
+            Ask a question in GitHub Discussions
           </p>
           <div className="flex items-center justify-center space-x-4">
             <a

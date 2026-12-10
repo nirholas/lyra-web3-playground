@@ -82,8 +82,8 @@ export default function SandboxPage() {
           </h1>
           
           <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-            A world-class development environment. Write, compile, deploy, and test
-            your code in real-time with instant previews and professional tools.
+            Write, compile, deploy and test code in your browser, with a live preview
+            for web projects and a Solidity IDE for contracts.
           </p>
         </div>
 
@@ -212,26 +212,9 @@ export default function SandboxPage() {
           </button>
         </div>
 
-        {/* Stats */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-          {[
-            { value: '10+', label: 'Languages' },
-            { value: '100ms', label: 'Hot Reload' },
-            { value: '0.8.24', label: 'Solidity' },
-            { value: '∞', label: 'Possibilities' },
-          ].map((stat, i) => (
-            <div key={i}>
-              <div className="text-3xl font-bold bg-gradient-to-r from-primary-400 to-purple-400 bg-clip-text text-transparent">
-                {stat.value}
-              </div>
-              <div className="text-sm text-gray-500 mt-1">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-
         {/* Footer */}
         <div className="mt-20 text-center text-gray-500 text-sm">
-          <p>Built with ❤️ for developers who demand the best</p>
+          <p>Everything here runs in your browser.</p>
         </div>
       </div>
     </div>

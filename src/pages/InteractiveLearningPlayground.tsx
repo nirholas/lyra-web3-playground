@@ -16,8 +16,8 @@ import ChallengeSystem, { type Challenge } from '@/components/Playground/Challen
 import ProgressiveLevels, { type LevelInfo, type DifficultyLevel } from '@/components/Playground/ProgressiveLevels';
 import { AnnotationsPanel, type CodeAnnotation } from '@/components/Playground/InlineAnnotations';
 import TemplateSelector from '@/components/Sandbox/TemplateSelector';
-import { type SandboxTemplate } from '@/utils/sandboxTemplates';
-import { type ContractTemplate } from '@/utils/contractTemplates';
+import { sandboxTemplates, type SandboxTemplate } from '@/utils/sandboxTemplates';
+import { contractTemplates, type ContractTemplate } from '@/utils/contractTemplates';
 
 type ViewMode = 'tutorial' | 'challenge' | 'freeform';
 
@@ -428,7 +428,7 @@ contract SimpleWallet {
             <button
               onClick={() => setShowTemplateSelector(true)}
               className="flex items-center gap-2 px-3 py-2 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-lg font-medium transition-colors hover:bg-purple-200 dark:hover:bg-purple-900/50"
-              title="Load from 46 templates"
+              title={`Load from ${sandboxTemplates.length + contractTemplates.length} templates`}
             >
               <FileCode className="w-4 h-4" />
               Templates

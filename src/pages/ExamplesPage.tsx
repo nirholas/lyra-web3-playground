@@ -253,7 +253,7 @@ export default function ExamplesPage() {
             <h1 className="text-4xl font-bold">Code Examples</h1>
           </div>
           <p className="text-xl text-white/80 max-w-2xl mb-8">
-            Learn Web3 development with interactive, production-ready examples. 
+            Learn Web3 development with interactive, runnable examples. 
             Each example includes editable code and live preview.
           </p>
 

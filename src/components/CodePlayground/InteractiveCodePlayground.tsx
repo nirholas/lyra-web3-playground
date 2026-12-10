@@ -430,7 +430,7 @@ export default function InteractiveCodePlayground({
           Key Concepts
         </h3>
         <ul className="text-sm text-gray-700 dark:text-gray-300 space-y-1 ml-6 list-disc">
-          <li>This code is production-ready and can be used in your projects</li>
+          <li>This code is a learning example. Test and audit it before using it in a real project</li>
           <li>Try modifying the code to see how it changes the behavior</li>
           <li>Check the challenges above to test your understanding</li>
         </ul>

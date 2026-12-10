@@ -171,7 +171,7 @@ export default function AboutPage() {
               <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
               <p className="text-lg text-blue-100">
                 Make blockchain development accessible to everyone through interactive 
-                learning, production-ready examples, and hands-on experience.
+                learning, runnable examples, and hands-on experience.
               </p>
             </div>
             

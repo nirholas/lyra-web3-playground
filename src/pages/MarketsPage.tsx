@@ -541,7 +541,7 @@ function ChainsTab() {
 export default function MarketsPage() {
   useSEO({
     title: 'Crypto Markets - Live Prices & DeFi Data',
-    description: 'Real-time cryptocurrency prices, DeFi protocol TVL, yield farming APY, and cross-chain analytics. Track Bitcoin, Ethereum, and 1000+ tokens.',
+    description: 'Real-time cryptocurrency prices, DeFi protocol TVL, yield farming APY, and cross-chain analytics. Track the top coins by market cap from CoinGecko and protocol TVL from DefiLlama.',
     path: '/markets'
   });
 

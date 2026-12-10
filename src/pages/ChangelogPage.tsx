@@ -88,7 +88,7 @@ const releases: Release[] = [
     tag: 'major',
     icon: <Layers className="w-5 h-5" />,
     highlights: [
-      'NEW: Premium Code Sandbox - World-class IDE rivaling CodePen, JSFiddle, and Remix',
+      'NEW: Code Sandbox - a browser editor with live preview for web projects',
       'NEW: Web Sandbox - Multi-file projects with HTML, CSS, JS, React, Vue, and Python support',
       'NEW: Solidity IDE - Professional smart contract development with multiple compiler versions (0.6.x-0.8.24)',
       'NEW: Unified Sandbox - All examples now feature full-stack dApp development with auto-generated frontends',
@@ -110,7 +110,7 @@ const releases: Release[] = [
       'Added token consolidation tool for dust sweeping and cross-chain bridging',
       'Expanded the template library to 41 smart contracts',
       'Added 14 step-by-step tutorials covering beginner and intermediate topics',
-      'Multi-chain support for 8 networks: Ethereum, Base, Polygon, Avalanche, BSC, Arbitrum, Solana, Monad'
+      'Chain metadata for 8 networks: Ethereum, Base, Polygon, Avalanche, BSC, Arbitrum, Solana, Monad'
     ]
   },
   {
