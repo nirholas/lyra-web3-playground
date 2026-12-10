@@ -96,7 +96,7 @@ export default function CrossChainDreamWeaverPage() {
                 <Sparkles className="w-6 h-6 text-yellow-300" />
               </h1>
               <p className="text-emerald-200 mt-1">
-                Deploy to 8+ blockchains with one click and smart AI optimization
+                Simulated multi-chain rollout across 8 networks. Cost figures are illustrative and no transactions are sent.
               </p>
             </div>
           </div>

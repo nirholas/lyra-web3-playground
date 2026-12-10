@@ -78,9 +78,9 @@ export default function InnovationShowcase() {
     {
       icon: <Globe className="w-12 h-12" />,
       title: 'Cross-Chain Dream Weaver',
-      description: 'Deploy to 8+ blockchains with one click. Smart AI deployment, auto-bridge setup, and cost optimization.',
+      description: 'A simulated multi-chain rollout across 8 networks with illustrative cost estimates. Nothing is sent on chain; real deploys happen in the Solidity IDE.',
       gradient: 'from-emerald-600 to-teal-600',
-      stats: ['8+ chains', 'Auto-bridge', 'One-click deploy'],
+      stats: ['8 networks modelled', 'Simulation', 'No wallet needed'],
       demo: 'One contract, infinite chains',
       link: '/innovation/cross-chain'
     }

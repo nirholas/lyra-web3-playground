@@ -42,11 +42,11 @@ const projects: ProjectItem[] = [
     badges: ['14 Tutorials']
   },
   {
-    title: 'Multi-Chain Support',
-    description: 'Deploy to Ethereum, Base, Polygon, Avalanche, BSC, Arbitrum, Solana, and Monad testnets.',
+    title: 'Wallet Deploys on Any EVM Network',
+    description: 'The Solidity IDE deploys through your browser wallet to whichever EVM network it is connected to, or to the built-in in-browser EVM. Chain metadata for 8 networks ships with the app.',
     status: 'live',
     icon: <Globe2 className="w-5 h-5" />,
-    badges: ['8 Chains']
+    badges: ['Browser wallet', 'In-browser EVM']
   },
   // BUILDING - In Progress
   {

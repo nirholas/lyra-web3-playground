@@ -1200,14 +1200,14 @@ render(<TokenCard />);`
                 </span>
               </div>
               <h3 className="text-xl font-semibold mb-2 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">
-                Cross-Chain Deployer
+                Cross-Chain Dream Weaver
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                Deploy contracts to 8+ blockchains with automated bridge setup and cost optimization.
+                A simulated multi-chain rollout across 8 networks with illustrative cost estimates. No transactions are sent; real deploys happen in the Solidity IDE.
               </p>
               <div className="flex flex-wrap gap-2">
-                <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">8+ Chains</span>
-                <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">Auto-Bridge</span>
+                <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">8 Networks</span>
+                <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">Simulation</span>
               </div>
             </Link>
           </div>

@@ -65,8 +65,8 @@ export const baseTranslations: Record<string, string> = {
     'features.arena.description': 'Code with AI teammates',
     'features.neural.title': 'Neural Gas Oracle',
     'features.neural.description': 'ML-powered gas optimization',
-    'features.crosschain.title': 'Cross-Chain Deploy',
-    'features.crosschain.description': 'Deploy to 8+ networks instantly',
+    'features.crosschain.title': 'Cross-Chain Dream Weaver',
+    'features.crosschain.description': 'Simulated multi-chain rollout planner',
     
     // Common
     'common.loading': 'Loading...',
