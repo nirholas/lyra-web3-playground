@@ -13,7 +13,7 @@ The live site runs on Cloudflare Workers, which is the recommended and fully con
 ## Prerequisites
 
 - Git repository with your code
-- Node.js 20+ installed locally
+- Node.js 22.20+ or 24.5+ installed locally
 - Account on chosen hosting platform
 - Environment variables configured
 

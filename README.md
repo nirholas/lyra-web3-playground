@@ -88,7 +88,7 @@ See [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
 
 ## Run it locally
 
-Requires Node.js 20 or later.
+Requires Node.js 22.20+ or 24.5+.
 
 ```bash
 git clone https://github.com/nirholas/smart-contract-playground.git
