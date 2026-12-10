@@ -16,6 +16,8 @@ import {
   CheckCircle
 } from 'lucide-react';
 import { generateContract, explainCode, generateTests } from '@/services/api';
+import { usesHostedAi } from '@/services/aiBackend';
+import { requestGeneratedContract } from '@/services/contractGenerator';
 import { useWorkspaceStore } from '@/stores/workspaceStore';
 import { copyToClipboard } from '@/utils/helpers';
 import { getErrorMessage } from '@/utils/errors';
@@ -35,6 +37,7 @@ export default function AIAssistant({ onLog }: AIAssistantProps) {
   const [response, setResponse] = useState<string>('');
   const [copied, setCopied] = useState(false);
 
+  const hosted = usesHostedAi();
   const activeFile = getActiveFile();
   const workspace = getCurrentWorkspace();
 
@@ -48,13 +51,18 @@ export default function AIAssistant({ onLog }: AIAssistantProps) {
     onLog('info', 'AI is generating contract...');
 
     try {
-      const result = await generateContract({ prompt });
-      setResponse(result.code);
-      onLog('success', 'Contract generated successfully!');
-      
-      // Optionally add explanation
-      if (result.explanation) {
-        onLog('info', `AI: ${result.explanation}`);
+      if (hosted) {
+        const result = await requestGeneratedContract({ prompt });
+        setResponse(result.code);
+        onLog('success', 'Contract generated successfully!');
+      } else {
+        const result = await generateContract({ prompt });
+        setResponse(result.code);
+        onLog('success', 'Contract generated successfully!');
+
+        if (result.explanation) {
+          onLog('info', `AI: ${result.explanation}`);
+        }
       }
     } catch (error) {
       onLog('error', `AI generation failed: ${getErrorMessage(error)}`);
@@ -138,11 +146,12 @@ export default function AIAssistant({ onLog }: AIAssistantProps) {
     }
   };
 
-  const modes = [
+  const allModes = [
     { id: 'generate' as AIMode, label: 'Generate', icon: Code2, description: 'Create a new contract' },
     { id: 'explain' as AIMode, label: 'Explain', icon: Lightbulb, description: 'Explain code' },
     { id: 'test' as AIMode, label: 'Test', icon: TestTube, description: 'Generate tests' },
   ];
+  const modes = hosted ? allModes.filter((m) => m.id === 'generate') : allModes;
 
   return (
     <div className="h-full flex flex-col p-4">
