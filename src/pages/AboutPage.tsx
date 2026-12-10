@@ -29,10 +29,10 @@ import {
 
 /** Platform statistics - real counts */
 const stats = [
-  { icon: <Code2 className="w-6 h-6" />, value: '40+', label: 'Contract Templates' },
-  { icon: <BookOpen className="w-6 h-6" />, value: '50+', label: 'Tutorials' },
-  { icon: <Layers className="w-6 h-6" />, value: '8', label: 'Chains Supported' },
-  { icon: <Shield className="w-6 h-6" />, value: '100%', label: 'Open Source' }
+  { icon: <Code2 className="w-6 h-6" />, value: '41', label: 'Contract Templates' },
+  { icon: <BookOpen className="w-6 h-6" />, value: '14', label: 'Tutorials' },
+  { icon: <Layers className="w-6 h-6" />, value: '10', label: 'Languages' },
+  { icon: <Shield className="w-6 h-6" />, value: 'Free', label: 'No Account Needed' }
 ];
 
 /** Core values of the platform */
@@ -55,7 +55,7 @@ const values = [
   {
     icon: <Heart className="w-8 h-8" />,
     title: 'Community Driven',
-    description: 'Built by the community, for the community. Open source and welcoming contributions.'
+    description: 'Built in the open on GitHub, with a roadmap shaped by community feedback.'
   }
 ];
 
@@ -79,7 +79,7 @@ const features = [
   {
     icon: <Code2 className="w-6 h-6" />,
     title: 'Production Templates',
-    description: '40+ battle-tested smart contract templates for tokens, NFTs, DeFi, DAOs, and more.'
+    description: '41 smart contract templates for tokens, NFTs, DeFi, DAOs, security patterns and more.'
   },
   {
     icon: <Coins className="w-6 h-6" />,
@@ -96,7 +96,7 @@ const features = [
 export default function AboutPage() {
   useSEO({
     title: 'About Smart Contract Playground',
-    description: 'Smart Contract Playground is a free, open-source Web3 learning platform. Our mission is to make blockchain development accessible to everyone through interactive tutorials and hands-on coding.',
+    description: 'Smart Contract Playground is a free Web3 learning platform. Our mission is to make blockchain development accessible to everyone through interactive tutorials and hands-on coding.',
     path: '/about'
   });
 
@@ -117,7 +117,7 @@ export default function AboutPage() {
             </h1>
             
             <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
-              An open-source educational platform for learning blockchain development.
+              A free educational platform for learning blockchain development.
               Created by <a href="https://x.com/nichxbt" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">nich (@nichxbt)</a> as a community resource.
             </p>
 
@@ -245,7 +245,7 @@ export default function AboutPage() {
             <h2 className="text-3xl font-black mb-4">Created by nich</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
               Building tools to make Web3 development accessible to everyone.
-              This project is open source and community-driven.
+              The source code is public on GitHub.
             </p>
             <div className="flex items-center justify-center space-x-4">
               <a
@@ -276,10 +276,10 @@ export default function AboutPage() {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto p-8 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl text-white text-center">
             <Globe className="w-16 h-16 mx-auto mb-6" />
-            <h2 className="text-4xl font-black mb-4">100% Open Source</h2>
+            <h2 className="text-4xl font-black mb-4">Source on GitHub</h2>
             <p className="text-xl text-green-100 mb-8">
-              This project is MIT licensed and welcomes contributions from the community.
-              Help us build the future of Web3 education.
+              The source code is public on GitHub and the project is released under an all rights reserved license.
+              Issues and suggestions are welcome.
             </p>
             <div className="flex items-center justify-center space-x-4">
               <a

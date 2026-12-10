@@ -108,8 +108,8 @@ const releases: Release[] = [
     icon: <Sparkles className="w-5 h-5" />,
     highlights: [
       'Added token consolidation tool for dust sweeping and cross-chain bridging',
-      'Expanded template library to 40+ production-ready smart contracts',
-      'Added 50+ comprehensive tutorials covering beginner to expert topics',
+      'Expanded the template library to 41 smart contracts',
+      'Added 14 step-by-step tutorials covering beginner and intermediate topics',
       'Multi-chain support for 8 networks: Ethereum, Base, Polygon, Avalanche, BSC, Arbitrum, Solana, Monad'
     ]
   },

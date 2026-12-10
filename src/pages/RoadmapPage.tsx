@@ -29,17 +29,17 @@ const projects: ProjectItem[] = [
   },
   {
     title: 'Smart Contract Templates',
-    description: '40+ production-ready templates for tokens, NFTs, DeFi, DAOs, gaming, and security patterns.',
+    description: '41 templates for tokens, NFTs, DeFi, DAOs, and security patterns.',
     status: 'live',
     icon: <Layers className="w-5 h-5" />,
-    badges: ['40+ Templates']
+    badges: ['41 Templates']
   },
   {
     title: 'Tutorial System',
-    description: '50+ comprehensive tutorials from beginner to expert covering all aspects of Web3 development.',
+    description: '14 step-by-step tutorials, from Solidity basics to ethers.js, React hooks and NFT minting.',
     status: 'live',
     icon: <BookOpen className="w-5 h-5" />,
-    badges: ['50+ Tutorials']
+    badges: ['14 Tutorials']
   },
   {
     title: 'Multi-Chain Support',
@@ -252,7 +252,7 @@ export default function RoadmapPage() {
             <div className="p-4 rounded-xl bg-gray-50 dark:bg-gray-700">
               <h3 className="font-bold mb-2">Community Driven</h3>
               <p className="text-sm text-gray-600 dark:text-gray-300">
-                Open source at our core with a roadmap shaped by community feedback and contributions.
+                Built in public on GitHub with a roadmap shaped by community feedback.
               </p>
             </div>
           </div>

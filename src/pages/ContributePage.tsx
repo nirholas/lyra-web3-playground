@@ -26,7 +26,7 @@ import { useSEO } from '@/hooks/useSEO';
 export default function ContributePage() {
   useSEO({
     title: 'Contribute',
-    description: 'Join the Smart Contract Playground open source community. Contribute code, documentation, tutorials, or translations. Every contribution makes a difference.',
+    description: 'Help improve Smart Contract Playground. Report bugs, suggest features, or propose tutorials and translations. Every report helps.',
     path: '/contribute'
   });
 
@@ -135,7 +135,7 @@ export default function ContributePage() {
             <h1 className="text-4xl font-bold">Contribute to Smart Contract Playground</h1>
           </div>
           <p className="text-xl text-white/80 max-w-2xl mb-8">
-            Smart Contract Playground is open source and community-driven. 
+            Smart Contract Playground is developed in public on GitHub. 
             Every contribution, big or small, helps make blockchain development more accessible.
           </p>
           
@@ -164,8 +164,8 @@ export default function ContributePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12">
             <div className="bg-white/10 rounded-xl p-4 text-center">
               <Star className="w-6 h-6 mx-auto mb-2 text-yellow-300" />
-              <div className="text-2xl font-bold">Open Source</div>
-              <div className="text-sm text-white/60">MIT License</div>
+              <div className="text-2xl font-bold">Public Source</div>
+              <div className="text-sm text-white/60">All rights reserved</div>
             </div>
             <div className="bg-white/10 rounded-xl p-4 text-center">
               <Users className="w-6 h-6 mx-auto mb-2 text-blue-300" />

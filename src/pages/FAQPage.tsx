@@ -44,14 +44,14 @@ const faqs: FAQItem[] = [
   {
     id: 'what-is-platform',
     question: 'What is Smart Contract Playground?',
-    answer: 'Smart Contract Playground is an open-source, browser-based platform for learning blockchain development. It provides an interactive code playground, a library of contract templates, and step-by-step tutorials to help developers learn and build.',
+    answer: 'Smart Contract Playground is a free, browser-based platform for learning blockchain development. It provides an interactive code playground, a library of contract templates, and step-by-step tutorials to help developers learn and build.',
     category: 'general',
     helpful: 156
   },
   {
     id: 'is-it-free',
     question: 'Is Smart Contract Playground free to use?',
-    answer: 'Yes — the core features (playground, templates, and tutorials) are free and open source. Some advanced or experimental features may be gated or listed as coming soon.',
+    answer: 'Yes — the core features (playground, templates, and tutorials) are free to use, with no account or API key. The source code is public on GitHub under an all rights reserved license. Some advanced or experimental features may be gated or listed as coming soon.',
     category: 'general',
     helpful: 243
   },

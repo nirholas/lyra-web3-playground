@@ -101,7 +101,7 @@ const contributionWays: ContributionWay[] = [
 export default function CommunityPage() {
   useSEO({
     title: 'Community',
-    description: 'Join the Smart Contract Playground community. Contribute to open source, share projects, get help from fellow developers, and shape the future of blockchain education.',
+    description: 'Join the Smart Contract Playground community. Share projects, get help from fellow developers, and shape the future of blockchain education.',
     path: '/community'
   });
 
@@ -116,7 +116,7 @@ export default function CommunityPage() {
           </h1>
           <p className="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
             Connect with developers learning and building the future of Web3.
-            This is an open source project and we welcome all contributions!
+            The source is public on GitHub and bug reports and ideas are welcome!
           </p>
           
           <div className="flex items-center justify-center space-x-4 flex-wrap gap-4">
@@ -216,7 +216,7 @@ export default function CommunityPage() {
             <h2 className="text-3xl font-bold mb-4">Created by nich</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-6">
               This project is maintained by <a href="https://x.com/nichxbt" target="_blank" rel="noopener noreferrer" className="text-purple-600 hover:underline">@nichxbt</a> with
-              contributions from the open source community.
+              feedback from the community.
             </p>
             <div className="flex items-center justify-center space-x-4">
               <a

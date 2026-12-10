@@ -170,7 +170,7 @@ export default function PrivacyPage() {
             </div>
             <div className="flex items-start gap-2">
               <span className="text-green-600">✓</span>
-              <span className="text-gray-700 dark:text-gray-300">Open source</span>
+              <span className="text-gray-700 dark:text-gray-300">Public source code</span>
             </div>
           </div>
         </div>
@@ -242,7 +242,7 @@ export default function PrivacyPage() {
         {/* Open Source Note */}
         <div className="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
           <p>
-            Smart Contract Playground is open source. You can review our code at{' '}
+            The source code of Smart Contract Playground is public. You can review it at{' '}
             <a 
               href="https://github.com/nirholas/smart-contract-playground"
               className="text-blue-600 hover:underline"
