@@ -87,20 +87,31 @@ export async function getNonceStore(redisUrl?: string): Promise<NonceStore> {
   if (_store) return _store;
 
   if (redisUrl) {
+    let redis: Redis | undefined;
+    let lastError: Error | undefined;
+    let connected = false;
     try {
-      const { default: Redis } = await import('ioredis');
-      const redis = new Redis(redisUrl, {
+      const { default: RedisClient } = await import('ioredis');
+      redis = new RedisClient(redisUrl, {
         lazyConnect: true,
         retryStrategy: (times) => Math.min(times * 100, 3000),
         maxRetriesPerRequest: 3,
         enableOfflineQueue: false,
       });
+      redis.on('error', (error: Error) => {
+        lastError = error;
+        if (connected) console.warn(`[nonce-store] Redis error: ${error.message}`);
+      });
       await redis.connect();
+      connected = true;
       _store = new RedisNonceStore(redis);
       return _store;
-    } catch {
-      // Redis unavailable — fall through to memory store
-      console.warn('[nonce-store] Redis connection failed, falling back to in-memory store');
+    } catch (error) {
+      // Stop the abandoned client: its retry strategy would otherwise keep
+      // reconnecting (and logging) for the life of the process.
+      redis?.disconnect();
+      const reason = lastError?.message ?? (error instanceof Error ? error.message : String(error));
+      console.warn(`[nonce-store] Redis connection failed (${reason}), falling back to in-memory store`);
     }
   }
 
