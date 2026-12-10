@@ -20,9 +20,12 @@ https://smart-contract-playground.nirholas.workers.dev runs on Cloudflare Worker
 | Route | Method | Purpose |
 |---|---|---|
 | `/api/translate` | POST | Translate UI strings. Body: `{ "texts": { "key": "English text" }, "targetLanguage": "es" }`. Returns `{ "translations": {...}, "cached": true/false }` |
+| `/api/generate-contract` | POST | Write Solidity from a description. Body: `{ "prompt": "..." }`, or `{ "prompt": "...", "repair": { "code": "...", "errors": "..." } }` to fix a file that failed to compile. Returns `{ "code", "contractName", "model" }` |
 | `/api/health` | GET | Returns `{ "ok": true }` |
 
 Translation uses the `@cf/meta/llama-3.3-70b-instruct-fp8-fast` model on Workers AI (binding `AI`). Each translated batch is stored in Workers KV (binding `TRANSLATIONS`) for 30 days, so a batch is translated once for all visitors. If the model returns an answer that is missing a key, the Worker retries once and then responds with 502. The browser keeps the English text and does not cache the failed result.
+
+Contract generation uses `@cf/qwen/qwen2.5-coder-32b-instruct` on the same `AI` binding (see [`worker/generateContract.ts`](../worker/generateContract.ts)). It was picked over `gpt-oss-120b` and `qwen3.8-27b` in a compile test: most answers compile on the first try and the rest after one repair pass, in 10 to 25 seconds. A rate limiting binding (`GENERATE_LIMITER`) allows 6 generations per minute per IP and answers 429 above that. When the daily free neuron allowance runs out (error 4006), the endpoint answers 503 with a message that says when it resets.
 
 ## Free plan fit
 
@@ -31,7 +34,8 @@ Translation uses the `@cf/meta/llama-3.3-70b-instruct-fp8-fast` model on Workers
 | 100,000 Worker requests per day | Only `/api/*` requests count. Static files are free and unlimited |
 | 10 ms CPU per request | The Worker waits on Workers AI and KV, which is not CPU time |
 | 20,000 static files, 25 MiB each | About 620 files, the largest under 10 MiB |
-| Workers AI daily neuron allowance | Translation runs once per batch and language, then is served from KV |
+| Workers AI: 10,000 neurons per day | Translation runs once per batch and language, then is served from KV. A contract generation costs 60 to 120 neurons, so about 100 a day |
+| Rate limiting bindings | Included in the free plan; one namespace (`1001`) for generation |
 | KV: 100,000 reads and 1,000 writes per day | One read per translation request, one write per new batch |
 
 No paid plan and no secrets are needed.

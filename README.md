@@ -21,6 +21,8 @@ Smart Contract Playground (formerly Lyra Web3 Playground) is an open learning an
 2. Pick a template, or paste your own contract.
 3. Press **Compile** (or `Ctrl+S`), then deploy to the in-browser JavaScript VM and call its functions.
 
+Or describe the contract you want in the [AI Contract Playground](https://smart-contract-playground.nirholas.workers.dev/playground): AI writes it, the compiler checks it, and one click opens it in the IDE to deploy.
+
 When you are ready for a real network, connect MetaMask and deploy to a testnet such as Sepolia.
 
 ## Environments
@@ -30,7 +32,7 @@ When you are ready for a real network, connect MetaMask and deploy to a testnet 
 | Solidity IDE | [`/ide?type=solidity`](https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity) | Compile, deploy and interact with contracts |
 | Web sandbox | [`/ide?type=web`](https://smart-contract-playground.nirholas.workers.dev/ide?type=web) | Multi-file HTML, CSS, JS, React and Vue projects with live preview |
 | Full-stack sandbox | [`/sandbox`](https://smart-contract-playground.nirholas.workers.dev/sandbox) | A contract plus its frontend in one workspace |
-| Contract playground | [`/playground`](https://smart-contract-playground.nirholas.workers.dev/playground) | Templates, AI-assisted contract generation, one-click deploy |
+| AI contract playground | [`/playground`](https://smart-contract-playground.nirholas.workers.dev/playground) | Describe a contract in plain English, get compiled Solidity, then deploy it in the IDE |
 | Full-stack demo | [`/fullstack-demo`](https://smart-contract-playground.nirholas.workers.dev/fullstack-demo) | A guided tour of a complete dApp |
 | Interactive lessons | [`/learn`](https://smart-contract-playground.nirholas.workers.dev/learn) | Step-by-step exercises in the browser |
 | Tutorials | [`/tutorials`](https://smart-contract-playground.nirholas.workers.dev/tutorials) | Written guides from beginner to advanced |
@@ -49,14 +51,15 @@ When you are ready for a real network, connect MetaMask and deploy to a testnet 
 ## Features
 
 ### Solidity development
-- Multiple compiler versions (0.6.x through 0.8.x), loaded on demand from the official Solidity binaries
-- Errors and warnings highlighted inline as you type
-- Deploy to the in-browser JavaScript VM, or to a testnet or mainnet through MetaMask
-- Generated UI to call every function of a deployed contract, with transaction history and gas usage
+- The official solc compiler, loaded on demand and run in a Web Worker so the page never freezes. The version is picked from your `pragma`, or chosen by hand (0.6.x through 0.8.x)
+- OpenZeppelin imports resolve automatically (Contracts 4.9.6 by default; pin another version with `@openzeppelin/contracts@5.1.0/...`)
+- Errors and warnings underlined in the editor after each compile, with a clickable list
+- A real EVM in the browser (ethereumjs) with five funded test accounts: deploy with constructor arguments, send ETH to payable functions, read return values and see revert reasons and gas used
+- Or deploy to a testnet or mainnet through an injected wallet such as MetaMask
 - Copy the ABI or bytecode in one click
 
 ### Templates and examples
-- 40+ contract templates: ERC-20, ERC-721 and ERC-1155 tokens, staking, vaults, a DEX, NFT marketplaces, governance and DAOs, bridges
+- 37 Solidity templates that compile as shipped: ERC-20, ERC-721 and ERC-1155 tokens, staking, an ERC-4626 vault, a DEX, NFT marketplaces, governance and DAOs, bridges
 - Runnable examples, each with a sandbox toggle
 
 ### Code sandboxes
@@ -64,6 +67,12 @@ When you are ready for a real network, connect MetaMask and deploy to a testnet 
 - Live preview with device presets (desktop, tablet, mobile) and auto-run on change
 - Console panel that captures `console.log`, `warn` and `error` from the preview
 - Export and share workspaces by link
+
+### AI contract generation
+- Describe a contract in plain English on [`/playground`](https://smart-contract-playground.nirholas.workers.dev/playground). Cloudflare Workers AI (`qwen2.5-coder-32b-instruct`) writes one Solidity file, and the browser compiles it with solc
+- If it does not compile, the compiler errors go back to the model once and the corrected file is compiled again. **Fix with AI** repeats that on demand, also for code you edited
+- **Deploy & test in IDE** opens the contract in the Solidity IDE, ready to deploy to the in-browser EVM or through your wallet
+- Generation is limited to 6 requests per minute per visitor, and the shared free Workers AI allowance covers about 100 generations a day (it resets at 00:00 UTC)
 
 ### AI assistant
 - Describe a dApp in plain language and get Solidity, HTML, CSS and JavaScript
@@ -135,7 +144,7 @@ npx wrangler kv namespace create TRANSLATIONS
 npm run deploy:cloudflare
 ```
 
-No secrets are needed: translation uses the Workers AI binding, and the KV namespace caches its results. Full details, including rollback, are in [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
+No secrets are needed: translation and contract generation use the Workers AI binding, the KV namespace caches translations, and a Workers rate limiting binding caps generation per visitor. Full details, including rollback, are in [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md).
 
 The Express backend in [`server/`](server/) (server-side compile, deploy, faucet, IPFS) is optional and self-hosted. The hosted site does not need it, because compilation runs in the browser.
 
@@ -150,7 +159,7 @@ The Express backend in [`server/`](server/) (server-side compile, deploy, faucet
 │   ├── hooks/           React hooks
 │   ├── examples/        Example projects
 │   └── utils/           Helpers and the contract template library
-├── worker/              Cloudflare Worker for /api/* (translation)
+├── worker/              Cloudflare Worker for /api/* (translation, contract generation)
 ├── server/              Optional self-hosted Express backend
 ├── tests/               Vitest tests
 ├── docs/                Documentation
@@ -165,7 +174,8 @@ The Express backend in [`server/`](server/) (server-side compile, deploy, faucet
 | Frontend | React 19, TypeScript, Vite 7 |
 | Styling | Tailwind CSS |
 | Editor | Monaco Editor |
-| Compiler | solc (WebAssembly, in the browser) |
+| Compiler | solc (WebAssembly, in a Web Worker) |
+| EVM | ethereumjs (in the browser) |
 | Web3 | ethers v6, viem |
 | State | Zustand |
 | Hosting | Cloudflare Workers Static Assets, Workers AI, Workers KV |

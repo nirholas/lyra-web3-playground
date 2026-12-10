@@ -6,6 +6,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [1.7.0] - 2026-12-10
+
+### Added
+- AI contract generation on `/playground`. Describe a contract and Cloudflare Workers AI writes the Solidity; the browser compiles it, sends any compiler errors back for one automatic fix, and **Deploy & test in IDE** opens the result in the Solidity IDE. Served by `/api/generate-contract`, rate limited to 6 requests per minute per visitor.
+- A real EVM in the Solidity IDE (ethereumjs) with five funded accounts, constructor arguments, payable calls, return values, revert reasons and gas used.
+- OpenZeppelin imports resolve automatically, defaulting to Contracts 4.9.6, with pinned versions such as `@openzeppelin/contracts@5.1.0/...`.
+- The compiler version is picked from the contract's `pragma`.
+
+### Changed
+- solc runs in a Web Worker, so compiling never freezes the page.
+- The AI Contract Playground was rebuilt: the contract is shown in a Solidity editor with compiler errors underlined, only Solidity templates are listed, and deployment happens in the IDE.
+- The navigation's Examples link opens `/examples`, and the Build menu links to the AI Contract Playground.
+
+### Fixed
+- Compiling in Chrome failed, because Chrome does not allow the 8 MB solc binary to be compiled on the main thread.
+- The playground's "AI generation" only searched the template list after a fixed delay. It now calls a real model.
+- Templates and generated code on `/playground` never appeared, because the editor only showed HTML, CSS and JavaScript tabs.
+- The ERC-4626 vault template did not compile.
+
+---
+
 ## [1.6.0] - 2026-12-10
 
 ### Changed

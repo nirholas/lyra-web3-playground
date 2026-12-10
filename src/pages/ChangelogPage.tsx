@@ -20,6 +20,19 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: 'v1.7.0',
+    date: 'December 2026',
+    tag: 'minor',
+    icon: <Sparkles className="w-5 h-5" />,
+    highlights: [
+      'AI Contract Playground: describe a contract, Workers AI writes it, solc compiles it, compile errors are fixed automatically',
+      'Deploy & test in IDE opens generated contracts in the Solidity IDE',
+      'A real EVM in the browser: constructor arguments, payable calls, return values and revert reasons',
+      'OpenZeppelin imports resolve automatically, and the compiler version follows your pragma',
+      'Fixed: compiling in Chrome, which rejected the compiler on the main thread',
+    ]
+  },
+  {
     version: 'v1.6.0',
     date: 'December 2026',
     tag: 'minor',
