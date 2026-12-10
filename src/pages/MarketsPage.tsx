@@ -559,8 +559,7 @@ export default function MarketsPage() {
           <div>
             <h1 className="text-3xl font-bold text-white">Markets</h1>
             <p className="text-gray-400 mt-1">
-              Live cryptocurrency and DeFi market data powered by{' '}
-              <span className="text-indigo-400">Lyra MCP</span>
+              Live cryptocurrency and DeFi market data from public market data APIs
             </p>
           </div>
           <Link
@@ -607,9 +606,6 @@ export default function MarketsPage() {
             <a href="https://defillama.com" target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:underline">
               DeFiLlama
             </a>
-          </p>
-          <p className="mt-2">
-            Integrated via <span className="text-purple-400">Lyra MCP Framework</span>
           </p>
         </div>
       </div>

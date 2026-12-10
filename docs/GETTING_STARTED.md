@@ -4,13 +4,13 @@
   💫 Everyone starts somewhere 🌱
 -->
 
-# Getting Started with Lyra
+# Getting Started with Smart Contract Playground
 
 Welcome! This guide is for complete beginners. No coding experience needed.
 
-## What is Lyra?
+## What is Smart Contract Playground?
 
-Lyra is a free website where you can learn to build apps on blockchain (like Ethereum). You write code in your browser and see it work instantly.
+Smart Contract Playground is a free website where you can learn to build apps on blockchain (like Ethereum). You write code in your browser and see it work instantly.
 
 ## What is blockchain?
 
@@ -24,8 +24,8 @@ A smart contract is like a vending machine on the blockchain. You put something 
 
 ## Your First 5 Minutes
 
-### Step 1: Open Lyra
-Go to [lyra.works](https://lyra.works) in your browser.
+### Step 1: Open Smart Contract Playground
+Go to [smart-contract-playground.nirholas.workers.dev](https://smart-contract-playground.nirholas.workers.dev) in your browser.
 
 ### Step 2: Pick a tutorial
 Scroll down to "Learn Web3 Development" and click on a beginner tutorial.
@@ -43,7 +43,7 @@ Change the code and see what happens!
 ## Common Questions
 
 ### Do I need to pay for anything?
-No. Lyra is 100% free. When you're learning, you use "fake" blockchain money (testnet ETH), which is also free.
+No. Smart Contract Playground is 100% free. When you're learning, you use "fake" blockchain money (testnet ETH), which is also free.
 
 ### Do I need to install anything?
 No. Everything runs in your browser.
@@ -52,7 +52,7 @@ No. Everything runs in your browser.
 Not to start learning. When you're ready to deploy to a real blockchain, you'll need MetaMask (a free browser extension).
 
 ### What language do I need to learn?
-Solidity - it's the language for Ethereum smart contracts. It looks similar to JavaScript. Lyra teaches you step by step.
+Solidity - it's the language for Ethereum smart contracts. It looks similar to JavaScript. Smart Contract Playground teaches you step by step.
 
 ### I don't know JavaScript. Can I still learn?
 Yes! Some programming experience helps, but we explain concepts as we go. Start with the "Complete Beginner" tutorials.
@@ -102,8 +102,8 @@ Yes! Some programming experience helps, but we explain concepts as we go. Start 
 3. Look at the example code in the tutorial
 
 ### Still stuck?
-- Check the [FAQ page](https://lyra.works/faq)
-- [Open a GitHub issue](https://github.com/nirholas/lyra-web3-playground/issues)
+- Check the [FAQ page](https://smart-contract-playground.nirholas.workers.dev/faq)
+- [Open a GitHub issue](https://github.com/nirholas/smart-contract-playground/issues)
 
 ---
 
@@ -141,7 +141,7 @@ We want everyone to be able to learn, regardless of disability.
 Ready for more? Check out:
 - [Quick Start Guide](QUICKSTART.md) - For developers
 - [Sandbox Guide](SANDBOX_GUIDE.md) - How to use the IDE
-- [Tutorials](https://lyra.works) - Step-by-step learning
+- [Tutorials](https://smart-contract-playground.nirholas.workers.dev) - Step-by-step learning
 
 ---
 

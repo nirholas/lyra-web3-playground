@@ -4,9 +4,9 @@
   💫 Passion fuels progress ⚡
 -->
 
-# Lyra Web3 Playground Server
+# Smart Contract Playground Server
 
-Backend API server for the Lyra Web3 Playground platform. Provides compilation, deployment, AI, faucet, and IPFS services.
+Backend API server for the Smart Contract Playground platform. Provides compilation, deployment, AI, faucet, and IPFS services.
 
 ## Features
 
@@ -172,8 +172,8 @@ Body: {
 Build and run with Docker:
 
 ```bash
-docker build -t lyra-web3-server .
-docker run -p 3001:3001 --env-file .env lyra-web3-server
+docker build -t smart-contract-playground-server .
+docker run -p 3001:3001 --env-file .env smart-contract-playground-server
 ```
 
 Or use docker-compose from the root directory:

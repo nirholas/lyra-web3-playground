@@ -6,18 +6,20 @@
 
 # Deployment Guide
 
-This guide covers deploying Lyra Web3 Playground to various hosting platforms.
+This guide covers deploying Smart Contract Playground to various hosting platforms.
+
+The live site runs on Cloudflare Workers, which is the recommended and fully configured path: `npm run deploy:cloudflare`. See [deploy-cloudflare.md](deploy-cloudflare.md). The other platforms below serve the static site only. On them, the `/api/translate` endpoint is not available, so the interface stays in English.
 
 ## Prerequisites
 
 - Git repository with your code
-- Node.js 18+ installed locally
+- Node.js 20+ installed locally
 - Account on chosen hosting platform
 - Environment variables configured
 
 ## Quick Deploy Options
 
-### Deploy to Vercel (Recommended)
+### Deploy to Vercel
 
 **Why Vercel?**
 - Zero configuration
@@ -164,21 +166,21 @@ npm run build
 2. **Create S3 bucket**
 
 ```bash
-aws s3 mb s3://lyra-web3-playground
-aws s3 website s3://lyra-web3-playground --index-document index.html --error-document index.html
+aws s3 mb s3://smart-contract-playground
+aws s3 website s3://smart-contract-playground --index-document index.html --error-document index.html
 ```
 
 3. **Upload files**
 
 ```bash
-aws s3 sync dist/ s3://lyra-web3-playground --acl public-read
+aws s3 sync dist/ s3://smart-contract-playground --acl public-read
 ```
 
 4. **Create CloudFront distribution**
 
 ```bash
 aws cloudfront create-distribution \
-  --origin-domain-name lyra-web3-playground.s3.amazonaws.com \
+  --origin-domain-name smart-contract-playground.s3.amazonaws.com \
   --default-root-object index.html
 ```
 
@@ -242,15 +244,15 @@ server {
 ### Build and run
 
 ```bash
-docker build -t lyra-web3-playground .
-docker run -p 80:80 lyra-web3-playground
+docker build -t smart-contract-playground .
+docker run -p 80:80 smart-contract-playground
 ```
 
 ### Push to Docker Hub
 
 ```bash
-docker tag lyra-web3-playground yourusername/lyra-web3-playground:latest
-docker push yourusername/lyra-web3-playground:latest
+docker tag smart-contract-playground yourusername/smart-contract-playground:latest
+docker push yourusername/smart-contract-playground:latest
 ```
 
 ## Kubernetes Deployment
@@ -263,22 +265,22 @@ docker push yourusername/lyra-web3-playground:latest
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: lyra-web3-playground
+  name: smart-contract-playground
   labels:
-    app: lyra-web3-playground
+    app: smart-contract-playground
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: lyra-web3-playground
+      app: smart-contract-playground
   template:
     metadata:
       labels:
-        app: lyra-web3-playground
+        app: smart-contract-playground
     spec:
       containers:
-      - name: lyra-web3-playground
-        image: yourusername/lyra-web3-playground:latest
+      - name: smart-contract-playground
+        image: yourusername/smart-contract-playground:latest
         ports:
         - containerPort: 80
         env:
@@ -302,10 +304,10 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: lyra-web3-playground
+  name: smart-contract-playground
 spec:
   selector:
-    app: lyra-web3-playground
+    app: smart-contract-playground
   ports:
   - port: 80
     targetPort: 80
@@ -318,23 +320,23 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: lyra-web3-playground
+  name: smart-contract-playground
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
   tls:
   - hosts:
-    - lyra-web3-playground.com
-    secretName: lyra-tls
+    - playground.example.com
+    secretName: playground-tls
   rules:
-  - host: lyra-web3-playground.com
+  - host: playground.example.com
     http:
       paths:
       - path: /
         pathType: Prefix
         backend:
           service:
-            name: lyra-web3-playground
+            name: smart-contract-playground
             port:
               number: 80
 ```
@@ -571,10 +573,10 @@ If deployment fails:
 vercel rollback
 
 # Kubernetes
-kubectl rollout undo deployment/lyra-web3-playground
+kubectl rollout undo deployment/smart-contract-playground
 
 # Docker
-docker stop lyra-web3-playground
+docker stop smart-contract-playground
 docker run previous-version-tag
 ```
 

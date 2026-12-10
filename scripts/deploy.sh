@@ -5,12 +5,12 @@
 # 💫 The web is your canvas, code is your brush ��️
 
 
-# Lyra Web3 Playground - Quick Deployment Script
+# Smart Contract Playground - Quick Deployment Script
 # This script helps you deploy the platform quickly
 
 set -e  # Exit on error
 
-echo "🚀 Lyra Web3 Playground Deployment Script"
+echo "🚀 Smart Contract Playground Deployment Script"
 echo "=========================================="
 echo ""
 

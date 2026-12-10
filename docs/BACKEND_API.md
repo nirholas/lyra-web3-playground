@@ -6,7 +6,7 @@
 
 # Backend Server API
 
-Lyra Web3 Playground includes a powerful backend server that provides essential services for smart contract development.
+Smart Contract Playground includes a powerful backend server that provides essential services for smart contract development.
 
 ## Features
 

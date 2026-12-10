@@ -1,7 +1,7 @@
 {
-  "name": "lyra-web3-server",
+  "name": "smart-contract-playground-server",
   "version": "0.1.0",
-  "description": "Backend server for Lyra Web3 Playground",
+  "description": "Backend server for Smart Contract Playground",
   "type": "module",
   "main": "src/index.js",
   "scripts": {

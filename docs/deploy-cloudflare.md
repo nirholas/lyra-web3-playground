@@ -1,58 +1,106 @@
-# Deploying to Cloudflare Pages
+# Deploying to Cloudflare Workers
 
-https://lyra.works is served by Cloudflare Pages.
+https://smart-contract-playground.nirholas.workers.dev runs on Cloudflare Workers with Static Assets.
 
 | | |
 |---|---|
-| Live site | https://lyra.works and https://www.lyra.works |
-| Pages project | `lyra-works` (https://lyra-works.pages.dev) |
-| Source | Vite + React app at the repository root |
-| Build | `npm ci && npm run build && rm -f dist/404.html dist/CNAME` |
-| Output directory | `dist` |
-| Workflow | [`.github/workflows/cloudflare-pages.yml`](https://github.com/nirholas/lyra-web3-playground/blob/main/.github/workflows/cloudflare-pages.yml) |
+| Live site | https://smart-contract-playground.nirholas.workers.dev |
+| Worker name | `smart-contract-playground` |
+| Configuration | [`wrangler.jsonc`](../wrangler.jsonc) |
+| Static files | `dist/` (built by Vite) |
+| Worker code | [`worker/`](../worker/), runs only for `/api/*` |
+| Deploy command | `npm run deploy:cloudflare` |
 
-## DNS
+## How requests are served
 
-- The domain is registered at Namecheap, with its nameservers set to Cloudflare (`adaline.ns.cloudflare.com`, `greg.ns.cloudflare.com`).
-- The Cloudflare zone `lyra.works` has proxied `CNAME` records for `lyra.works` and `www.lyra.works`, both pointing to `lyra-works.pages.dev`.
-- Both hostnames are attached to the Pages project under **Custom domains**, and Cloudflare issues their TLS certificates.
+- **Static files.** Every request outside `/api/` is served straight from `dist/` by Workers Static Assets. The Worker script does not run, so these requests use no Worker CPU time. Unknown paths such as `/sandbox` or `/ide` return `index.html` (`not_found_handling: single-page-application`), and React Router renders the page.
+- **Headers.** [`public/_headers`](../public/_headers) adds security headers to every response and a one-year immutable cache to the hashed files in `/assets/`.
+- **API.** `run_worker_first: ["/api/*"]` sends API requests to [`worker/index.ts`](../worker/index.ts):
 
-To add a hostname, add it in **Workers & Pages → lyra-works → Custom domains**. Cloudflare creates the DNS record for you.
+| Route | Method | Purpose |
+|---|---|---|
+| `/api/translate` | POST | Translate UI strings. Body: `{ "texts": { "key": "English text" }, "targetLanguage": "es" }`. Returns `{ "translations": {...}, "cached": true/false }` |
+| `/api/health` | GET | Returns `{ "ok": true }` |
 
-## Automatic deploys
+Translation uses the `@cf/meta/llama-3.3-70b-instruct-fp8-fast` model on Workers AI (binding `AI`). Each translated batch is stored in Workers KV (binding `TRANSLATIONS`) for 30 days, so a batch is translated once for all visitors. If the model returns an answer that is missing a key, the Worker retries once and then responds with 502. The browser keeps the English text and does not cache the failed result.
 
-Every push to `main` builds the site and uploads it with `wrangler pages deploy`. You can also start a deploy with **Actions → Deploy to Cloudflare Pages → Run workflow**. The workflow reads two repository secrets:
+## Free plan fit
 
-| Secret | Value |
+| Limit (free plan) | This site |
 |---|---|
-| `CLOUDFLARE_API_TOKEN` | API token with the **Account → Cloudflare Pages → Edit** permission |
-| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account ID (from the dashboard sidebar) |
+| 100,000 Worker requests per day | Only `/api/*` requests count. Static files are free and unlimited |
+| 10 ms CPU per request | The Worker waits on Workers AI and KV, which is not CPU time |
+| 20,000 static files, 25 MiB each | About 620 files, the largest under 10 MiB |
+| Workers AI daily neuron allowance | Translation runs once per batch and language, then is served from KV |
+| KV: 100,000 reads and 1,000 writes per day | One read per translation request, one write per new batch |
 
-To set them without putting the values in shell history:
+No paid plan and no secrets are needed.
+
+## First deploy on a new account
+
+1. Log in, or export an API token that can edit Workers scripts, Workers KV and Workers AI:
+
+   ```bash
+   npx wrangler login
+   # or
+   export CLOUDFLARE_API_TOKEN=...   # do not commit this
+   export CLOUDFLARE_ACCOUNT_ID=...
+   ```
+
+2. Create the KV namespace and put the returned `id` in `wrangler.jsonc` under `kv_namespaces`:
+
+   ```bash
+   npx wrangler kv namespace create TRANSLATIONS
+   ```
+
+3. Build and deploy:
+
+   ```bash
+   npm ci
+   npm run deploy:cloudflare
+   ```
+
+The site is served at `https://smart-contract-playground.<your-subdomain>.workers.dev`.
+
+## Every later deploy
 
 ```bash
-gh secret set CLOUDFLARE_API_TOKEN --repo nirholas/lyra-web3-playground   # paste the value when prompted
-gh secret set CLOUDFLARE_ACCOUNT_ID --repo nirholas/lyra-web3-playground
+npm run deploy:cloudflare
 ```
 
-## Manual deploy
+This runs `npm run build` (type-checks the app and the Worker, then builds `dist/`) and then `wrangler deploy`.
 
-Run these from the repository root. Export `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` first:
+## Test locally before deploying
 
 ```bash
-npm ci
-npm run build
-rm -f dist/404.html dist/CNAME
-npx wrangler pages deploy dist --project-name lyra-works --branch main
+npm run preview:cloudflare
 ```
 
-`--branch main` publishes to production (the custom domains). Any other branch name creates a preview at `https://<branch>.lyra-works.pages.dev`.
+This serves the built site and the Worker at http://localhost:8787 through `wrangler dev`. The `AI` binding always calls the real Workers AI service, so translation works locally once you are logged in.
+
+## Custom domain
+
+To serve the site on your own domain, add the zone to Cloudflare, then add a route in `wrangler.jsonc`:
+
+```jsonc
+"routes": [{ "pattern": "playground.example.com", "custom_domain": true }]
+```
+
+Run `npm run deploy:cloudflare` again. Cloudflare creates the DNS record and issues the certificate.
 
 ## Rollback
 
-Open **Workers & Pages → lyra-works → Deployments**, choose an earlier deployment and select **Rollback to this deployment**.
+```bash
+npx wrangler deployments list
+npx wrangler rollback <version-id>
+```
 
-## Notes
+You can also open **Workers & Pages → smart-contract-playground → Deployments** in the dashboard and roll back to an earlier version.
 
-- `public/404.html` exists only for GitHub Pages. It is removed from the upload so Cloudflare Pages falls back to `index.html` for client-side routes such as `/sandbox`. A deploy that keeps it serves every deep link with status 404.
-- `npm run dev` still serves the app locally at `http://localhost:3000`.
+## Logs
+
+```bash
+npx wrangler tail smart-contract-playground
+```
+
+Observability is enabled in `wrangler.jsonc`, so logs also appear under **Workers & Pages → smart-contract-playground → Logs**.

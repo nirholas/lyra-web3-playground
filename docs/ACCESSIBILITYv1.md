@@ -6,7 +6,7 @@
 
 # Accessibility Documentation
 
-Lyra Web3 Playground is committed to being accessible to all users, including those who are blind, deaf, or have other disabilities. This document outlines our accessibility features and how to use them.
+Smart Contract Playground is committed to being accessible to all users, including those who are blind, deaf, or have other disabilities. This document outlines our accessibility features and how to use them.
 
 ## Overview
 

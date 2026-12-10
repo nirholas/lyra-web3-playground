@@ -1,11 +1,10 @@
-# Security Policy for Lyra Web3 Playground
+# Security Policy for Smart Contract Playground
 
 ## Reporting Security Issues
 
 If you discover a security vulnerability, please report it responsibly:
 
-1. **Email**: security@lyra.works (preferred)
-2. **GitHub**: Open a private security advisory at https://github.com/nirholas/lyra-playground/security/advisories
+**GitHub**: Open a private security advisory at https://github.com/nirholas/smart-contract-playground/security/advisories
 
 Please include:
 - Description of the vulnerability
@@ -22,8 +21,8 @@ Please include:
 ## Scope
 
 In scope:
-- lyra.works website
-- API endpoints at lyra.works/api
+- smart-contract-playground.nirholas.workers.dev website
+- API endpoints at smart-contract-playground.nirholas.workers.dev/api
 - Smart contract templates (security issues in template code)
 - Authentication/authorization issues
 

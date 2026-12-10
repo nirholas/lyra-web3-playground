@@ -1,0 +1,29 @@
+// Cloudflare Workers deployment for the Smart Contract Playground.
+// Static files come from dist/ through Workers Static Assets; the Worker in
+// worker/ only runs for /api/* (translation via Workers AI, cached in KV).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "smart-contract-playground",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "TRANSLATIONS",
+      "id": "c89cb9d05b1a45c8904de468d75289de"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}

@@ -3,7 +3,7 @@
  * 🌐 GitHub: github.com/nirholas
  * 💫 Clean code is happy code ✨
  *
- * ESLint Flat Config for Lyra Web3 Playground
+ * ESLint Flat Config for Smart Contract Playground
  */
 
 import js from '@eslint/js';
@@ -13,7 +13,7 @@ import reactRefresh from 'eslint-plugin-react-refresh';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'coverage', 'server/dist', '*.config.js'] },
+  { ignores: ['dist', '.wrangler', 'node_modules', 'coverage', 'server/dist', '*.config.js'] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ['**/*.{ts,tsx}'],

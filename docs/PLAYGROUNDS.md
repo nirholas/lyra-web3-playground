@@ -24,7 +24,7 @@ This document covers all the playground components available for building intera
 ## FullStackPlayground
 
 **Location:** `src/components/FullStackPlayground/FullStackPlayground.tsx`  
-**Access:** [lyra.works/fullstack-demo](https://lyra.works/fullstack-demo)
+**Access:** [smart-contract-playground.nirholas.workers.dev/fullstack-demo](https://smart-contract-playground.nirholas.workers.dev/fullstack-demo)
 
 A complete full-stack dApp development environment combining:
 - Smart contract code
@@ -213,7 +213,7 @@ interface FullStackPlaygroundProps {
 ## InteractiveLearningPlayground
 
 **Location:** `src/pages/InteractiveLearningPlayground.tsx`  
-**Access:** [lyra.works/learn](https://lyra.works/learn)
+**Access:** [smart-contract-playground.nirholas.workers.dev/learn](https://smart-contract-playground.nirholas.workers.dev/learn)
 
 The main learning page with guided tutorials.
 

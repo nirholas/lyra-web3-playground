@@ -1,9 +1,9 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - Footer Component
+ * SMART CONTRACT PLAYGROUND - Footer Component
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/lyra-web3-playground | 🌐 https://lyra.works
+ * 📦 github.com/nirholas/smart-contract-playground | 🌐 https://smart-contract-playground.nirholas.workers.dev
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -26,7 +26,7 @@ export default function Footer() {
               <div className="p-2 bg-gradient-to-br from-primary-500 to-secondary-500 rounded-lg" aria-hidden="true">
                 <Globe2 className="w-5 h-5 text-white" />
               </div>
-              <span className="font-bold text-lg md:text-xl">Lyra Web3 Playground</span>
+              <span className="font-bold text-lg md:text-xl">Smart Contract Playground</span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
               {t('hero.description')}
@@ -60,7 +60,7 @@ export default function Footer() {
             <h3 className="font-semibold mb-3 text-sm md:text-base">Stay in touch</h3>
             <div className="flex space-x-4 mb-3 text-gray-300">
               <a 
-                href="https://github.com/nirholas/lyra-web3-playground" 
+                href="https://github.com/nirholas/smart-contract-playground" 
                 className="hover:text-white p-2 -ml-2 touch-target" 
                 aria-label="Visit our GitHub repository (opens in new tab)"
                 target="_blank"
@@ -87,7 +87,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-4 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500 text-center md:text-left">
-          <span>© {new Date().getFullYear()} Lyra Web3 Playground. {t('footer.rights')}.</span>
+          <span>© {new Date().getFullYear()} Smart Contract Playground. {t('footer.rights')}.</span>
           <nav aria-label="Legal links" className="space-x-6 mt-3 md:mt-0">
             <Link to="/privacy" className="hover:text-white py-2 inline-block">{t('footer.privacy')}</Link>
             <Link to="/terms" className="hover:text-white py-2 inline-block">{t('footer.terms')}</Link>

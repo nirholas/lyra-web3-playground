@@ -1,9 +1,9 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - Homepage
+ * SMART CONTRACT PLAYGROUND - Homepage
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/lyra-web3-playground | 🌐 https://lyra.works
+ * 📦 github.com/nirholas/smart-contract-playground | 🌐 https://smart-contract-playground.nirholas.workers.dev
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -24,8 +24,8 @@ import { FullStackPlayground } from '@/components/FullStackPlayground';
 import LivePreview from '@/components/Playground/LivePreview';
 import TemplateSelector from '@/components/Playground/TemplateSelector';
 import { type ContractTemplate } from '@/utils/contractTemplates';
-import { LyraChatPanel } from '@/components/Lyra/LyraChat';
-import { generateLyraResponse, getWelcomeMessage } from '@/services/lyraAI';
+import { AssistantChatPanel } from '@/components/Assistant/AssistantChat';
+import { generateAssistantResponse, getWelcomeMessage } from '@/services/assistantAI';
 import {
   Wallet,
   Code,
@@ -489,36 +489,36 @@ contract HelloWorld {
     setTimeout(() => setCopied(false), 2000);
   }, [demoCode]);
 
-  // Lyra AI Chat demo state
-  const [lyraChatMessages, setLyraChatMessages] = useState<Array<{id: string; content: string; role: 'user' | 'assistant'}>>([
+  // Playground Assistant demo state
+  const [chatMessages, setAssistantChatMessages] = useState<Array<{id: string; content: string; role: 'user' | 'assistant'}>>([
     getWelcomeMessage()
   ]);
-  const [lyraLoading, setLyraLoading] = useState(false);
+  const [chatLoading, setChatLoading] = useState(false);
 
-  const handleLyraSend = useCallback(async (message: string) => {
+  const handleChatSend = useCallback(async (message: string) => {
     const userMsg = { id: Date.now().toString(), content: message, role: 'user' as const };
-    setLyraChatMessages(prev => [...prev, userMsg]);
-    setLyraLoading(true);
+    setAssistantChatMessages(prev => [...prev, userMsg]);
+    setChatLoading(true);
     
     try {
-      // Use real Lyra AI service
-      const response = await generateLyraResponse(message);
+      // Use real assistant service
+      const response = await generateAssistantResponse(message);
       const aiResponse = {
         id: (Date.now() + 1).toString(),
         content: response.message,
         role: 'assistant' as const
       };
-      setLyraChatMessages(prev => [...prev, aiResponse]);
+      setAssistantChatMessages(prev => [...prev, aiResponse]);
     } catch (error) {
-      console.error('Lyra AI error:', error);
+      console.error('Playground Assistant error:', error);
       const errorResponse = {
         id: (Date.now() + 1).toString(),
         content: "I encountered an issue processing your request. Please try asking about smart contracts, Solidity, or Web3 development!",
         role: 'assistant' as const
       };
-      setLyraChatMessages(prev => [...prev, errorResponse]);
+      setAssistantChatMessages(prev => [...prev, errorResponse]);
     } finally {
-      setLyraLoading(false);
+      setChatLoading(false);
     }
   }, []);
 
@@ -579,22 +579,22 @@ contract HelloWorld {
         </div>
 
         {/* ═══════════════════════════════════════════════════════════════════
-            LYRA AI CHAT - Interactive AI assistant demo
+            PLAYGROUND ASSISTANT CHAT - Interactive AI assistant demo
         ═══════════════════════════════════════════════════════════════════ */}
         <div className="mb-12">
           <div className="text-center mb-6">
             <h2 className="text-2xl font-bold mb-2 flex items-center justify-center gap-2">
               <MessageCircle className="w-6 h-6 text-gray-600 dark:text-gray-400" />
-              Meet Lyra AI
+              Meet the Playground Assistant
             </h2>
             <p className="text-gray-600 dark:text-gray-400">Your AI coding assistant - try asking about smart contracts!</p>
           </div>
           <div className="max-w-2xl mx-auto h-96">
-            <LyraChatPanel
-              messages={lyraChatMessages}
-              onSend={handleLyraSend}
-              loading={lyraLoading}
-              title="Lyra AI Assistant"
+            <AssistantChatPanel
+              messages={chatMessages}
+              onSend={handleChatSend}
+              loading={chatLoading}
+              title="Playground Assistant"
               placeholder="Ask about Solidity, smart contracts, DeFi..."
             />
           </div>
@@ -943,7 +943,7 @@ render(<TokenCard />);`
                 Web Sandbox
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                Full-featured web UDE with HTML, CSS, JavaScript, React, Vue, and Python support. Live preview with device presets.
+                Full-featured web IDE with HTML, CSS, JavaScript, React, Vue, and Python support. Live preview with device presets.
               </p>
               <div className="flex flex-wrap gap-2">
                 <span className="text-xs px-2 py-1 bg-gray-100 dark:bg-gray-700 rounded">Monaco Editor</span>
@@ -952,7 +952,7 @@ render(<TokenCard />);`
               </div>
             </Link>
 
-            {/* Solidity UDE */}
+            {/* Solidity IDE */}
             <Link to="/ide?type=solidity" className="group card hover:border-gray-500 dark:hover:border-gray-400 transition-all">
               <div className="flex items-start justify-between mb-4">
                 <div className="p-3 bg-gray-200 dark:bg-gray-700 rounded-xl group-hover:scale-110 transition-transform">
@@ -963,7 +963,7 @@ render(<TokenCard />);`
                 </span>
               </div>
               <h3 className="text-xl font-semibold mb-2 group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">
-                Solidity UDE
+                Solidity IDE
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
                 Smart contract development with multi-version compiler (0.6.x - 0.8.24), testnet deployment, and contract interaction.
@@ -1469,7 +1469,7 @@ render(<TokenCard />);`
           </p>
           <div className="flex flex-wrap justify-center gap-4 mb-8">
             <a
-              href="https://github.com/nirholas/lyra-web3-playground"
+              href="https://github.com/nirholas/smart-contract-playground"
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"

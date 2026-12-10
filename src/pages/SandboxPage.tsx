@@ -56,7 +56,7 @@ export default function SandboxPage() {
         </Link>
         <div className="ml-4 flex items-center gap-2">
           <Zap className="w-4 h-4 text-primary-500" />
-          <span className="text-sm font-medium text-white">Lyra UDE</span>
+          <span className="text-sm font-medium text-white">Unified IDE</span>
         </div>
       </header>
 
@@ -168,7 +168,7 @@ export default function SandboxPage() {
             {/* Content */}
             <div className="relative">
               <h2 className="text-2xl font-bold mb-3 group-hover:text-purple-400 transition-colors">
-                Solidity UDE
+                Solidity IDE
               </h2>
               <p className="text-gray-400 mb-6">
                 Build smart contracts with our professional Solidity development environment.

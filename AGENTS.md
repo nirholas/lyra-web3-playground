@@ -1,10 +1,10 @@
-# lyra-web3-playground Development Guidelines
+# smart-contract-playground Development Guidelines
 
 > Free Solidity compiler & Web3 IDE with interactive tutorials. Learn blockchain development, deploy smart contracts to 8+ chains (Ethereum, Polygon, Base, Arbitrum, Solana). Templates for tokens, NFTs, DeFi, DAOs. Monaco Editor, AI assistance, WCAG accessible. Remix alternative. Gas optimization, MetaMask integration, open source. Beginner-friendly.
 
 ## Project Overview
 
-lyra-web3-playground is built with TypeScript. See the README for full documentation.
+smart-contract-playground is built with TypeScript. See the README for full documentation.
 
 ### Terminal Management
 

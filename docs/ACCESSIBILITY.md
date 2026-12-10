@@ -6,7 +6,7 @@
 
 # Accessibility Documentation
 
-Lyra Web3 Playground is committed to being **truly accessible to all users**. We go beyond WCAG 2.1 Level AA compliance to implement cutting-edge, futuristic accessibility features that make Web3 development accessible to everyone.
+Smart Contract Playground is committed to being **truly accessible to all users**. We go beyond WCAG 2.1 Level AA compliance to implement cutting-edge, futuristic accessibility features that make Web3 development accessible to everyone.
 
 ## Overview
 

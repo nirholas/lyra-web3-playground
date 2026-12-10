@@ -5,22 +5,22 @@
  */
 
 /**
- * Lyra Chat Components
+ * Playground Assistant Chat Components
  * 
- * Self-contained chat components with Lyra branding.
+ * Self-contained chat components for the Playground Assistant.
  * Uses Tailwind CSS for styling - no external UI library dependencies.
  */
 
 import React, { memo, useState, useCallback } from 'react';
-import { LyraLogo } from './LyraBrand';
+import { Bot } from 'lucide-react';
 
 // =============================================================================
-// LYRA AI AVATAR CONFIG
+// AI AVATAR CONFIG
 // =============================================================================
 
-const LYRA_AI_AVATAR = {
+const ASSISTANT_AVATAR = {
   emoji: '🎵',
-  title: 'Lyra AI',
+  title: 'Playground Assistant',
   bgColor: 'bg-indigo-500',
 };
 
@@ -31,10 +31,10 @@ const USER_AVATAR = {
 };
 
 // =============================================================================
-// LYRA CHAT MESSAGE
+// CHAT MESSAGE
 // =============================================================================
 
-export interface LyraChatMessageProps {
+export interface AssistantChatMessageProps {
   content: string;
   isAI?: boolean;
   loading?: boolean;
@@ -42,15 +42,15 @@ export interface LyraChatMessageProps {
 }
 
 /**
- * Pre-styled chat message with Lyra/User defaults
+ * Pre-styled chat message with assistant/user defaults
  */
-export const LyraChatMessage = memo<LyraChatMessageProps>(({ 
+export const AssistantChatMessage = memo<AssistantChatMessageProps>(({ 
   content,
   isAI = false, 
   loading = false,
   timestamp,
 }) => {
-  const avatar = isAI ? LYRA_AI_AVATAR : USER_AVATAR;
+  const avatar = isAI ? ASSISTANT_AVATAR : USER_AVATAR;
   
   return (
     <div className={`flex gap-3 ${isAI ? '' : 'flex-row-reverse'}`}>
@@ -84,13 +84,13 @@ export const LyraChatMessage = memo<LyraChatMessageProps>(({
   );
 });
 
-LyraChatMessage.displayName = 'LyraChatMessage';
+AssistantChatMessage.displayName = 'AssistantChatMessage';
 
 // =============================================================================
-// LYRA CHAT PANEL
+// CHAT PANEL
 // =============================================================================
 
-export interface LyraChatPanelProps {
+export interface AssistantChatPanelProps {
   messages?: Array<{
     id: string;
     content: string;
@@ -106,11 +106,11 @@ export interface LyraChatPanelProps {
 /**
  * Complete chat panel with header, messages, and input
  */
-export const LyraChatPanel = memo<LyraChatPanelProps>(({
+export const AssistantChatPanel = memo<AssistantChatPanelProps>(({
   messages = [],
   onSend,
   loading = false,
-  placeholder = 'Ask Lyra anything...',
+  placeholder = 'Ask the assistant anything...',
   title = 'AI Assistant',
   className = '',
 }) => {
@@ -127,7 +127,7 @@ export const LyraChatPanel = memo<LyraChatPanelProps>(({
     <div className={`flex flex-col h-full rounded-xl border border-gray-200 dark:border-gray-700 overflow-hidden bg-white dark:bg-gray-900 ${className}`}>
       {/* Header */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-200 dark:border-gray-700">
-        <LyraLogo size={24} />
+        <Bot size={24} aria-hidden="true" />
         <span className="font-medium text-gray-900 dark:text-white">{title}</span>
       </div>
 
@@ -135,11 +135,11 @@ export const LyraChatPanel = memo<LyraChatPanelProps>(({
       <div className="flex-1 overflow-auto p-4 space-y-4">
         {messages.length === 0 ? (
           <div className="flex-1 flex items-center justify-center h-full text-gray-400">
-            <p>Start a conversation with Lyra AI</p>
+            <p>Start a conversation with the Playground Assistant</p>
           </div>
         ) : (
           messages.map((msg) => (
-            <LyraChatMessage
+            <AssistantChatMessage
               key={msg.id}
               isAI={msg.role === 'assistant'}
               content={msg.content}
@@ -172,4 +172,4 @@ export const LyraChatPanel = memo<LyraChatPanelProps>(({
   );
 });
 
-LyraChatPanel.displayName = 'LyraChatPanel';
+AssistantChatPanel.displayName = 'AssistantChatPanel';

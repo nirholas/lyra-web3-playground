@@ -1,6 +1,6 @@
-# Using Lyra Web3 Playground with OpenRouter
+# Using Smart Contract Playground with OpenRouter
 
-Lyra Web3 Playground is an interactive platform for experimenting with Web3 technologies, smart contracts, and AI-assisted development. It supports OpenRouter for AI-powered features.
+Smart Contract Playground is an interactive platform for experimenting with Web3 technologies, smart contracts, and AI-assisted development. It supports OpenRouter for AI-powered features.
 
 ## What is OpenRouter?
 
@@ -79,8 +79,8 @@ When `OPENROUTER_API_KEY` is set, it takes priority over direct OpenAI.
 ## Self-Hosting
 
 ```bash
-git clone https://github.com/nirholas/lyra-web3-playground
-cd lyra-web3-playground
+git clone https://github.com/nirholas/smart-contract-playground
+cd smart-contract-playground
 npm install
 echo "OPENROUTER_API_KEY=sk-or-v1-..." > .env
 npm run build && npm start
@@ -88,6 +88,6 @@ npm run build && npm start
 
 ## Resources
 
-- [GitHub](https://github.com/nirholas/lyra-web3-playground)
-- [Live Demo](https://playground.lyra.finance)
+- [GitHub](https://github.com/nirholas/smart-contract-playground)
+- [Live Demo](https://smart-contract-playground.nirholas.workers.dev)
 - [OpenRouter Docs](https://openrouter.ai/docs)

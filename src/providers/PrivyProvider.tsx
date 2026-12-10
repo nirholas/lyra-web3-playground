@@ -26,7 +26,7 @@ export default function PrivyProvider({ children }: PrivyProviderProps) {
         appearance: {
           theme: 'dark',
           accentColor: '#0ea5e9', // primary-500
-          logo: 'https://lyra.works/logo.svg',
+          logo: 'https://smart-contract-playground.nirholas.workers.dev/logo.svg',
           showWalletLoginFirst: false,
         },
         // Login methods

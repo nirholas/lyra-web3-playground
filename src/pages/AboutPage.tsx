@@ -95,8 +95,8 @@ const features = [
 
 export default function AboutPage() {
   useSEO({
-    title: 'About Lyra',
-    description: 'Lyra is a free, open-source Web3 learning platform. Our mission is to make blockchain development accessible to everyone through interactive tutorials and hands-on coding.',
+    title: 'About Smart Contract Playground',
+    description: 'Smart Contract Playground is a free, open-source Web3 learning platform. Our mission is to make blockchain development accessible to everyone through interactive tutorials and hands-on coding.',
     path: '/about'
   });
 
@@ -113,7 +113,7 @@ export default function AboutPage() {
             </div>
             
             <h1 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Lyra Web3 Playground
+              Smart Contract Playground
             </h1>
             
             <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
@@ -130,7 +130,7 @@ export default function AboutPage() {
                 Start Building
               </Link>
               <a
-                href="https://github.com/nirholas/lyra-web3-playground"
+                href="https://github.com/nirholas/smart-contract-playground"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all"
@@ -283,7 +283,7 @@ export default function AboutPage() {
             </p>
             <div className="flex items-center justify-center space-x-4">
               <a
-                href="https://github.com/nirholas/lyra-web3-playground"
+                href="https://github.com/nirholas/smart-contract-playground"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 bg-white text-green-600 rounded-lg font-bold hover:bg-gray-100 transition-all"
@@ -313,7 +313,7 @@ export default function AboutPage() {
             </p>
             <div className="flex items-center justify-center space-x-4">
               <a
-                href="https://github.com/nirholas/lyra-web3-playground"
+                href="https://github.com/nirholas/smart-contract-playground"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-3 bg-white text-blue-600 rounded-lg font-bold hover:bg-gray-100 transition-all"

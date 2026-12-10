@@ -22,7 +22,7 @@ const projects: ProjectItem[] = [
   // LIVE - Current Features
   {
     title: 'Universal Development Environment',
-    description: 'Browser-based UDE with Monaco Editor, live compilation, multi-language support, and testnet deployment.',
+    description: 'Browser-based IDE with Monaco Editor, live compilation, multi-language support, and testnet deployment.',
     status: 'live',
     icon: <Code2 className="w-5 h-5" />,
     badges: ['Live', 'Web', 'Solidity']
@@ -114,8 +114,8 @@ const projects: ProjectItem[] = [
     badges: ['Discover', 'Remix', 'Social']
   },
   {
-    title: 'Lyra Hosting',
-    description: 'Host your web apps and dApps directly from the UDE. Custom subdomains, SSL, and CDN included.',
+    title: 'Playground Hosting',
+    description: 'Host your web apps and dApps directly from the IDE. Custom subdomains, SSL, and CDN included.',
     status: 'planned',
     icon: <Cloud className="w-5 h-5" />,
     badges: ['Hosting', 'Deploy', 'CDN']
@@ -172,7 +172,7 @@ const statusLabels: Record<ProjectItem['status'], string> = {
 export default function RoadmapPage() {
   useSEO({
     title: 'Roadmap & Projects',
-    description: 'See what we\'re building at Lyra. Live features, current development, and planned updates. Transparent project roadmap for the Web3 community.',
+    description: 'See what we\'re building at Smart Contract Playground. Live features, current development, and planned updates. Transparent project roadmap for the Web3 community.',
     path: '/projects'
   });
 
@@ -264,7 +264,7 @@ export default function RoadmapPage() {
             Have a feature request or suggestion? We'd love to hear from you!
           </p>
           <a
-            href="https://github.com/nirholas/lyra-web3-playground/issues"
+            href="https://github.com/nirholas/smart-contract-playground/issues"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-bold hover:from-purple-700 hover:to-pink-700 transition-all"

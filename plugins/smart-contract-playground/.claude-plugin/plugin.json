@@ -1,0 +1,16 @@
+{
+  "name": "smart-contract-playground",
+  "version": "0.1.6",
+  "description": "Compile Solidity and deploy to testnets through the Smart Contract Playground backend API.",
+  "author": {
+    "name": "nirholas"
+  },
+  "repository": "https://github.com/nirholas/smart-contract-playground",
+  "homepage": "https://smart-contract-playground.nirholas.workers.dev",
+  "keywords": [
+    "solidity",
+    "compiler",
+    "smart-contracts",
+    "testnet"
+  ]
+}

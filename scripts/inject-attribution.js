@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - Code Attribution Injector
+ * SMART CONTRACT PLAYGROUND - Code Attribution Injector
  * ═══════════════════════════════════════════════════════════════════════════
  * 
  * This script adds attribution headers to all source files.
@@ -18,14 +18,14 @@ const path = require('path');
 const AUTHOR = 'nich';
 const TWITTER = 'x.com/nichxbt';
 const GITHUB = 'github.com/nirholas';
-const REPO = 'github.com/nirholas/lyra-web3-playground';
-const WEBSITE = 'https://lyra.works';
+const REPO = 'github.com/nirholas/smart-contract-playground';
+const WEBSITE = 'https://smart-contract-playground.nirholas.workers.dev';
 const YEAR = new Date().getFullYear();
 
 // Header templates
 const jsHeader = `/**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND
+ * SMART CONTRACT PLAYGROUND
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: ${AUTHOR} | 🐦 ${TWITTER} | 🐙 ${GITHUB}
  * 📦 ${REPO}
@@ -40,7 +40,7 @@ const jsHeader = `/**
 
 const cssHeader = `/**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - Styles
+ * SMART CONTRACT PLAYGROUND - Styles
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: ${AUTHOR} | 🐦 ${TWITTER} | 🐙 ${GITHUB}
  * 📦 ${REPO} | 🌐 ${WEBSITE}
@@ -52,7 +52,7 @@ const cssHeader = `/**
 
 const htmlComment = `<!--
 ═══════════════════════════════════════════════════════════════════════════
-LYRA WEB3 PLAYGROUND
+SMART CONTRACT PLAYGROUND
 ═══════════════════════════════════════════════════════════════════════════
 ✨ Author: ${AUTHOR} | 🐦 ${TWITTER} | 🐙 ${GITHUB}
 📦 ${REPO}
@@ -66,7 +66,7 @@ Copyright (c) 2024-${YEAR} nirholas (${AUTHOR}) - MIT License
 const hasAttribution = (content) => {
   return content.includes('nirholas') || 
          content.includes('nichxbt') ||
-         content.includes('LYRA WEB3 PLAYGROUND') ||
+         content.includes('SMART CONTRACT PLAYGROUND') ||
          content.includes('built by nich');
 };
 
@@ -147,7 +147,7 @@ const findFiles = (dir, files = []) => {
 // Main
 const main = () => {
   console.log('═══════════════════════════════════════════════════════════════════');
-  console.log('LYRA WEB3 PLAYGROUND - Attribution Injector');
+  console.log('SMART CONTRACT PLAYGROUND - Attribution Injector');
   console.log(`Author: ${AUTHOR} | ${TWITTER} | ${GITHUB}`);
   console.log('═══════════════════════════════════════════════════════════════════\n');
   

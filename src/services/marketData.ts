@@ -5,9 +5,8 @@
  */
 
 /**
- * Lyra Market Data Service
+ * Market Data Service
  * Integrates CoinGecko, DeFiLlama, and other market data APIs
- * from the Lyra MCP framework
  */
 
 const COINGECKO_BASE = 'https://api.coingecko.com/api/v3';

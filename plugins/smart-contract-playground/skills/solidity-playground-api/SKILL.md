@@ -1,11 +1,11 @@
 ---
 name: solidity-playground-api
-description: Run the Lyra Web3 Playground backend and use its HTTP API to compile Solidity, deploy to a testnet, get AI contract help and upload to IPFS. Use when the user wants to compile or try out a Solidity contract against this repo's server.
+description: Run the Smart Contract Playground backend and use its HTTP API to compile Solidity, deploy to a testnet, get AI contract help and upload to IPFS. Use when the user wants to compile or try out a Solidity contract against this repo's server.
 ---
 
-# Lyra Web3 Playground backend
+# Smart Contract Playground backend
 
-The repo is a browser Solidity IDE (Vite and React, `src/`) plus an Express backend in `server/` (`lyra-web3-server`, not on npm). Work from a clone of `https://github.com/nirholas/lyra-web3-playground`; review before running.
+The repo is a browser Solidity IDE (Vite and React, `src/`) plus an Express backend in `server/` (`smart-contract-playground-server`, not on npm). Work from a clone of `https://github.com/nirholas/smart-contract-playground`; review before running.
 
 ## Start the server
 

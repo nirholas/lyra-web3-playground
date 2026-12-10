@@ -1,29 +1,29 @@
 <!--
   ✨ built by nich
   🌐 GitHub: github.com/nirholas
-  💫 Your complete guide to Lyra's development environments
+  💫 Your complete guide to Smart Contract Playground's development environments
 -->
 
 # Development Environment Guide
 
-Lyra Web3 Playground includes **multiple professional development environments** for web and blockchain development.
+Smart Contract Playground includes **multiple professional development environments** for web and blockchain development.
 
 ## Quick Navigation
 
 | Environment | Best For | URL |
 |-------------|----------|-----|
-| [Web Sandbox](#-web-sandbox) | HTML/CSS/JS/React/Vue/Python | [/ide?type=web](https://lyra.works/ide?type=web) |
-| [Solidity IDE](#-solidity-ide) | Smart contract development | [/ide?type=solidity](https://lyra.works/ide?type=solidity) |
-| [Interactive Sandbox](#-interactive-sandbox) | AI-assisted contract development | [/sandbox](https://lyra.works/sandbox) |
-| [Contract Playground](#-contract-playground) | Template-based learning | [/playground](https://lyra.works/playground) |
-| [Full-Stack Playground](#-full-stack-playground) | Complete dApp building | [/fullstack-demo](https://lyra.works/fullstack-demo) |
-| [Learning Playground](#-learning-playground) | Interactive tutorials | [/learn](https://lyra.works/learn) |
+| [Web Sandbox](#-web-sandbox) | HTML/CSS/JS/React/Vue/Python | [/ide?type=web](https://smart-contract-playground.nirholas.workers.dev/ide?type=web) |
+| [Solidity IDE](#-solidity-ide) | Smart contract development | [/ide?type=solidity](https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity) |
+| [Interactive Sandbox](#-interactive-sandbox) | AI-assisted contract development | [/sandbox](https://smart-contract-playground.nirholas.workers.dev/sandbox) |
+| [Contract Playground](#-contract-playground) | Template-based learning | [/playground](https://smart-contract-playground.nirholas.workers.dev/playground) |
+| [Full-Stack Playground](#-full-stack-playground) | Complete dApp building | [/fullstack-demo](https://smart-contract-playground.nirholas.workers.dev/fullstack-demo) |
+| [Learning Playground](#-learning-playground) | Interactive tutorials | [/learn](https://smart-contract-playground.nirholas.workers.dev/learn) |
 
 ---
 
 ## Web Sandbox
 
-**Location:** [lyra.works/ide?type=web](https://lyra.works/ide?type=web)  
+**Location:** [smart-contract-playground.nirholas.workers.dev/ide?type=web](https://smart-contract-playground.nirholas.workers.dev/ide?type=web)  
 **Component:** `src/components/Sandbox/WebSandbox.tsx`
 
 A full-featured web development environment with professional-grade features.
@@ -90,7 +90,7 @@ Access via the gear icon:
 
 ## Solidity IDE
 
-**Location:** [lyra.works/ide?type=solidity](https://lyra.works/ide?type=solidity)  
+**Location:** [smart-contract-playground.nirholas.workers.dev/ide?type=solidity](https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity)  
 **Component:** `src/components/Sandbox/SoliditySandbox.tsx`
 
 A professional smart contract development environment.
@@ -150,7 +150,7 @@ After deployment:
 
 ## Interactive Sandbox
 
-**Location:** [lyra.works/sandbox](https://lyra.works/sandbox)  
+**Location:** [smart-contract-playground.nirholas.workers.dev/sandbox](https://smart-contract-playground.nirholas.workers.dev/sandbox)  
 **Component:** `src/components/Sandbox/InteractiveSandbox.tsx`
 
 The original sandbox with AI assistant and Innovation Mode features.
@@ -197,7 +197,7 @@ Pre-built templates:
 
 ## Contract Playground
 
-**Location:** [lyra.works/playground](https://lyra.works/playground)  
+**Location:** [smart-contract-playground.nirholas.workers.dev/playground](https://smart-contract-playground.nirholas.workers.dev/playground)  
 **Component:** `src/pages/ContractPlayground.tsx`
 
 A template-focused contract editor for learning and prototyping.
@@ -220,7 +220,7 @@ A template-focused contract editor for learning and prototyping.
 
 ## Full-Stack Playground
 
-**Location:** [lyra.works/fullstack-demo](https://lyra.works/fullstack-demo)  
+**Location:** [smart-contract-playground.nirholas.workers.dev/fullstack-demo](https://smart-contract-playground.nirholas.workers.dev/fullstack-demo)  
 **Component:** `src/components/FullStackPlayground/FullStackPlayground.tsx`
 
 Build complete dApps with contract and frontend components.
@@ -237,7 +237,7 @@ Build complete dApps with contract and frontend components.
 
 ## Learning Playground
 
-**Location:** [lyra.works/learn](https://lyra.works/learn)  
+**Location:** [smart-contract-playground.nirholas.workers.dev/learn](https://smart-contract-playground.nirholas.workers.dev/learn)  
 **Component:** `src/pages/InteractiveLearningPlayground.tsx`
 
 Guided, tutorial-style learning environment.

@@ -15,10 +15,10 @@ The Innovation Lab contains **experimental features** that explore advanced appr
 ## 🚀 Accessing Innovation Mode
 
 ### Method 1: Innovation Showcase Page
-Visit [lyra.works/innovation](https://lyra.works/innovation) to see all features with demos.
+Visit [smart-contract-playground.nirholas.workers.dev/innovation](https://smart-contract-playground.nirholas.workers.dev/innovation) to see all features with demos.
 
 ### Method 2: Enable in Interactive Sandbox
-1. Go to [lyra.works/sandbox](https://lyra.works/sandbox)
+1. Go to [smart-contract-playground.nirholas.workers.dev/sandbox](https://smart-contract-playground.nirholas.workers.dev/sandbox)
 2. Look for the "Innovation Mode" toggle in the toolbar
 3. Enable to unlock additional panel tabs
 
@@ -26,12 +26,12 @@ Visit [lyra.works/innovation](https://lyra.works/innovation) to see all features
 
 | Feature | Direct URL |
 |---------|------------|
-| AI Code Whisperer | [/innovation/ai-whisperer](https://lyra.works/innovation/ai-whisperer) |
-| Contract Time Machine | [/innovation/time-machine](https://lyra.works/innovation/time-machine) |
-| Security Testing Lab | [/innovation/exploit-lab](https://lyra.works/innovation/exploit-lab) |
-| Collaborative Arena | [/innovation/arena](https://lyra.works/innovation/arena) |
-| Neural Gas Oracle | [/innovation/gas-oracle](https://lyra.works/innovation/gas-oracle) |
-| Cross-Chain Deployer | [/innovation/cross-chain](https://lyra.works/innovation/cross-chain) |
+| AI Code Whisperer | [/innovation/ai-whisperer](https://smart-contract-playground.nirholas.workers.dev/innovation/ai-whisperer) |
+| Contract Time Machine | [/innovation/time-machine](https://smart-contract-playground.nirholas.workers.dev/innovation/time-machine) |
+| Security Testing Lab | [/innovation/exploit-lab](https://smart-contract-playground.nirholas.workers.dev/innovation/exploit-lab) |
+| Collaborative Arena | [/innovation/arena](https://smart-contract-playground.nirholas.workers.dev/innovation/arena) |
+| Neural Gas Oracle | [/innovation/gas-oracle](https://smart-contract-playground.nirholas.workers.dev/innovation/gas-oracle) |
+| Cross-Chain Deployer | [/innovation/cross-chain](https://smart-contract-playground.nirholas.workers.dev/innovation/cross-chain) |
 
 ---
 

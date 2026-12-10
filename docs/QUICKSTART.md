@@ -20,12 +20,12 @@ Choose your path based on what you want to do:
 
 **Time: 30 seconds**
 
-1. Go to **[lyra.works](https://lyra.works)**
+1. Go to **[smart-contract-playground.nirholas.workers.dev](https://smart-contract-playground.nirholas.workers.dev)**
 2. That's it! Start learning or coding.
 
 ### Try these first:
 - Click a **tutorial** to learn step-by-step
-- Go to [lyra.works/ide](https://lyra.works/ide) to write Solidity
+- Go to [smart-contract-playground.nirholas.workers.dev/ide](https://smart-contract-playground.nirholas.workers.dev/ide) to write Solidity
 - Use "JavaScript VM" to deploy without real crypto
 
 No wallet, no crypto, no account needed to start learning.
@@ -46,8 +46,8 @@ This runs the frontend only. Perfect for learning and UI development.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/nirholas/lyra-web3-playground.git
-cd lyra-web3-playground
+git clone https://github.com/nirholas/smart-contract-playground.git
+cd smart-contract-playground
 
 # 2. Install dependencies
 npm install
@@ -88,8 +88,8 @@ npm --version
 
 ```bash
 # Clone the repository
-git clone https://github.com/nirholas/lyra-web3-playground.git
-cd lyra-web3-playground
+git clone https://github.com/nirholas/smart-contract-playground.git
+cd smart-contract-playground
 
 # Install frontend dependencies
 npm install
@@ -337,7 +337,7 @@ PORT=3000 npm run dev
 ## Project Structure
 
 ```
-lyra-web3-playground/
+smart-contract-playground/
 ├── src/
 │   ├── components/
 │   │   └── Sandbox/          # Interactive Sandbox components

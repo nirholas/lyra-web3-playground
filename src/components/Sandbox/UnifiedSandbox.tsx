@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import { cn } from '@/utils/helpers';
 import { getTemplateById } from '@/utils/contractTemplates';
-import { isAbiFunction, isStateMutability, type AbiFunction, type AbiItem } from '@/services/lyraCompiler';
+import { isAbiFunction, isStateMutability, type AbiFunction, type AbiItem } from '@/services/solidityCompiler';
 
 // =============================================================================
 // TYPES

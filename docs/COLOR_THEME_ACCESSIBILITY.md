@@ -1,7 +1,7 @@
 # Black & White Color Theme - Accessibility Guide
 
 ## Overview
-The Lyra Web3 Playground now uses a black and white color scheme that prioritizes accessibility while maintaining visual clarity and usability.
+The Smart Contract Playground now uses a black and white color scheme that prioritizes accessibility while maintaining visual clarity and usability.
 
 ## Color Palette
 

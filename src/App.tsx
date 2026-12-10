@@ -1,13 +1,13 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - Main Application Component
+ * SMART CONTRACT PLAYGROUND - Main Application Component
  * ═══════════════════════════════════════════════════════════════════════════
  * 
  * ✨ Original Author: nich
  * 🐦 Twitter/X: x.com/nichxbt
  * 🐙 GitHub: github.com/nirholas
- * 📦 Repository: github.com/nirholas/lyra-web3-playground
- * 🌐 Website: https://lyra.works
+ * 📦 Repository: github.com/nirholas/smart-contract-playground
+ * 🌐 Website: https://smart-contract-playground.nirholas.workers.dev
  * 
  * Copyright (c) 2024-2026 nirholas (nich)
  * Licensed under MIT License
@@ -16,7 +16,7 @@
  * Removal or modification of attribution constitutes violation of the license.
  * ═══════════════════════════════════════════════════════════════════════════
  * @author nich (@nichxbt)
- * @repository https://github.com/nirholas/lyra-web3-playground
+ * @repository https://github.com/nirholas/smart-contract-playground
  * @license MIT
  * @preserve
  */
@@ -28,7 +28,7 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { PageLoader } from './components/LoadingStates';
 
 // Attribution marker - nich | x.com/nichxbt | github.com/nirholas
-const __lyra_attr__ = { author: 'nich', x: 'nichxbt', gh: 'nirholas' };
+const __playground_attr__ = { author: 'nich', x: 'nichxbt', gh: 'nirholas' };
 
 // Eagerly loaded pages (critical path)
 import Homepage from './pages/Homepage';

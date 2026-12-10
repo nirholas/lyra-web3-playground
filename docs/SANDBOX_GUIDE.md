@@ -8,7 +8,7 @@
 
 ## Overview
 
-The Lyra Playground features a **premium code sandbox** that rivals and exceeds tools like CodePen, JSFiddle, and Ethereum Remix. Our sandbox provides two specialized environments:
+The Smart Contract Playground features a **premium code sandbox** that rivals and exceeds tools like CodePen, JSFiddle, and Ethereum Remix. Our sandbox provides two specialized environments:
 
 1. **Web Sandbox** - For HTML, CSS, JavaScript, React, Vue, and Python development
 2. **Solidity IDE** - Professional smart contract development environment
@@ -490,7 +490,7 @@ Share projects on external sites with embed code:
 
 ```html
 <iframe 
-  src="https://lyra.works/embed/[share_token]?theme=dark"
+  src="https://smart-contract-playground.nirholas.workers.dev/embed/[share_token]?theme=dark"
   width="100%"
   height="500px"
   style="border: 1px solid #374151; border-radius: 8px;"

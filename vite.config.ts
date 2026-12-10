@@ -1,9 +1,9 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - Vite Configuration
+ * SMART CONTRACT PLAYGROUND - Vite Configuration
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/lyra-web3-playground | 🌐 https://lyra.works
+ * 📦 github.com/nirholas/smart-contract-playground | 🌐 https://smart-contract-playground.nirholas.workers.dev
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -16,17 +16,17 @@ import path from 'path'
 // Banner injected into all built JS files - nich | x.com/nichxbt | github.com/nirholas
 const banner = `/**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - https://lyra.works
+ * SMART CONTRACT PLAYGROUND - https://smart-contract-playground.nirholas.workers.dev
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/lyra-web3-playground
+ * 📦 github.com/nirholas/smart-contract-playground
  * Copyright (c) 2024-${new Date().getFullYear()} nirholas (nich) - MIT License
  * 
  * NOTICE: This code contains embedded watermarks and attribution markers.
  * Removal or modification of attribution constitutes violation of the license.
  * ═══════════════════════════════════════════════════════════════════════════
  * @author nich (@nichxbt)
- * @repository https://github.com/nirholas/lyra-web3-playground
+ * @repository https://github.com/nirholas/smart-contract-playground
  * @preserve
  */`;
 

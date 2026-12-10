@@ -5,5 +5,5 @@
   "title": "Solidity Compiler IDE",
   "description": "Browser Solidity compiler IDE - smart contract development testing deploy",
   "keywords": ["solidity", "compiler", "ide", "smart-contracts", "ethereum"],
-  "repository": {"url": "https://github.com/nirholas/lyra-web3-playground", "source": "github"}
+  "repository": {"url": "https://github.com/nirholas/smart-contract-playground", "source": "github"}
 }

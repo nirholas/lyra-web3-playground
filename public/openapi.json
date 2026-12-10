@@ -1,13 +1,12 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Lyra Web3 Playground API",
-    "description": "API for compiling Solidity code, generating AI-assisted smart contracts, and accessing contract templates. Use this API to integrate Lyra's blockchain development tools.",
+    "title": "Smart Contract Playground API",
+    "description": "API for compiling Solidity code, generating AI-assisted smart contracts, and accessing contract templates. Use this API to integrate Smart Contract Playground's blockchain development tools.",
     "version": "1.0.0",
     "contact": {
-      "name": "Lyra Support",
-      "url": "https://lyra.works",
-      "email": "contact@lyra.works"
+      "name": "Smart Contract Playground",
+      "url": "https://smart-contract-playground.nirholas.workers.dev"
     },
     "license": {
       "name": "MIT",
@@ -16,8 +15,8 @@
   },
   "servers": [
     {
-      "url": "https://lyra.works/api",
-      "description": "Production API"
+      "url": "http://localhost:3001/api",
+      "description": "Self-hosted backend from the server/ directory (npm run dev inside server/)"
     }
   ],
   "paths": {

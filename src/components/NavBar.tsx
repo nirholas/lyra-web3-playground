@@ -1,9 +1,9 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - Navigation Bar Component
+ * SMART CONTRACT PLAYGROUND - Navigation Bar Component
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/lyra-web3-playground | 🌐 https://lyra.works
+ * 📦 github.com/nirholas/smart-contract-playground | 🌐 https://smart-contract-playground.nirholas.workers.dev
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -228,7 +228,7 @@ export default function NavBar() {
             <Link 
               to="/" 
               className="flex items-center gap-2.5 group"
-              aria-label="Lyra Web3 Playground - Home"
+              aria-label="Smart Contract Playground - Home"
             >
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity" />
@@ -238,10 +238,10 @@ export default function NavBar() {
               </div>
               <div className="flex flex-col">
                 <span className="font-bold text-lg tracking-tight text-gray-900 dark:text-white">
-                  Lyra
+                  Smart Contract
                 </span>
                 <span className="text-[10px] font-medium text-gray-500 dark:text-gray-400 -mt-0.5 tracking-wide hidden sm:block">
-                  Web3 Playground
+                  Playground
                 </span>
               </div>
             </Link>
@@ -453,7 +453,7 @@ export default function NavBar() {
                   </div>
                   <div>
                     <div className="font-medium text-gray-900 dark:text-white">About</div>
-                    <div className="text-sm text-gray-500 dark:text-gray-400">Learn about Lyra</div>
+                    <div className="text-sm text-gray-500 dark:text-gray-400">Learn about Smart Contract Playground</div>
                   </div>
                 </Link>
               </div>

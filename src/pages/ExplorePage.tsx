@@ -54,7 +54,7 @@ const sortOptions: { id: SortBy; label: string; icon: LucideIcon }[] = [
 export default function ExplorePage() {
   useSEO({
     title: 'Explore Projects',
-    description: 'Discover community-built smart contracts, dApps, and tutorials. Browse, fork, and learn from real Web3 projects built on Lyra.',
+    description: 'Discover community-built smart contracts, dApps, and tutorials. Browse, fork, and learn from real Web3 projects built on Smart Contract Playground.',
     path: '/explore'
   });
 

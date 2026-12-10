@@ -1,13 +1,13 @@
-# lyra-web3-playground examples
+# smart-contract-playground examples
 
-Lyra Web3 Playground - Learn blockchain development with interactive examples. Compile and deploy Solidity in your browser. Built by nich.
+Smart Contract Playground - Learn blockchain development with interactive examples. Compile and deploy Solidity in your browser. Built by nich.
 
 ## Example 1
 
 ```bash
 # Clone the repository
-git clone https://github.com/nirholas/lyra-web3-playground.git
-cd lyra-web3-playground
+git clone https://github.com/nirholas/smart-contract-playground.git
+cd smart-contract-playground
 
 # Install dependencies
 npm install
@@ -84,4 +84,4 @@ npm run preview
 ```
 
 
-Every snippet above is taken from the [repository documentation](https://github.com/nirholas/lyra-web3-playground#readme).
+Every snippet above is taken from the [repository documentation](https://github.com/nirholas/smart-contract-playground#readme).

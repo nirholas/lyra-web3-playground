@@ -1,8 +1,28 @@
 # Changelog
 
-All notable changes to Lyra Web3 Playground will be documented here.
+All notable changes to Smart Contract Playground will be documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+---
+
+## [1.6.0] - 2026-12-10
+
+### Changed
+- Renamed the project from Lyra Web3 Playground to Smart Contract Playground. The repository is now `nirholas/smart-contract-playground`.
+- The live site moved to Cloudflare Workers at https://smart-contract-playground.nirholas.workers.dev. The previous domain expired.
+- The in-app assistant is now the Playground Assistant, and the browser compiler service is `solidityCompiler`.
+- The README was rewritten: working badges, the live link, accurate stack versions and a Cloudflare deploy guide.
+
+### Added
+- A Cloudflare Worker (`worker/`) that serves `/api/translate` with Workers AI and caches every translated batch in Workers KV.
+- `npm run deploy:cloudflare` and `npm run preview:cloudflare`.
+
+### Fixed
+- A failed translation is no longer cached as if it were complete, so the interface retries instead of staying in English after one error.
+
+### Removed
+- GitHub Pages, Cloudflare Pages and Vercel deploy files that pointed at the old hosting.
 
 ---
 
@@ -245,11 +265,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [1.1.1] - 2025-12-15
 
 ### Added
-- Lyra AI Chat component
+- Playground Assistant chat component
   - Branded avatar and chat bubbles
   - Typing indicators
   - Message history
-- LyraChat knowledge base (1300+ lines)
+- Playground Assistant knowledge base (1300+ lines)
   - Pattern-matching responses
   - No external API required (free)
   - Solidity, DeFi, security topics
@@ -362,7 +382,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - Initial public release 🚀
 - Production deployment to Vercel
-- Custom domain (lyra.works)
+- Custom domain (smart-contract-playground.nirholas.workers.dev)
 - SSL certificate configuration
 - CDN and edge caching
 

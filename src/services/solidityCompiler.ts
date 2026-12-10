@@ -7,12 +7,12 @@
 import { getErrorMessage } from '../utils/errors';
 
 /**
- * Lyra Compiler Service
+ * Browser Solidity Compiler Service
  * 
  * A lightweight wrapper around solc (Solidity Compiler) for browser-based compilation.
  * Uses official Ethereum Foundation solc binaries from CDN.
  * 
- * No external dependencies beyond solc itself - 100% Lyra owned code.
+ * No external dependencies beyond solc itself - all compilation runs locally in the browser.
  */
 
 // CDN for official solc binaries
@@ -149,9 +149,9 @@ const compilerCache: Map<string, SolcCompiler> = new Map();
 const importCache: Map<string, string> = new Map();
 
 /**
- * LyraCompiler - Browser-based Solidity compilation
+ * SolidityCompiler - Browser-based Solidity compilation
  */
-export class LyraCompiler {
+export class SolidityCompiler {
   private currentVersion: string | null = null;
   private solc: SolcCompiler | null = null;
   private onProgress?: (message: string) => void;
@@ -512,9 +512,9 @@ export class LyraCompiler {
 }
 
 // Export singleton instance for convenience
-export const lyraCompiler = new LyraCompiler();
+export const solidityCompiler = new SolidityCompiler();
 
 // Export helper function for simple usage
 export async function compileCode(source: string, options?: Partial<CompileInput>): Promise<CompileOutput> {
-  return lyraCompiler.compile({ source, ...options });
+  return solidityCompiler.compile({ source, ...options });
 }

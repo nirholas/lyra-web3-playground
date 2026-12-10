@@ -1,6 +1,6 @@
 ---
 name: Question ❓
-about: Ask a question about using Lyra
+about: Ask a question about using Smart Contract Playground
 title: '[question] '
 labels: question
 assignees: ''

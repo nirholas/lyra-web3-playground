@@ -16,7 +16,7 @@ import {
   ChevronRight
 } from 'lucide-react';
 import { useWalletStore } from '@/stores/walletStore';
-import type { AbiItem, AbiParameter } from '@/services/lyraCompiler';
+import type { AbiItem, AbiParameter } from '@/services/solidityCompiler';
 import { getErrorMessage } from '@/utils/errors';
 
 

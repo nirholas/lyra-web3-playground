@@ -1,14 +1,14 @@
 {
-  "name": "lyra-web3-playground",
+  "name": "smart-contract-playground",
   "owner": {
     "name": "nirholas"
   },
-  "description": "Compile Solidity and deploy to testnets through the Lyra Web3 Playground backend API.",
+  "description": "Compile Solidity and deploy to testnets through the Smart Contract Playground backend API.",
   "plugins": [
     {
-      "name": "lyra-web3-playground",
-      "source": "./plugins/lyra-web3-playground",
-      "description": "Compile Solidity and deploy to testnets through the Lyra Web3 Playground backend API.",
+      "name": "smart-contract-playground",
+      "source": "./plugins/smart-contract-playground",
+      "description": "Compile Solidity and deploy to testnets through the Smart Contract Playground backend API.",
       "category": "development",
       "tags": [
         "solidity",

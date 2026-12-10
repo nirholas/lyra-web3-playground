@@ -4,9 +4,9 @@
   💫 Great things are built by great people like you 👏
 -->
 
-# Contributing to Lyra Web3 Playground
+# Contributing to Smart Contract Playground
 
-Thank you for your interest in contributing to Lyra Web3 Playground! This document provides guidelines and information for contributors.
+Thank you for your interest in contributing to Smart Contract Playground! This document provides guidelines and information for contributors.
 
 ## 🌟 Code of Conduct
 
@@ -32,8 +32,8 @@ We are committed to providing a welcoming and inclusive experience for everyone.
 1. **Fork and clone the repository**
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/lyra-web3-playground.git
-cd lyra-web3-playground
+git clone https://github.com/YOUR_USERNAME/smart-contract-playground.git
+cd smart-contract-playground
 ```
 
 2. **Install dependencies**
@@ -450,8 +450,8 @@ Contributors are recognized in:
 
 ## 📞 Getting Help
 
-- **Questions?** Open a [Discussion](https://github.com/nirholas/lyra-web3-playground/discussions)
-- **Issues?** Create an [Issue](https://github.com/nirholas/lyra-web3-playground/issues)
+- **Questions?** Open a [Discussion](https://github.com/nirholas/smart-contract-playground/discussions)
+- **Issues?** Create an [Issue](https://github.com/nirholas/smart-contract-playground/issues)
 - **Chat?** Join our community (link coming soon)
 
 ## 📄 License

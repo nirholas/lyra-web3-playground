@@ -13,7 +13,7 @@ import ShareModal from './ShareModal';
 import WalletConnect from '@/components/WalletConnect';
 import TemplateSelector from '@/components/Playground/TemplateSelector';
 import { type ContractTemplate } from '@/utils/contractTemplates';
-import { isAbiFunction, isStateMutability, type AbiFunction, type AbiItem } from '@/services/lyraCompiler';
+import { isAbiFunction, isStateMutability, type AbiFunction, type AbiItem } from '@/services/solidityCompiler';
 import type { MonacoEditor } from '@/types/monaco';
 import {
   Play,
@@ -1180,7 +1180,7 @@ contract ${name.replace('.sol', '')} {
           </Link>
           <div className="w-px h-5 bg-gray-700" />
           <Code2 className="w-5 h-5 text-purple-500" />
-          <span className="font-semibold text-sm">Solidity UDE</span>
+          <span className="font-semibold text-sm">Solidity IDE</span>
           <span className="text-xs px-2 py-0.5 bg-purple-600/30 text-purple-400 rounded">
             {solcVersion.version}
           </span>

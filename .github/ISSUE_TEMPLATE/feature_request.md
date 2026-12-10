@@ -1,6 +1,6 @@
 ---
 name: Feature Request ✨
-about: Suggest an idea for Lyra
+about: Suggest an idea for Smart Contract Playground
 title: '[feature] '
 labels: enhancement
 assignees: ''

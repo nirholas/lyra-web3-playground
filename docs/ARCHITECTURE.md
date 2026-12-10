@@ -8,7 +8,7 @@
 
 ## Overview
 
-Lyra Web3 Playground is built with a modern, scalable architecture designed for extensibility and maintainability. This document provides a comprehensive overview of the system architecture.
+Smart Contract Playground is built with a modern, scalable architecture designed for extensibility and maintainability. This document provides a comprehensive overview of the system architecture.
 
 ## Tech Stack
 
@@ -759,7 +759,7 @@ Return data to component
 
 ## Conclusion
 
-This architecture provides a solid foundation for Lyra Web3 Playground. The modular design allows for easy extension and maintenance while maintaining performance and security.
+This architecture provides a solid foundation for Smart Contract Playground. The modular design allows for easy extension and maintenance while maintaining performance and security.
 
 ---
 

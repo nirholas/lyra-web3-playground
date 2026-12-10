@@ -47,7 +47,7 @@ const docCategories: DocCategory[] = [
     icon: <Rocket className="w-6 h-6" />,
     description: 'New to the platform? Start here',
     articles: [
-      { id: 'intro', title: 'Introduction to Lyra Web3 Playground', description: 'Learn what this platform can do for you', readTime: '5 min', difficulty: 'beginner' },
+      { id: 'intro', title: 'Introduction to Smart Contract Playground', description: 'Learn what this platform can do for you', readTime: '5 min', difficulty: 'beginner' },
       { id: 'first-contract', title: 'Your First Smart Contract', description: 'Write, compile, and deploy in 10 minutes', readTime: '10 min', difficulty: 'beginner' },
       { id: 'sandbox-basics', title: 'Understanding the Sandbox', description: 'Navigate the interactive development environment', readTime: '7 min', difficulty: 'beginner' },
       { id: 'innovation-mode', title: 'Activating Innovation Mode', description: 'Unlock AI-powered features', readTime: '5 min', difficulty: 'beginner' }
@@ -126,7 +126,7 @@ const quickLinks = [
 export default function DocsPage() {
   useSEO({
     title: 'Documentation',
-    description: 'Comprehensive documentation for Lyra Web3 Playground. Learn Solidity, smart contract development, DeFi protocols, NFT standards, and more.',
+    description: 'Comprehensive documentation for Smart Contract Playground. Learn Solidity, smart contract development, DeFi protocols, NFT standards, and more.',
     path: '/docs'
   });
 
@@ -340,7 +340,7 @@ contract MyNFT is ERC721 {
           </p>
           <div className="flex items-center justify-center space-x-4">
             <a
-              href="https://github.com/nirholas/lyra-web3-playground/discussions"
+              href="https://github.com/nirholas/smart-contract-playground/discussions"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 transition-all"

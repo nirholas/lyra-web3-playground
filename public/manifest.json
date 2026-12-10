@@ -1,6 +1,6 @@
 {
-  "name": "Lyra Web3 Playground",
-  "short_name": "Lyra",
+  "name": "Smart Contract Playground",
+  "short_name": "Playground",
   "description": "Learn blockchain development with interactive examples. Compile and deploy Solidity in your browser.",
   "start_url": "/",
   "display": "standalone",

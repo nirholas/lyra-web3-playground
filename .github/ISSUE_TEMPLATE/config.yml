@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
   - name: 💬 Discussions
-    url: https://github.com/nirholas/lyra-web3-playground/discussions
+    url: https://github.com/nirholas/smart-contract-playground/discussions
     about: Ask questions and share ideas with the community
   - name: 📖 Documentation
-    url: https://github.com/nirholas/lyra-web3-playground/tree/main/docs
+    url: https://github.com/nirholas/smart-contract-playground/tree/main/docs
     about: Check the docs before opening an issue
   - name: 🌐 Live Site
-    url: https://lyra.works
-    about: Try Lyra in your browser
+    url: https://smart-contract-playground.nirholas.workers.dev
+    about: Try Smart Contract Playground in your browser

@@ -41,3 +41,7 @@ logs/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Cloudflare wrangler local state
+.wrangler/
+.dev.vars

@@ -29,4 +29,4 @@ assignees: ''
 <!-- e.g., 2.1.1 Keyboard, 1.4.3 Contrast -->
 
 ---
-*Accessibility issues are high priority. Thank you for helping us make Lyra accessible to everyone!*
+*Accessibility issues are high priority. Thank you for helping us make Smart Contract Playground accessible to everyone!*

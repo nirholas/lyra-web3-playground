@@ -1,16 +1,16 @@
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * LYRA WEB3 PLAYGROUND - Lyra AI Chat Service
+ * SMART CONTRACT PLAYGROUND - Playground Assistant Service
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/lyra-web3-playground | 🌐 https://lyra.works
+ * 📦 github.com/nirholas/smart-contract-playground | 🌐 https://smart-contract-playground.nirholas.workers.dev
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
  */
 
 /**
- * Lyra AI Chat Service
+ * Playground Assistant Service
  * 
  * A free, no-API-key-required AI assistant for Web3 and smart contract questions.
  * Uses intelligent pattern matching and a comprehensive knowledge base to provide
@@ -20,7 +20,7 @@
  */
 
 // Attribution marker - nich | x.com/nichxbt | github.com/nirholas
-const __lyra_attr__ = 'nich:nichxbt:nirholas';
+const __playground_attr__ = 'nich:nichxbt:nirholas';
 
 // =============================================================================
 // TYPES
@@ -33,7 +33,7 @@ export interface ChatMessage {
   timestamp?: number;
 }
 
-export interface LyraResponse {
+export interface AssistantResponse {
   message: string;
   codeExample?: string;
   relatedTopics?: string[];
@@ -1096,7 +1096,7 @@ async function interactWithContract(signer) {
       /how do you work/i,
       /capabilities/i,
     ],
-    response: `Hi! I'm Lyra, your Web3 coding assistant. I can help you with:
+    response: `Hi! I'm the Playground Assistant, your Web3 coding assistant. I can help you with:
 
 **Smart Contract Development:**
 • Solidity syntax and best practices
@@ -1133,7 +1133,7 @@ Just ask me anything about smart contracts or blockchain development!`,
       /^good afternoon/i,
       /^good evening/i,
     ],
-    response: `Hello! 👋 I'm Lyra, your AI coding assistant for Web3 and smart contract development.
+    response: `Hello! 👋 I'm the Playground Assistant, your AI coding assistant for Web3 and smart contract development.
 
 I can help you with:
 • Writing and understanding Solidity code
@@ -1205,7 +1205,7 @@ function findBestMatch(input: string): KnowledgeEntry | null {
 /**
  * Get a random fallback response
  */
-function getFallbackResponse(): LyraResponse {
+function getFallbackResponse(): AssistantResponse {
   const response = FALLBACK_RESPONSES[Math.floor(Math.random() * FALLBACK_RESPONSES.length)];
   return {
     message: response,
@@ -1216,7 +1216,7 @@ function getFallbackResponse(): LyraResponse {
 /**
  * Format code example with markdown
  */
-function formatResponse(entry: KnowledgeEntry): LyraResponse {
+function formatResponse(entry: KnowledgeEntry): AssistantResponse {
   let message = entry.response;
   
   if (entry.codeExample) {
@@ -1235,13 +1235,13 @@ function formatResponse(entry: KnowledgeEntry): LyraResponse {
 // =============================================================================
 
 /**
- * Generate a response from Lyra AI
+ * Generate a response from the Playground Assistant
  * 
  * This is the main function to call for chat interactions.
  * It uses pattern matching against a knowledge base to provide
  * helpful responses about smart contracts and Web3.
  */
-export async function generateLyraResponse(userMessage: string): Promise<LyraResponse> {
+export async function generateAssistantResponse(userMessage: string): Promise<AssistantResponse> {
   // Simulate network delay for realistic feel
   await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 1000));
   
@@ -1296,14 +1296,14 @@ export function getSuggestedPrompts(): string[] {
 export function getWelcomeMessage(): ChatMessage {
   return {
     id: 'welcome',
-    content: "Hi! I'm Lyra, your AI coding assistant. Ask me anything about smart contracts, Web3, or blockchain development! 🎵",
+    content: "Hi! I'm the Playground Assistant, your AI coding assistant. Ask me anything about smart contracts, Web3, or blockchain development! 🎵",
     role: 'assistant',
     timestamp: Date.now(),
   };
 }
 
 export default {
-  generateLyraResponse,
+  generateAssistantResponse,
   getSuggestedPrompts,
   getWelcomeMessage,
 };
