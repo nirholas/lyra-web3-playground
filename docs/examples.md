@@ -71,7 +71,7 @@ npm run preview
 │   │   └── accessibility.css     # 580+ lines a11y CSS
 │   ├── examples/       # Code examples (web3, ai)
 │   └── utils/          # Helper functions
-│       └── contractTemplates.ts  # 40+ contract templates
+│       └── contractTemplates.ts  # 41 contract templates
 ├── server/             # Backend API (optional)
 ├── docs/               # Documentation
 └── public/             # Static assets

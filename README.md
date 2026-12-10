@@ -36,7 +36,7 @@ When you are ready for a real network, connect MetaMask and deploy to a testnet 
 | Full-stack demo | [`/fullstack-demo`](https://smart-contract-playground.nirholas.workers.dev/fullstack-demo) | A guided tour of a complete dApp |
 | Interactive lessons | [`/learn`](https://smart-contract-playground.nirholas.workers.dev/learn) | Step-by-step exercises in the browser |
 | Tutorials | [`/tutorials`](https://smart-contract-playground.nirholas.workers.dev/tutorials) | Written guides from beginner to advanced |
-| Innovation lab | [`/innovation`](https://smart-contract-playground.nirholas.workers.dev/innovation) | Experimental tools: AI code whisperer, contract time machine, exploit lab, gas oracle |
+| Innovation lab | [`/innovation`](https://smart-contract-playground.nirholas.workers.dev/innovation) | Concept demos: rule-based code checks, code snapshots, simulated attacks, gas pattern scanner |
 | Markets | [`/markets`](https://smart-contract-playground.nirholas.workers.dev/markets) | Live crypto prices, DeFi TVL and chain statistics |
 
 ## Who is this for?
@@ -189,7 +189,7 @@ The Express backend in [`server/`](server/) (server-side compile, deploy, faucet
 | [Quick Start](docs/QUICKSTART.md) | Run the project locally |
 | [IDE Guide](docs/IDE_GUIDE.md) | Every development environment and its URL |
 | [Sandbox Guide](docs/SANDBOX_GUIDE.md) | Sandbox features |
-| [Innovation Lab](docs/INNOVATION_LAB.md) | AI and experimental features |
+| [Innovation Lab](docs/INNOVATION_LAB.md) | Concept demos (rule-based checks and simulations) |
 | [Playgrounds](docs/PLAYGROUNDS.md) | All playground components |
 | [Architecture](docs/ARCHITECTURE.md) | System design |
 | [Backend API](docs/BACKEND_API.md) | The optional self-hosted backend |

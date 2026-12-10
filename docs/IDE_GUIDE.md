@@ -174,13 +174,13 @@ Example prompts:
 
 #### Innovation Mode
 
-Enable to access experimental AI features:
-- 🧠 **AI Whisperer**: Real-time vulnerability detection
-- ⏰ **Time Machine**: Travel through code history
-- 🛡️ **Exploit Lab**: Test security with simulated attacks
-- 👥 **Arena**: Collaborative coding with AI
-- 🔮 **Neural Gas**: ML-powered gas optimization
-- 🌐 **Cross-Chain**: One-click multi-chain deployment
+Enable to access the concept demos (no AI model is called):
+- 🧠 **AI Whisperer**: Rule-based checks for a few known vulnerability patterns
+- ⏰ **Time Machine**: Code snapshots and forks
+- 🛡️ **Exploit Lab**: Step through simulated attacks
+- 👥 **Arena**: Scripted teammates and challenges
+- 🔮 **Gas Scanner**: Pattern-matching tips for gas-heavy code
+- 🌐 **Cross-Chain**: Simulated multi-chain rollout
 
 #### Template Library
 
@@ -204,7 +204,7 @@ A template-focused contract editor for learning and prototyping.
 
 ### Features
 
-- **40+ contract templates** searchable by keyword
+- **41 contract templates** searchable by keyword
 - **AI prompt generation** (describe what you want)
 - **Syntax highlighting** with Monaco Editor
 - **Quick deployment** to testnets

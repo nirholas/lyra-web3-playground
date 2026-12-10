@@ -383,7 +383,7 @@ Each component is fully typed with TypeScript interfaces. See component files fo
 
 ## 🤝 Contributing
 
-This is a revolutionary learning platform. Contributions welcome!
+Contributions welcome!
 
 ## 📄 License
 

@@ -179,7 +179,7 @@ Three powerful AI modes to accelerate your development:
 
 1. **Generate**: Create smart contracts from natural language descriptions
    - Example: "Create an ERC721 NFT contract with minting and royalties"
-   - AI generates complete, production-ready contract code
+   - AI generates complete contract code (review and test it before use)
 
 2. **Explain**: Get detailed explanations of your code
    - Understand complex contract logic

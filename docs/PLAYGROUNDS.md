@@ -299,7 +299,7 @@ InteractiveSandbox (Legacy)
     ├── Time Machine
     ├── Exploit Lab
     ├── Collaborative Arena
-    ├── Neural Gas Oracle
+    ├── Gas Pattern Scanner
     └── Cross-Chain Weaver
 ```
 

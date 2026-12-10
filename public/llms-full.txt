@@ -38,7 +38,7 @@ Licence: all rights reserved, see https://github.com/nirholas/smart-contract-pla
 - https://smart-contract-playground.nirholas.workers.dev/sandbox : full-stack sandbox
 - https://smart-contract-playground.nirholas.workers.dev/tutorials and https://smart-contract-playground.nirholas.workers.dev/learn : tutorials and interactive lessons
 - https://smart-contract-playground.nirholas.workers.dev/examples : runnable examples
-- https://smart-contract-playground.nirholas.workers.dev/innovation : experimental tools (AI code whisperer, contract time machine, exploit lab, gas oracle, cross-chain tool)
+- https://smart-contract-playground.nirholas.workers.dev/innovation : concept demos (rule-based code checks, code snapshots, simulated attacks, gas pattern scanner, simulated multi-chain rollout; none call an AI model)
 - https://smart-contract-playground.nirholas.workers.dev/markets : live crypto prices, DeFi TVL and chain statistics from public APIs
 - https://smart-contract-playground.nirholas.workers.dev/docs and https://smart-contract-playground.nirholas.workers.dev/faq : documentation
 
