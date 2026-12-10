@@ -2,7 +2,7 @@
 
 ## Overview
 
-smart-contract-playground: Free Solidity compiler & Web3 IDE with interactive tutorials. Learn blockchain development, deploy smart contracts to 8+ chains (Ethereum, Polygon, Base, Arbitrum, Solana). Templates for tokens, NFTs, DeFi, DAOs. Monaco Editor, AI assistance, WCAG accessible. Remix alternative. Gas optimization, MetaMask integration, open source. Beginner-friendly.
+Smart Contract Playground is a browser-based Solidity IDE. Compilation and the test EVM run in the visitor's browser; the hosted site has a small Cloudflare Worker for contract generation and translation, and holds no user keys.
 
 ## Reporting a Vulnerability
 

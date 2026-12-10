@@ -1,11 +1,44 @@
-# smart-contract-playground
+# Smart Contract Playground: agent guide
 
-> Free Solidity compiler & Web3 IDE with interactive tutorials. Learn blockchain development, deploy smart contracts to 8+ chains (Ethereum, Polygon, Base, Arbitrum, Solana). Templates for tokens, NFTs, DeFi, DAOs. Monaco Editor, AI assistance, WCAG accessible. Remix alternative. Gas optimization, MetaMask integration, open source. Beginner-friendly.
+Smart Contract Playground is a browser-based Solidity IDE (React 19, TypeScript, Vite, Monaco). solc runs in a Web Worker, contracts deploy to an in-browser EVM (ethereumjs) or through an injected wallet. A Cloudflare Worker in `worker/` serves `/api/*` (contract generation and translation with Workers AI). The license is all rights reserved (see `LICENSE`).
 
-### Terminal Management
+## Commands
 
-- **Always use background terminals** (`isBackground: true`) for every command so a terminal ID is returned
-- **Always kill the terminal** after the command completes, whether it succeeds or fails — never leave terminals open
-- Do not reuse foreground shell sessions — stale sessions block future terminal operations in Codespaces
-- In GitHub Codespaces, agent-spawned terminals may be hidden — they still work. Do not assume a terminal is broken if you cannot see it
-- If a terminal appears unresponsive, kill it and create a new one rather than retrying in the same terminal
+Requires Node.js 22.20+ or 24.5+ (`engines` in `package.json`).
+
+| Task | Command |
+|---|---|
+| Install | `npm install` |
+| Dev server (port 3000) | `npm run dev` |
+| Type-check app and Worker, then build `dist/` | `npm run build` |
+| Tests (Vitest) | `npm test` (use `npx vitest run` for a single non-watch pass) |
+| Lint (fails above 20 warnings) | `npm run lint` |
+| Serve site and Worker locally (port 8787) | `npm run preview:cloudflare` |
+| Deploy to Cloudflare Workers (owner only) | `npm run deploy:cloudflare` |
+
+The optional Express backend in `server/` is self-hosted and has its own `package.json`. The hosted site does not use it.
+
+## Layout
+
+- `src/pages/`: route pages; routes are declared in `src/App.tsx`
+- `src/utils/contractTemplates.ts`: the contract template library (41 entries)
+- `src/data/tutorials.ts`: the tutorials (14 entries)
+- `src/services/`: browser services (compiler, translation, contract generator, market data)
+- `worker/`: Cloudflare Worker (`index.ts`, `generateContract.ts`, `translate.ts`)
+- `public/`: files served as-is, including `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `openapi.json`, `.well-known/`
+- `tests/`: Vitest tests, one file per module
+- `wrangler.jsonc`: Worker, static assets, AI, KV and rate limit bindings
+
+## Rules for changes
+
+- When a template or tutorial is added or removed, update the counts in `README.md`, `index.html`, `public/llms.txt`, `public/llms-full.txt`, `public/ai.txt`, the root `llms.txt` and `llms-full.txt` (copies of the `public/` files), and `public/.well-known/ai-plugin.json`.
+- Keep `public/sitemap.xml` limited to routes that exist in `src/App.tsx`.
+- Do not claim "open source" or the MIT license in new copy: the repository license is all rights reserved.
+- Follow the existing code style and add a test beside the existing ones for any bug fix.
+- See `CONTRIBUTING.md` for the pull request workflow.
+
+## Terminals
+
+- Run commands in a background terminal so a terminal ID is returned, and close it when the command finishes, whether it succeeds or fails.
+- Do not reuse foreground shell sessions: stale sessions block later terminal operations in Codespaces.
+- Agent-spawned terminals may be hidden in Codespaces but still work. If one is unresponsive, close it and open a new one.

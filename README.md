@@ -8,10 +8,10 @@ Write, compile, test and deploy Solidity smart contracts in your browser. No ins
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=black)](https://react.dev/)
 [![Solidity](https://img.shields.io/badge/Solidity-0.8-363636?logo=solidity&logoColor=white)](https://soliditylang.org/)
-[![Accessibility](https://img.shields.io/badge/a11y-WCAG%202.1%20AAA-purple)](docs/ACCESSIBILITY.md)
+[![Accessibility](https://img.shields.io/badge/a11y-WCAG%202.1%20AA-purple)](docs/ACCESSIBILITY.md)
 [![i18n](https://img.shields.io/badge/languages-10-orange)](#internationalization)
 
-Smart Contract Playground (formerly Lyra Web3 Playground) is an open learning and building environment for Ethereum-style smart contracts. The Solidity compiler runs inside your browser, so your code never leaves your machine until you choose to deploy it.
+Smart Contract Playground (formerly Lyra Web3 Playground) is a free, browser-based Solidity IDE and learning environment for Ethereum-style smart contracts. The Solidity compiler runs inside your browser, so your code never leaves your machine until you choose to deploy it. It ships 41 contract templates, 14 tutorials, an in-browser EVM, AI contract generation and a 10-language interface.
 
 ---
 
@@ -59,8 +59,8 @@ When you are ready for a real network, connect MetaMask and deploy to a testnet 
 - Copy the ABI or bytecode in one click
 
 ### Templates and examples
-- 37 Solidity templates that compile as shipped: ERC-20, ERC-721 and ERC-1155 tokens, staking, an ERC-4626 vault, a DEX, NFT marketplaces, governance and DAOs, bridges
-- Runnable examples, each with a sandbox toggle
+- 41 contract templates: 37 Solidity templates that compile as shipped (ERC-20, ERC-721 and ERC-1155 tokens, staking, an ERC-4626 vault, a DEX, NFT marketplaces, governance and DAOs, bridges) and 4 Solana programs written with Anchor (SPL token, NFT, staking, escrow) that are shown as code, since the browser compiler targets Solidity
+- 14 interactive tutorials (10 beginner, 4 intermediate) and 15 runnable examples, each with a sandbox toggle
 
 ### Code sandboxes
 - Monaco editor with split panes, file tabs and Vim mode
@@ -74,9 +74,9 @@ When you are ready for a real network, connect MetaMask and deploy to a testnet 
 - **Deploy & test in IDE** opens the contract in the Solidity IDE, ready to deploy to the in-browser EVM or through your wallet
 - Generation is limited to 6 requests per minute per visitor, and the shared free Workers AI allowance covers about 100 generations a day (it resets at 00:00 UTC)
 
-### AI assistant
-- Describe a dApp in plain language and get Solidity, HTML, CSS and JavaScript
-- Ask the Playground Assistant to explain or improve a contract
+### Playground Assistant
+- A chat on the home page that answers Solidity and Web3 questions and suggests templates. It is not a language model: it matches your question against a built-in knowledge base, so it needs no API key and sends nothing anywhere
+- The AI panel in the [sandbox](https://smart-contract-playground.nirholas.workers.dev/sandbox) generates a contract through the same Workers AI endpoint as `/playground`. Its Explain and Test modes need the optional self-hosted backend and are hidden on the hosted site
 
 ### Accessibility
 One-click profiles for low vision, blind, deaf, motor-impaired and cognitive needs, plus:
@@ -115,7 +115,7 @@ The playground runs with no configuration. Wallet login, the optional backend an
 | Variable | Purpose |
 |---|---|
 | `VITE_PRIVY_APP_ID` | Privy app ID for wallet and email login |
-| `VITE_API_URL` | Base URL of the optional backend in `server/` (default `http://localhost:3001`) |
+| `VITE_API_URL` | Base URL of the optional backend in `server/` (default `http://localhost:3001/api`) |
 | `VITE_INFURA_API_KEY` | Infura project ID for read-only RPC calls |
 | `VITE_SUPABASE_URL` | Supabase project URL (community features) |
 | `VITE_SUPABASE_ANON_KEY` | Supabase anon key (community features) |
@@ -199,6 +199,34 @@ The Express backend in [`server/`](server/) (server-side compile, deploy, faucet
 | [Accessibility](docs/ACCESSIBILITY.md) | Accessibility features and usage |
 
 ## FAQ
+
+<details>
+<summary><strong>What is Smart Contract Playground?</strong></summary>
+
+A Solidity IDE that runs entirely in the browser. It compiles with the official solc compiler in a Web Worker, deploys to an in-browser EVM or to a network through your wallet, and adds templates, tutorials and AI contract generation. It is comparable to Remix in purpose and is not affiliated with it.
+
+</details>
+
+<details>
+<summary><strong>Is it free? Do I need an API key?</strong></summary>
+
+It is free to use and needs no account or key. AI generation runs on the site's own Cloudflare Workers AI allowance (6 requests per minute per visitor, about 100 a day shared), so it can pause until 00:00 UTC on a busy day. If you host your own copy you use your own Cloudflare account, and the free plan is enough ([deploy guide](docs/deploy-cloudflare.md)).
+
+</details>
+
+<details>
+<summary><strong>Which AI does it use?</strong></summary>
+
+Contract generation uses Cloudflare Workers AI with the `@cf/qwen/qwen2.5-coder-32b-instruct` model. Translations use `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. The home page Playground Assistant is a pattern-matching knowledge base, not an LLM.
+
+</details>
+
+<details>
+<summary><strong>Which networks can I deploy to?</strong></summary>
+
+Two environments: the in-browser JavaScript VM (five funded test accounts) and an injected wallet such as MetaMask. With a wallet, the contract deploys to whichever EVM network the wallet is connected to. The site does not hold keys or choose the network for you.
+
+</details>
 
 <details>
 <summary><strong>Do I need cryptocurrency or a wallet?</strong></summary>
