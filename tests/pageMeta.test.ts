@@ -34,7 +34,7 @@ describe('resolvePage', () => {
   });
 
   it('uses the request path as the canonical of a parameterized route', () => {
-    expect(resolvePage('/tutorial/intro/').canonical).toBe(`${SITE_URL}/tutorial/intro`);
+    expect(resolvePage('/tutorial/intro-web3/').canonical).toBe(`${SITE_URL}/tutorial/intro-web3`);
   });
 });
 

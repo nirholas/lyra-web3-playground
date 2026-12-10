@@ -33,7 +33,7 @@ The optional Express backend in `server/` is self-hosted and has its own `packag
 ## Rules for changes
 
 - When a template or tutorial is added or removed, update the counts in `README.md`, `index.html`, `public/llms.txt`, `public/llms-full.txt`, `public/ai.txt`, the root `llms.txt` and `llms-full.txt` (copies of the `public/` files), and `public/.well-known/ai-plugin.json`.
-- A new page needs the `<Route>` in `src/App.tsx`, an entry in `worker/routes.ts` (title, description, `sitemap: true` if indexable) and `npm run sitemap`. Without the entry the Worker answers 404 for it. `tests/routes.test.ts` enforces this.
+- A new page needs the `<Route>` in `src/App.tsx`, an entry in `worker/routes.ts` (title, description, `sitemap: true` if indexable) and `npm run sitemap`. Without the entry the Worker answers 404 for it. `tests/routes.test.ts` enforces this. `/tutorial/:id` only matches ids in `worker/tutorialIds.ts`, generated from `src/data/tutorials.ts` by `npm run tutorial-ids` (part of `npm run build`); adding or renaming a tutorial means regenerating it.
 - Do not claim "open source" or the MIT license in new copy: the repository license is all rights reserved.
 - Follow the existing code style and add a test beside the existing ones for any bug fix.
 - See `CONTRIBUTING.md` for the pull request workflow.

@@ -1,6 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { tutorials } from '../src/data/tutorials';
+import { readTutorialIds, renderTutorialIds } from '../scripts/generate-tutorial-ids.mjs';
+import { TUTORIAL_IDS } from '../worker/tutorialIds';
 import { ROUTES, SITE_URL, canonicalUrl, matchRoute, normalizePath, renderSitemap } from '../worker/routes';
 
 const root = path.resolve(__dirname, '..');
@@ -123,5 +126,38 @@ describe('route copy matches the page that renders it', () => {
       expect(seen.has(route.description), route.pattern).toBe(false);
       seen.add(route.description);
     }
+  });
+});
+
+describe('tutorial ids', () => {
+  it('lists exactly the ids of the tutorials the app ships', () => {
+    expect([...TUTORIAL_IDS]).toEqual(tutorials.map((t) => t.id));
+  });
+
+  it('matches what the generator writes for src/data/tutorials.ts', () => {
+    const ids = readTutorialIds(read('src/data/tutorials.ts'));
+    expect(read('worker/tutorialIds.ts')).toBe(renderTutorialIds(ids));
+  });
+
+  it.each(tutorials.map((t) => t.id))('serves /tutorial/%s', (id) => {
+    expect(matchRoute(`/tutorial/${id}`)?.pattern).toBe('/tutorial/:tutorialId');
+    expect(matchRoute(`/tutorial/${id}/`)?.pattern).toBe('/tutorial/:tutorialId');
+  });
+
+  it.each(['no-such-tutorial', 'step-1', 'intro-web3x', 'INTRO-WEB3', 'solidity-intro%20'])(
+    'does not match /tutorial/%s',
+    (id) => {
+      expect(matchRoute(`/tutorial/${id}`)).toBeNull();
+    },
+  );
+
+  it('reads the id of each top-level tutorial and not the ids of its steps', () => {
+    const text = "export const tutorials: Tutorial[] = [{ id: 'a', steps: [{ id: 'step-1' }] }, { id: 'b', steps: [] }];";
+    expect(readTutorialIds(text)).toEqual(['a', 'b']);
+  });
+
+  it('refuses a tutorial entry without a literal id', () => {
+    expect(() => readTutorialIds('export const tutorials = [{ title: "x" }];')).toThrow(/no string literal id/);
+    expect(() => readTutorialIds('export const other = [];')).toThrow(/no longer declares/);
   });
 });

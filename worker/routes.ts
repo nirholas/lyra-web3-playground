@@ -9,6 +9,8 @@
  * Pure module: no Worker or DOM globals, so it runs under Vitest unchanged.
  */
 
+import { TUTORIAL_IDS } from './tutorialIds.ts';
+
 export const SITE_URL = 'https://smart-contract-playground.nirholas.workers.dev';
 export const SITE_NAME = 'Smart Contract Playground';
 
@@ -22,6 +24,8 @@ export interface RouteDef {
   indexable?: boolean;
   /** Include in sitemap.xml. Only static, indexable routes qualify. */
   sitemap?: boolean;
+  /** Parameters that only accept a known set of values; any other value does not match the route. */
+  paramValues?: Record<string, readonly string[]>;
 }
 
 export const ROUTES: RouteDef[] = [
@@ -53,7 +57,7 @@ export const ROUTES: RouteDef[] = [
   { pattern: '/innovation/gas-oracle', title: 'Neural Gas Oracle', description: 'Neural Gas Oracle is an experimental tool in the Smart Contract Playground innovation lab.' },
   { pattern: '/innovation/cross-chain', title: 'Cross-Chain Dream Weaver', description: 'Cross-Chain Dream Weaver is an experimental tool in the Smart Contract Playground innovation lab.' },
   { pattern: '/example/:exampleId', title: 'Example', description: 'A runnable Web3 example with live preview and source code, from Smart Contract Playground.' },
-  { pattern: '/tutorial/:tutorialId', title: 'Tutorial', description: 'A step-by-step Web3 and Solidity tutorial from Smart Contract Playground.' },
+  { pattern: '/tutorial/:tutorialId', title: 'Tutorial', description: 'A step-by-step Web3 and Solidity tutorial from Smart Contract Playground.', paramValues: { tutorialId: TUTORIAL_IDS } },
   { pattern: '/docs/:categoryId', title: 'Documentation', description: 'Documentation for Smart Contract Playground: Solidity, smart contract development, DeFi protocols and NFT standards.' },
   { pattern: '/docs/:categoryId/:articleId', title: 'Documentation', description: 'Documentation for Smart Contract Playground: Solidity, smart contract development, DeFi protocols and NFT standards.' },
   { pattern: '/sandbox/:shareId', title: 'Shared Sandbox', description: 'A sandbox workspace shared from Smart Contract Playground.', indexable: false },
@@ -66,14 +70,17 @@ export function normalizePath(pathname: string): string {
   return pathname.length > 1 ? pathname.replace(/\/+$/, '') || '/' : pathname;
 }
 
-function matches(pattern: string, pathname: string): boolean {
+function matches(route: RouteDef, pathname: string): boolean {
+  const { pattern } = route;
   if (pattern === '/' || pathname === '/') return pattern === pathname;
   const want = pattern.split('/').slice(1);
   const have = pathname.split('/').slice(1);
   if (want.length !== have.length) return false;
   return want.every((part, i) => {
     if (have[i] === '') return false;
-    return part.startsWith(':') || part === have[i];
+    if (!part.startsWith(':')) return part === have[i];
+    const allowed = route.paramValues?.[part.slice(1)];
+    return !allowed || allowed.includes(have[i]);
   });
 }
 
@@ -81,7 +88,7 @@ function matches(pattern: string, pathname: string): boolean {
 export function matchRoute(pathname: string, routes: readonly RouteDef[] = ROUTES): RouteDef | null {
   const path = normalizePath(pathname);
   for (const route of routes) {
-    if (matches(route.pattern, path)) return route;
+    if (matches(route, path)) return route;
   }
   return null;
 }

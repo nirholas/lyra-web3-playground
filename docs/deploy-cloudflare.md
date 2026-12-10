@@ -15,7 +15,7 @@ https://smart-contract-playground.nirholas.workers.dev runs on Cloudflare Worker
 
 - **Hashed bundles.** Requests under `/assets/` are served straight from `dist/` by Workers Static Assets and never reach the Worker.
 - **Pages.** `run_worker_first: ["/*", "!/assets/*"]` sends every other request to [`worker/index.ts`](../worker/index.ts). A path that matches a route in [`worker/routes.ts`](../worker/routes.ts) (the table mirrors the `<Route>` list in `src/App.tsx`) gets `index.html` with that route's own title, description and canonical written into the head ([`worker/pageMeta.ts`](../worker/pageMeta.ts)). A path that matches no route and no file answers HTTP 404 with the same shell, marked `noindex`, and React renders the in-app "Page not found" screen. Other files (`robots.txt`, `llms.txt`, images) come from `dist/` unchanged. `not_found_handling` is `none`, so a missing file is a real 404.
-- **Adding a page.** Add the `<Route>` in `src/App.tsx`, the matching entry in `worker/routes.ts`, and run `npm run sitemap`. `tests/routes.test.ts` fails if the three disagree.
+- **Adding a page.** Add the `<Route>` in `src/App.tsx`, the matching entry in `worker/routes.ts`, and run `npm run sitemap`. `tests/routes.test.ts` fails if the three disagree. `/tutorial/<id>` only matches ids in the tutorial catalog: `worker/tutorialIds.ts` is generated from `src/data/tutorials.ts` by `npm run tutorial-ids` (also the first step of `npm run build`), and the same test fails when the committed list drifts from the catalog.
 - **Headers.** [`public/_headers`](../public/_headers) adds security headers to every response and a one-year immutable cache to the hashed files in `/assets/`.
 - **API.** `/api/*` requests are handled by the same Worker:
 
