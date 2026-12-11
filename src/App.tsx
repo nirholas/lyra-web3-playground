@@ -30,13 +30,19 @@ import { PageLoader } from './components/LoadingStates';
 // Attribution marker - nich | x.com/nichxbt | github.com/nirholas
 const __playground_attr__ = { author: 'nich', x: 'nichxbt', gh: 'nirholas' };
 
-// Eagerly loaded pages (critical path)
-import Homepage from './pages/Homepage';
-import ExamplePage from './pages/ExamplePage';
-import ExamplesPage from './pages/ExamplesPage';
-import TutorialBrowser from './pages/TutorialBrowser';
-import TutorialPage from './pages/TutorialPage';
-import AboutPage from './pages/AboutPage';
+// Studio: the home page and shell load eagerly, everything else on demand.
+import { AppShell } from './studio/AppShell';
+import StudioHome from './studio/pages/StudioHome';
+const ContractsPage = lazy(() => import('./studio/pages/ContractsPage'));
+const TutorialsPage = lazy(() => import('./studio/pages/TutorialsPage'));
+const GuidePage = lazy(() => import('./studio/pages/GuidePage'));
+const WorkspacePage = lazy(() => import('./studio/pages/WorkspacePage'));
+const SettingsPage = lazy(() => import('./studio/pages/SettingsPage'));
+
+const ExamplePage = lazy(() => import('./pages/ExamplePage'));
+const ExamplesPage = lazy(() => import('./pages/ExamplesPage'));
+const TutorialPage = lazy(() => import('./pages/TutorialPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 
 // Lazy-loaded pages (code splitting for better performance)
 const ContractPlayground = lazy(() => import('./pages/ContractPlayground'));
@@ -68,9 +74,6 @@ const ExploitLabPage = lazy(() => import('./pages/innovation/ExploitLabPage'));
 const CollaborativeArenaPage = lazy(() => import('./pages/innovation/CollaborativeArenaPage'));
 const NeuralGasOraclePage = lazy(() => import('./pages/innovation/NeuralGasOraclePage'));
 const CrossChainDreamWeaverPage = lazy(() => import('./pages/innovation/CrossChainDreamWeaverPage'));
-import NavBar from './components/NavBar';
-import Footer from './components/Footer';
-import MobileBottomNav from './components/MobileBottomNav';
 import { 
   SkipLink, 
   LiveAnnouncerProvider, 
@@ -120,58 +123,58 @@ function AppContent() {
   }
 
   return (
-    <div className={`min-h-screen ${mode === 'dark' ? 'dark' : ''}`}>
-      <div className="bg-white dark:bg-black text-gray-900 dark:text-gray-100 min-h-screen">
-        <SkipLink />
-        <NavBar />
-        <main id="main-content" className="pt-16 pb-20 md:pb-0" role="main" tabIndex={-1}>
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-              <Route path="/" element={<Homepage />} />
-              <Route path="/example/:exampleId" element={<ExamplePage />} />
-              <Route path="/playground" element={<ContractPlayground />} />
-              <Route path="/sandbox" element={<InteractiveSandbox />} />
-              <Route path="/sandbox/:shareId" element={<InteractiveSandbox />} />
-              <Route path="/tutorials" element={<TutorialBrowser />} />
-              <Route path="/tutorial/:tutorialId" element={<TutorialPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/docs" element={<DocsPage />} />
-              <Route path="/docs/api" element={<ApiReferencePage />} />
-              <Route path="/docs/:categoryId" element={<DocCategoryPage />} />
-              <Route path="/docs/:categoryId/:articleId" element={<DocArticlePage />} />
-              <Route path="/faq" element={<FAQPage />} />
-              <Route path="/community" element={<CommunityPage />} />
-              <Route path="/innovation" element={<InnovationShowcase />} />
-              <Route path="/innovation/ai-whisperer" element={<AICodeWhispererPage />} />
-              <Route path="/innovation/time-machine" element={<ContractTimeMachinePage />} />
-              <Route path="/innovation/exploit-lab" element={<ExploitLabPage />} />
-              <Route path="/innovation/arena" element={<CollaborativeArenaPage />} />
-              <Route path="/innovation/gas-oracle" element={<NeuralGasOraclePage />} />
-              <Route path="/innovation/cross-chain" element={<CrossChainDreamWeaverPage />} />
-              <Route path="/projects" element={<RoadmapPage />} />
-              <Route path="/changelog" element={<ChangelogPage />} />
-              <Route path="/learn" element={<InteractiveLearningPlayground />} />
-              <Route path="/fullstack-demo" element={<FullStackDemoPage />} />
-              <Route path="/examples" element={<ExamplesPage />} />
-              <Route path="/markets" element={<MarketsPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="/contribute" element={<ContributePage />} />
-              <Route path="/explore" element={<ExplorePage />} />
-              <Route path="/shared/:token" element={<SharedProjectPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
-        </main>
-        <Footer />
-        <MobileBottomNav />
-        
-        {/* Accessibility Features */}
-        <ColorBlindFilters />
-        <ReadingGuide />
-        <DwellClick />
-        <AccessibilityButton />
-      </div>
+    <div className={mode === 'dark' ? 'dark' : ''}>
+      <SkipLink />
+      <AppShell>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<StudioHome />} />
+            <Route path="/contracts" element={<ContractsPage />} />
+            <Route path="/contracts/:projectId" element={<WorkspacePage kind="catalog" />} />
+            <Route path="/workspace/:projectId" element={<WorkspacePage kind="saved" />} />
+            <Route path="/tutorials" element={<TutorialsPage />} />
+            <Route path="/guides/:guideId" element={<GuidePage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/example/:exampleId" element={<ExamplePage />} />
+            <Route path="/playground" element={<ContractPlayground />} />
+            <Route path="/sandbox" element={<InteractiveSandbox />} />
+            <Route path="/sandbox/:shareId" element={<InteractiveSandbox />} />
+            <Route path="/tutorial/:tutorialId" element={<TutorialPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/docs" element={<DocsPage />} />
+            <Route path="/docs/api" element={<ApiReferencePage />} />
+            <Route path="/docs/:categoryId" element={<DocCategoryPage />} />
+            <Route path="/docs/:categoryId/:articleId" element={<DocArticlePage />} />
+            <Route path="/faq" element={<FAQPage />} />
+            <Route path="/community" element={<CommunityPage />} />
+            <Route path="/innovation" element={<InnovationShowcase />} />
+            <Route path="/innovation/ai-whisperer" element={<AICodeWhispererPage />} />
+            <Route path="/innovation/time-machine" element={<ContractTimeMachinePage />} />
+            <Route path="/innovation/exploit-lab" element={<ExploitLabPage />} />
+            <Route path="/innovation/arena" element={<CollaborativeArenaPage />} />
+            <Route path="/innovation/gas-oracle" element={<NeuralGasOraclePage />} />
+            <Route path="/innovation/cross-chain" element={<CrossChainDreamWeaverPage />} />
+            <Route path="/projects" element={<RoadmapPage />} />
+            <Route path="/changelog" element={<ChangelogPage />} />
+            <Route path="/learn" element={<InteractiveLearningPlayground />} />
+            <Route path="/fullstack-demo" element={<FullStackDemoPage />} />
+            <Route path="/examples" element={<ExamplesPage />} />
+            <Route path="/markets" element={<MarketsPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/contribute" element={<ContributePage />} />
+            <Route path="/explore" element={<ExplorePage />} />
+            <Route path="/shared/:token" element={<SharedProjectPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </AppShell>
+
+      {/* Accessibility Features */}
+      <ColorBlindFilters />
+      <ReadingGuide />
+      <DwellClick />
+      <AccessibilityButton />
     </div>
   );
 }

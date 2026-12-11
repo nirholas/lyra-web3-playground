@@ -5,334 +5,142 @@
  */
 
 /**
- * AboutPage.tsx - About page with project information
+ * AboutPage.tsx: what the playground is, what runs where, and who makes it.
+ * Every count is read from the data the site ships, so it cannot drift.
  */
-import { Link } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { ArrowRight, BookOpen, Boxes, Cpu, Github, Hammer, Languages, Sparkles } from 'lucide-react';
 import { useSEO } from '@/hooks/useSEO';
-import {
-  Heart,
-  Github,
-  Twitter,
-  Globe,
-  Code2,
-  Rocket,
-  Target,
-  Sparkles,
-  Shield,
-  BookOpen,
-  Coffee,
-  Layers,
-  Zap,
-  FileCode,
-  Coins
-} from 'lucide-react';
+import { catalog } from '@/studio/catalog';
+import { GUIDES } from '@/studio/guides/data';
+import { ButtonLink } from '@/studio/ui';
+import { buttonClass } from '@/studio/buttonStyles';
+import { contractTemplates } from '@/utils/contractTemplates';
+import { tutorials } from '@/data/tutorials';
+import { languages } from '@/stores/i18nStore';
 
-/** Platform statistics - real counts */
-const stats = [
-  { icon: <Code2 className="w-6 h-6" />, value: '41', label: 'Contract Templates' },
-  { icon: <BookOpen className="w-6 h-6" />, value: '14', label: 'Tutorials' },
-  { icon: <Layers className="w-6 h-6" />, value: '10', label: 'Languages' },
-  { icon: <Shield className="w-6 h-6" />, value: 'Free', label: 'No Account Needed' }
+const REPO = 'https://github.com/nirholas/smart-contract-playground';
+
+const stats: { value: number; label: string }[] = [
+  { value: catalog.projects.length, label: 'open source repositories' },
+  { value: contractTemplates.length, label: 'contract templates' },
+  { value: GUIDES.length + tutorials.length, label: 'guides and tutorials' },
+  { value: languages.length, label: 'interface languages' },
 ];
 
-/** Core values of the platform */
-const values = [
+const pieces: { icon: ReactNode; title: string; body: string }[] = [
   {
-    icon: <BookOpen className="w-8 h-8" />,
-    title: 'Education First',
-    description: 'Everyone should have access to Web3 education, regardless of background or experience level.'
+    icon: <Hammer />,
+    title: 'Compiler in the tab',
+    body: 'solc runs in a Web Worker. Pick any release from 0.5 up, or let each repository build with its own foundry.toml settings.',
   },
   {
-    icon: <Shield className="w-8 h-8" />,
-    title: 'Security Focused',
-    description: 'Every template and tutorial emphasizes security best practices to help developers write safer code.'
+    icon: <Cpu />,
+    title: 'An Ethereum VM in the tab',
+    body: 'Contracts deploy to an in-browser EVM on the Cancun hardfork with funded test accounts. Nothing leaves your machine and nothing costs gas.',
   },
   {
-    icon: <Sparkles className="w-8 h-8" />,
-    title: 'Hands-On Learning',
-    description: 'Learn by doing with interactive examples, live code editing, and real testnet deployments.'
+    icon: <Boxes />,
+    title: 'Real contracts, pinned',
+    body: 'Every public Solidity repository by nich, pinned to a commit with its libraries resolved. Uniswap v4 hooks deploy with a PoolManager and a mined hook address.',
   },
   {
-    icon: <Heart className="w-8 h-8" />,
-    title: 'Community Driven',
-    description: 'Built in the open on GitHub, with a roadmap shaped by community feedback.'
-  }
-];
-
-/** Platform features */
-const features = [
-  {
-    icon: <FileCode className="w-6 h-6" />,
-    title: 'Interactive Playground',
-    description: 'Write, compile, and deploy Solidity smart contracts directly in your browser with Monaco Editor.'
+    icon: <BookOpen />,
+    title: 'Guided reads',
+    body: 'Walk through a real contract one excerpt at a time, answer a check question at each step, then build and deploy what you just read.',
   },
   {
-    icon: <Layers className="w-6 h-6" />,
-    title: 'Multi-Chain Support',
-    description: 'Deploy to Ethereum, Base, Polygon, Avalanche, BSC, Arbitrum, Solana, and Monad.'
+    icon: <Sparkles />,
+    title: 'An assistant that knows the file',
+    body: 'Ask about the open contract, fix a compiler error or describe a new one. Proposed edits arrive as a diff you apply or discard.',
   },
   {
-    icon: <BookOpen className="w-6 h-6" />,
-    title: 'Comprehensive Tutorials',
-    description: 'Step-by-step tutorials from Solidity basics to ethers.js, React hooks and NFT minting.'
+    icon: <Languages />,
+    title: 'Open to everyone',
+    body: 'No account and no wallet. Projects and settings stay in this browser, with an export when you want to move them.',
   },
-  {
-    icon: <Code2 className="w-6 h-6" />,
-    title: 'Production Templates',
-    description: '41 smart contract templates for tokens, NFTs, DeFi, DAOs, security patterns and more.'
-  },
-  {
-    icon: <Coins className="w-6 h-6" />,
-    title: 'Multi-Chain Support',
-    description: 'Deploy to Ethereum, Base, Polygon, Arbitrum, Avalanche, and more testnets with one click.'
-  },
-  {
-    icon: <Zap className="w-6 h-6" />,
-    title: 'Testnet Deployment',
-    description: 'Connect your wallet and deploy contracts to testnets with built-in faucet integration.'
-  }
 ];
 
 export default function AboutPage() {
   useSEO({
     title: 'About Smart Contract Playground',
-    description: 'Smart Contract Playground is a free Web3 learning platform. Our mission is to make blockchain development accessible to everyone through interactive tutorials and hands-on coding.',
-    path: '/about'
+    description:
+      'Smart Contract Playground compiles and deploys Solidity in your browser, with real open source contracts, guided reads and an AI assistant. Free, no account.',
+    path: '/about',
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden py-20">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-600/10 to-purple-600/10" />
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center space-x-2 px-4 py-2 bg-blue-100 dark:bg-blue-900/30 rounded-full mb-6">
-              <Heart className="w-5 h-5 text-red-500" />
-              <span className="text-sm font-bold text-blue-700 dark:text-blue-300">About Us</span>
-            </div>
-            
-            <h1 className="text-5xl md:text-6xl font-black mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Smart Contract Playground
-            </h1>
-            
-            <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">
-              A free educational platform for learning blockchain development.
-              Created by <a href="https://x.com/nichxbt" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">nich (@nichxbt)</a> as a community resource.
-            </p>
-
-            <div className="flex items-center justify-center space-x-4">
-              <Link
-                to="/sandbox"
-                className="px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-bold hover:from-blue-700 hover:to-purple-700 transition-all"
-              >
-                <Rocket className="w-5 h-5 inline mr-2" />
-                Start Building
-              </Link>
-              <a
-                href="https://github.com/nirholas/smart-contract-playground"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg font-bold hover:bg-gray-100 dark:hover:bg-gray-800 transition-all"
-              >
-                <Github className="w-5 h-5 inline mr-2" />
-                View Source
-              </a>
-            </div>
-          </div>
+    <div className="studio-grid min-h-full">
+      <div className="mx-auto max-w-[920px] px-5 pb-20 pt-14 md:px-8 md:pt-20">
+        <p className="text-[13px] font-medium text-s-accent">About</p>
+        <h1 className="mt-2 max-w-2xl text-[32px] font-semibold leading-tight tracking-tight text-s-text md:text-[40px]">
+          A place to read, build and deploy real smart contracts without installing anything.
+        </h1>
+        <p className="mt-4 max-w-2xl text-[15.5px] leading-relaxed text-s-muted">
+          Smart Contract Playground is a free learning tool made by{' '}
+          <a href="https://x.com/nichxbt" target="_blank" rel="noopener noreferrer" className="font-medium text-s-text underline decoration-s-line-strong underline-offset-2 hover:decoration-s-accent">
+            nich (@nichxbt)
+          </a>
+          . Everything runs in your browser tab: the compiler, the chain and your projects.
+        </p>
+        <div className="mt-7 flex flex-wrap gap-2.5">
+          <ButtonLink to="/" variant="primary">
+            Start building <ArrowRight className="h-4 w-4" />
+          </ButtonLink>
+          <a href={REPO} target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'md')}>
+            <Github className="h-4 w-4" /> Source on GitHub
+          </a>
         </div>
-      </section>
 
-      {/* Stats */}
-      <section className="py-16 bg-white dark:bg-gray-800">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="inline-flex p-4 bg-blue-100 dark:bg-blue-900/30 rounded-full mb-4">
-                  <span className="text-blue-600 dark:text-blue-400">{stat.icon}</span>
-                </div>
-                <div className="text-4xl font-black text-gray-900 dark:text-white mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-gray-600 dark:text-gray-400">{stat.label}</div>
+        <dl className="mt-14 grid grid-cols-2 overflow-hidden rounded-xl border border-s-line bg-s-panel md:grid-cols-4">
+          {stats.map((s, i) => (
+            <div key={s.label} className={`px-5 py-5 ${i > 0 ? 'border-s-line md:border-l' : ''} ${i % 2 === 1 ? 'border-l' : ''} ${i >= 2 ? 'border-t md:border-t-0' : ''}`}>
+              <dt className="text-[12.5px] text-s-muted">{s.label}</dt>
+              <dd className="mt-1 text-[28px] font-semibold tabular-nums tracking-tight text-s-text">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section aria-labelledby="about-how" className="mt-16">
+          <h2 id="about-how" className="text-[20px] font-semibold tracking-tight text-s-text">
+            How it works
+          </h2>
+          <p className="mt-1 text-[14px] text-s-muted">Six pieces, all in the page you are reading.</p>
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {pieces.map((p) => (
+              <div key={p.title} className="rounded-xl border border-s-line bg-s-panel p-5">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-s-accent-soft text-s-accent [&>svg]:h-[18px] [&>svg]:w-[18px]">{p.icon}</span>
+                <h3 className="mt-4 text-[15px] font-medium text-s-text">{p.title}</h3>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-s-muted">{p.body}</p>
               </div>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Mission & Vision */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-            <div className="p-8 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl text-white">
-              <Target className="w-12 h-12 mb-6" />
-              <h2 className="text-3xl font-bold mb-4">Our Mission</h2>
-              <p className="text-lg text-blue-100">
-                Make blockchain development accessible to everyone through interactive 
-                learning, runnable examples, and hands-on experience.
-              </p>
-            </div>
-            
-            <div className="p-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl text-white">
-              <Sparkles className="w-12 h-12 mb-6" />
-              <h2 className="text-3xl font-bold mb-4">Our Vision</h2>
-              <p className="text-lg text-purple-100">
-                A world where every developer can build secure, efficient smart contracts 
-                with confidence, supported by comprehensive educational resources.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="py-20 bg-gray-100 dark:bg-gray-800/50">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-black text-center mb-4">What We Offer</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 text-center mb-12">
-            Everything you need to learn and build on blockchain
-          </p>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {features.map((feature, index) => (
-              <div
-                key={index}
-                className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all"
-              >
-                <div className="text-blue-600 dark:text-blue-400 mb-4">
-                  {feature.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <h2 className="text-4xl font-black text-center mb-4">Our Values</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 text-center mb-12">
-            The principles that guide everything we build
-          </p>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-            {values.map((value, index) => (
-              <div
-                key={index}
-                className="p-6 bg-white dark:bg-gray-800 rounded-xl shadow-lg hover:shadow-xl transition-all text-center"
-              >
-                <div className="inline-flex p-4 bg-blue-100 dark:bg-blue-900/30 rounded-full mb-4 text-blue-600 dark:text-blue-400">
-                  {value.icon}
-                </div>
-                <h3 className="text-xl font-bold mb-3">{value.title}</h3>
-                <p className="text-gray-600 dark:text-gray-400">{value.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Creator Section */}
-      <section className="py-20 bg-gray-100 dark:bg-gray-800/50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="text-6xl mb-6">👨‍💻</div>
-            <h2 className="text-3xl font-black mb-4">Created by nich</h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-6">
-              Building tools to make Web3 development accessible to everyone.
-              The source code is public on GitHub.
+        <section aria-labelledby="about-maker" className="mt-16 grid gap-6 rounded-xl border border-s-line bg-s-panel p-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <h2 id="about-maker" className="text-[17px] font-semibold text-s-text">
+              Made by nich
+            </h2>
+            <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-s-muted">
+              The source is public on GitHub under an all rights reserved license. Issues and suggestions are welcome, and the contribution guide explains how
+              to propose a change.
             </p>
-            <div className="flex items-center justify-center space-x-4">
-              <a
-                href="https://github.com/nirholas"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-gray-900 text-white rounded-full hover:bg-gray-800 transition-all"
-                aria-label="GitHub"
-              >
-                <Github className="w-6 h-6" />
-              </a>
-              <a
-                href="https://x.com/nichxbt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition-all"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-6 h-6" />
-              </a>
-            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Open Source Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto p-8 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl text-white text-center">
-            <Globe className="w-16 h-16 mx-auto mb-6" />
-            <h2 className="text-4xl font-black mb-4">Source on GitHub</h2>
-            <p className="text-xl text-green-100 mb-8">
-              The source code is public on GitHub and the project is released under an all rights reserved license.
-              Issues and suggestions are welcome.
-            </p>
-            <div className="flex items-center justify-center space-x-4">
-              <a
-                href="https://github.com/nirholas/smart-contract-playground"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 bg-white text-green-600 rounded-lg font-bold hover:bg-gray-100 transition-all"
-              >
-                <Github className="w-5 h-5 inline mr-2" />
-                View on GitHub
-              </a>
-              <Link
-                to="/contribute"
-                className="px-6 py-3 border-2 border-white/50 rounded-lg font-bold hover:bg-white/10 transition-all"
-              >
-                Contribution Guide
-              </Link>
-            </div>
+          <div className="flex flex-wrap gap-2">
+            <a href="https://github.com/nirholas" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'md')}>
+              <Github className="h-4 w-4" /> GitHub
+            </a>
+            <a href="https://x.com/nichxbt" target="_blank" rel="noopener noreferrer" className={buttonClass('secondary', 'md')}>
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+              @nichxbt
+            </a>
+            <ButtonLink to="/contribute">Contribution guide</ButtonLink>
           </div>
-        </div>
-      </section>
-
-      {/* Join Us CTA */}
-      <section className="py-20 bg-gray-100 dark:bg-gray-800/50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto text-center p-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl text-white">
-            <Coffee className="w-16 h-16 mx-auto mb-6" />
-            <h2 className="text-4xl font-black mb-4">Join Our Community</h2>
-            <p className="text-xl text-blue-100 mb-8">
-              Connect with other developers, share your projects, and help us improve the platform.
-            </p>
-            <div className="flex items-center justify-center space-x-4">
-              <a
-                href="https://github.com/nirholas/smart-contract-playground"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 bg-white text-blue-600 rounded-lg font-bold hover:bg-gray-100 transition-all"
-              >
-                Contribute on GitHub
-              </a>
-              <a
-                href="https://x.com/nichxbt"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 border-2 border-white/50 rounded-lg font-bold hover:bg-white/10 transition-all"
-              >
-                <Twitter className="w-5 h-5 inline mr-2" />
-                Follow on X
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
   );
 }

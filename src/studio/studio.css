@@ -1,0 +1,100 @@
+/*
+ * Studio design tokens. Every studio surface reads these variables through
+ * the `s-*` Tailwind colors (tailwind.config.js), so light and dark themes
+ * and the accent change in one place. Standards: docs/design-standards.md.
+ */
+
+:root {
+  --s-bg: 250 250 249;
+  --s-panel: 255 255 255;
+  --s-raised: 244 244 242;
+  --s-sunken: 239 239 236;
+  --s-line: 228 228 224;
+  --s-line-strong: 210 210 205;
+  --s-text: 24 24 27;
+  --s-muted: 92 92 99;
+  --s-faint: 140 140 147;
+  --s-accent: 196 101 12;
+  --s-accent-soft: 253 240 224;
+  --s-accent-ink: 255 255 255;
+  --s-ok: 22 135 72;
+  --s-warn: 176 112 0;
+  --s-err: 200 44 44;
+  --s-radius: 10px;
+  --s-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
+}
+
+html.dark {
+  --s-bg: 13 13 15;
+  --s-panel: 20 20 23;
+  --s-raised: 28 28 32;
+  --s-sunken: 10 10 12;
+  --s-line: 38 38 43;
+  --s-line-strong: 56 56 62;
+  --s-text: 236 236 239;
+  --s-muted: 160 160 168;
+  --s-faint: 110 110 118;
+  --s-accent: 245 166 66;
+  --s-accent-soft: 52 36 16;
+  --s-accent-ink: 20 14 6;
+  --s-ok: 74 200 125;
+  --s-warn: 232 178 64;
+  --s-err: 240 100 100;
+  --s-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+}
+
+.studio-root {
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'ss01';
+}
+
+.studio-root :focus-visible {
+  outline: 2px solid rgb(var(--s-accent));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Faint dot grid behind landing surfaces, fading out toward the bottom. */
+.studio-grid {
+  position: relative;
+  isolation: isolate;
+}
+.studio-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 640px;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(var(--s-line-strong) / 0.6) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 50% 0, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 100% at 50% 0, #000 30%, transparent 100%);
+}
+
+.studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--s-line-strong)) transparent;
+}
+
+@keyframes s-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.s-skeleton {
+  background: linear-gradient(90deg, rgb(var(--s-raised)) 25%, rgb(var(--s-line)) 50%, rgb(var(--s-raised)) 75%);
+  background-size: 200% 100%;
+  animation: s-shimmer 1.4s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-skeleton { animation: none; }
+}
+
+.s-prose p { margin: 0 0 0.75em; line-height: 1.65; }
+.s-prose code { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: rgb(var(--s-raised)); border: 1px solid rgb(var(--s-line)); padding: 0.05em 0.35em; border-radius: 5px; }
+.s-prose pre { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: rgb(var(--s-sunken)); border: 1px solid rgb(var(--s-line)); padding: 0.75em; border-radius: 8px; overflow-x: auto; margin: 0 0 0.75em; }
+.s-prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
+.s-prose ul { list-style: disc; padding-left: 1.2em; margin: 0 0 0.75em; }
+.s-prose ol { list-style: decimal; padding-left: 1.2em; margin: 0 0 0.75em; }

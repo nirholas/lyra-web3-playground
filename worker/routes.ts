@@ -10,6 +10,7 @@
  */
 
 import { TUTORIAL_IDS } from './tutorialIds.ts';
+import { CATALOG_IDS, GUIDE_IDS } from './studioIds.ts';
 
 export const SITE_URL = 'https://smart-contract-playground.nirholas.workers.dev';
 export const SITE_NAME = 'Smart Contract Playground';
@@ -24,15 +25,19 @@ export interface RouteDef {
   indexable?: boolean;
   /** Include in sitemap.xml. Only static, indexable routes qualify. */
   sitemap?: boolean;
+  /** Include one sitemap URL per value of the route's single parameter. Needs `paramValues` for that parameter. */
+  sitemapEach?: boolean;
   /** Parameters that only accept a known set of values; any other value does not match the route. */
   paramValues?: Record<string, readonly string[]>;
 }
 
 export const ROUTES: RouteDef[] = [
   { pattern: '/', title: '', description: '', sitemap: true },
+  { pattern: '/contracts', title: 'Contracts - Open Source Solidity You Can Build and Deploy', description: 'Open source Solidity repositories pinned to a commit: Uniswap v4 hooks, escrows, launchpads, oracles and payment vaults. Open one to read, compile, deploy and call it in your browser.', sitemap: true },
+  { pattern: '/settings', title: 'Settings', description: 'Compiler version, optimizer runs, assistant, editor and theme settings for Smart Contract Playground, saved in this browser.', indexable: false },
   { pattern: '/ide', title: 'IDE - Online Solidity & Web Development', description: 'Free browser-based IDE for Solidity and web development. Compile smart contracts, deploy to testnets, and build full-stack dApps with live preview.', sitemap: true },
   { pattern: '/playground', title: 'AI Contract Playground', description: 'Describe a smart contract in plain English. AI writes the Solidity, the real solc compiler checks it, and the IDE deploys it to an in-browser EVM or your wallet.', sitemap: true },
-  { pattern: '/tutorials', title: 'Tutorials', description: 'Learn blockchain development with interactive tutorials. From Solidity basics and ethers.js to React hooks and NFT minting.', sitemap: true },
+  { pattern: '/tutorials', title: 'Tutorials', description: 'Guided reads of real Solidity contracts with a check at every step, plus step-by-step Web3 tutorials from Solidity basics and ethers.js to NFT minting.', sitemap: true },
   { pattern: '/examples', title: 'Examples', description: 'Explore working code examples for Web3 development. Token swaps, NFT minting, DAO governance, wallet connections, and more - all with live previews.', sitemap: true },
   { pattern: '/learn', title: 'Interactive Learning Playground', description: 'Master blockchain development with interactive tutorials, coding challenges, and progressive difficulty levels. Learn Solidity and Web3 step-by-step.', sitemap: true },
   { pattern: '/sandbox', title: 'Full-Stack Sandbox', description: 'A smart contract plus its frontend in one browser workspace, with Solidity compilation and live preview.', sitemap: true },
@@ -44,7 +49,7 @@ export const ROUTES: RouteDef[] = [
   { pattern: '/docs', title: 'Documentation', description: 'Comprehensive documentation for Smart Contract Playground. Learn Solidity, smart contract development, DeFi protocols, NFT standards, and more.', sitemap: true },
   { pattern: '/docs/api', title: 'API Reference', description: 'Complete API documentation for Smart Contract Playground. Compilation, deployment, template, and project sharing endpoints with examples.', sitemap: true },
   { pattern: '/faq', title: 'FAQ - Frequently Asked Questions', description: 'Get answers to common questions about Solidity development, smart contract security, gas optimization, wallet integration, and blockchain deployment.', sitemap: true },
-  { pattern: '/about', title: 'About Smart Contract Playground', description: 'Smart Contract Playground is a free Web3 learning platform. Our mission is to make blockchain development accessible to everyone through interactive tutorials and hands-on coding.', sitemap: true },
+  { pattern: '/about', title: 'About Smart Contract Playground', description: 'Smart Contract Playground compiles and deploys Solidity in your browser, with real open source contracts, guided reads and an AI assistant. Free, no account.', sitemap: true },
   { pattern: '/projects', title: 'Roadmap & Projects', description: "See what we're building at Smart Contract Playground. Live features, current development, and planned updates. Transparent project roadmap for the Web3 community.", sitemap: true },
   { pattern: '/changelog', title: 'Changelog', description: 'View the latest updates, new features, and improvements to Smart Contract Playground. Stay up to date with our development progress.', sitemap: true },
   { pattern: '/contribute', title: 'Contribute', description: 'Help improve Smart Contract Playground. Report bugs, suggest features, or propose tutorials and translations. Every report helps.', sitemap: true },
@@ -57,6 +62,9 @@ export const ROUTES: RouteDef[] = [
   { pattern: '/innovation/gas-oracle', title: 'Gas Pattern Scanner', description: 'Gas Pattern Scanner is an experimental tool in the Smart Contract Playground innovation lab. It matches gas-heavy patterns in Solidity and lists the usual fixes.' },
   { pattern: '/innovation/cross-chain', title: 'Cross-Chain Dream Weaver', description: 'Cross-Chain Dream Weaver is an experimental tool in the Smart Contract Playground innovation lab.' },
   { pattern: '/example/:exampleId', title: 'Example', description: 'A runnable Web3 example with live preview and source code, from Smart Contract Playground.' },
+  { pattern: '/contracts/:projectId', title: 'Contract', description: 'An open source Solidity repository pinned to a commit. Read it, compile it with solc and deploy it to an EVM running in your browser.', paramValues: { projectId: CATALOG_IDS }, sitemapEach: true },
+  { pattern: '/guides/:guideId', title: 'Guide', description: 'A guided read of a real Solidity contract, one excerpt at a time, with a question at each step.', paramValues: { guideId: GUIDE_IDS }, sitemapEach: true },
+  { pattern: '/workspace/:projectId', title: 'Workspace', description: 'A Solidity project saved in this browser.', indexable: false },
   { pattern: '/tutorial/:tutorialId', title: 'Tutorial', description: 'A step-by-step Web3 and Solidity tutorial from Smart Contract Playground.', paramValues: { tutorialId: TUTORIAL_IDS } },
   { pattern: '/docs/:categoryId', title: 'Documentation', description: 'Documentation for Smart Contract Playground: Solidity, smart contract development, DeFi protocols and NFT standards.' },
   { pattern: '/docs/:categoryId/:articleId', title: 'Documentation', description: 'Documentation for Smart Contract Playground: Solidity, smart contract development, DeFi protocols and NFT standards.' },
@@ -99,11 +107,22 @@ export function canonicalUrl(pathname: string): string {
   return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
 }
 
-/** sitemap.xml for every route flagged `sitemap`. */
+/** Every concrete path a `sitemapEach` route accepts, one per allowed value of its parameter. */
+export function expandRoute(route: RouteDef): string[] {
+  const params = route.pattern.split('/').filter((part) => part.startsWith(':'));
+  if (params.length !== 1) throw new Error(`${route.pattern}: sitemapEach needs exactly one parameter`);
+  const values = route.paramValues?.[params[0].slice(1)];
+  if (!values) throw new Error(`${route.pattern}: sitemapEach needs paramValues for ${params[0]}`);
+  return values.map((value) => route.pattern.replace(params[0], value));
+}
+
+/** sitemap.xml for every route flagged `sitemap`, then every value of each `sitemapEach` route. */
 export function renderSitemap(routes: readonly RouteDef[] = ROUTES): string {
-  const urls = routes
-    .filter((r) => r.sitemap)
-    .map((r) => `  <url><loc>${canonicalUrl(r.pattern)}</loc></url>`);
+  const paths = [
+    ...routes.filter((r) => r.sitemap).map((r) => r.pattern),
+    ...routes.filter((r) => r.sitemapEach && r.indexable !== false).flatMap(expandRoute),
+  ];
+  const urls = paths.map((p) => `  <url><loc>${canonicalUrl(p)}</loc></url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 

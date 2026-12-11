@@ -105,7 +105,7 @@ describe('innovation copy stays honest about what the code does', () => {
     'worker/routes.ts',
     'docs/INNOVATION_LAB.md',
     'docs/IDE_GUIDE.md',
-    'src/pages/Homepage.tsx',
+    'src/studio/pages/StudioHome.tsx',
     'src/pages/InnovationShowcase.tsx',
     'src/stores/i18nStore.ts',
     ...walk('src/pages/innovation', ['.tsx']),

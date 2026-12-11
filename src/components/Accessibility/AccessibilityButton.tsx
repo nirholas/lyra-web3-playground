@@ -13,7 +13,7 @@ import AccessibilityPanel from './AccessibilityPanel';
 export default function AccessibilityButton() {
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [isQuickMenuOpen, setIsQuickMenuOpen] = useState(false);
-  const [position, setPosition] = useState({ x: 20, y: window.innerHeight - 80 });
+  const [position, setPosition] = useState({ x: window.innerWidth - 64, y: window.innerHeight - 112 });
   const [isDragging, setIsDragging] = useState(false);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
   
@@ -116,14 +116,14 @@ export default function AccessibilityButton() {
             setIsQuickMenuOpen(prev => !prev);
           }
         }}
-        className="fixed z-50 w-14 h-14 rounded-full bg-gradient-to-br from-primary-600 to-secondary-600 text-white shadow-lg hover:shadow-xl transition-shadow flex items-center justify-center cursor-move group"
+        className="fixed z-50 w-10 h-10 rounded-full border border-s-line bg-s-panel text-s-muted shadow-lg hover:text-s-text hover:border-s-line-strong active:bg-s-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-s-accent transition-colors flex items-center justify-center cursor-move group"
         style={{ left: position.x, top: position.y }}
         aria-label="Open accessibility quick menu"
         aria-expanded={isQuickMenuOpen}
         aria-haspopup="true"
         title="Accessibility options (Alt + A for full panel)"
       >
-        <Accessibility className="w-7 h-7 group-hover:scale-110 transition-transform" aria-hidden="true" />
+        <Accessibility className="w-5 h-5" aria-hidden="true" />
       </button>
 
       {/* Quick Menu Popup */}

@@ -124,6 +124,24 @@ export function pickCompilerVersion(range: string, releases: string[]): string |
   return sorted.find((x) => satisfiesPragma(x.v, range))?.v ?? null;
 }
 
+/**
+ * The compiler version for a set of sources: the configured one when every
+ * pragma accepts it, otherwise the newest release they all accept. Null when
+ * no single release satisfies them all.
+ */
+export function pickVersionForSources(
+  sources: Record<string, string>,
+  releases: string[],
+  preferred: string | null | undefined
+): string | null {
+  const ranges = Object.values(sources)
+    .map(pragmaRange)
+    .filter((r): r is string => r !== null);
+  const fits = (v: string) => ranges.every((r) => satisfiesPragma(v, r));
+  if (preferred && fits(preferred)) return preferred;
+  return pickCompilerVersion('>=0.0.0', releases.filter(fits));
+}
+
 export interface CompileInput {
   source: string;
   filename?: string;
@@ -181,6 +199,8 @@ export function isAbiFunction(item: AbiItem): item is AbiFunction {
 
 export interface CompiledContract {
   name: string;
+  /** Source unit that defines the contract, set by compileSources. */
+  source?: string;
   abi: AbiItem[];
   bytecode: string;
   deployedBytecode: string;
@@ -199,6 +219,19 @@ export interface CompileError {
     end: number;
   };
   formattedMessage?: string;
+}
+
+/** A complete standard-JSON compile: every source supplied, settings as the project's foundry.toml sets them. */
+export interface SourcesCompileInput {
+  sources: Record<string, { content: string }>;
+  version: string;
+  optimize: boolean;
+  runs: number;
+  viaIR?: boolean;
+  evmVersion?: string;
+  remappings?: string[];
+  /** Units whose contracts are returned. Every unit when omitted. */
+  targets?: string[];
 }
 
 export interface SolcVersion {
@@ -595,6 +628,58 @@ export class SolidityCompiler {
       warnings,
       compilerVersion: targetVersion,
     };
+  }
+
+  /**
+   * Compile a full source set (a repository and its pinned dependencies) with
+   * the project's own optimizer, viaIR, EVM version and remappings.
+   */
+  async compileSources(input: SourcesCompileInput): Promise<CompileOutput> {
+    if (!this.solc || this.currentVersion !== input.version) {
+      await this.loadVersion(input.version);
+    }
+    if (!this.solc) throw new Error(`Compiler v${input.version} is not loaded`);
+    const settings: Record<string, unknown> = {
+      optimizer: { enabled: input.optimize, runs: input.runs },
+      remappings: input.remappings ?? [],
+      outputSelection: {
+        '*': { '*': ['abi', 'evm.bytecode.object', 'evm.deployedBytecode.object', 'evm.gasEstimates'] },
+      },
+    };
+    if (input.viaIR) settings.viaIR = true;
+    if (input.evmVersion) settings.evmVersion = input.evmVersion;
+    this.log(`Compiling ${Object.keys(input.sources).length} sources with solc v${input.version}${input.viaIR ? ' (via IR)' : ''}...`);
+    const output: SolcOutput = JSON.parse(
+      await this.solc.compile(JSON.stringify({ language: 'Solidity', sources: input.sources, settings }))
+    );
+    const errors: CompileError[] = [];
+    const warnings: CompileError[] = [];
+    for (const err of output.errors ?? []) {
+      const entry: CompileError = {
+        type: err.severity === 'error' ? 'error' : 'warning',
+        message: err.message,
+        severity: err.severity,
+        sourceLocation: err.sourceLocation,
+        formattedMessage: err.formattedMessage,
+      };
+      (err.severity === 'error' ? errors : warnings).push(entry);
+    }
+    const wanted = input.targets ? new Set(input.targets) : null;
+    const contracts: CompiledContract[] = [];
+    for (const [unit, byName] of Object.entries(output.contracts ?? {})) {
+      if (wanted && !wanted.has(unit)) continue;
+      for (const [name, c] of Object.entries(byName)) {
+        contracts.push({
+          name,
+          source: unit,
+          abi: c.abi || [],
+          bytecode: c.evm?.bytecode?.object ? `0x${c.evm.bytecode.object}` : '',
+          deployedBytecode: c.evm?.deployedBytecode?.object ? `0x${c.evm.deployedBytecode.object}` : '',
+          gasEstimates: c.evm?.gasEstimates?.creation ? { creation: c.evm.gasEstimates.creation } : undefined,
+        });
+      }
+    }
+    return { success: errors.length === 0, contracts, errors, warnings, compilerVersion: input.version };
   }
 
   /**

@@ -20,6 +20,19 @@ interface Release {
 
 const releases: Release[] = [
   {
+    version: 'v2.0.0',
+    date: 'December 2026',
+    tag: 'major',
+    icon: <Rocket className="w-5 h-5" />,
+    highlights: [
+      'Contracts: 59 real open source Solidity repositories, each pinned to a commit, that you can open, build, deploy and call',
+      'A workspace with Build, Deploy and Interact stages, a console and an AI assistant that proposes edits as a diff',
+      'Uniswap v4 hooks deploy in one click with a PoolManager and a mined hook address',
+      'Guided reads that walk through a real contract step by step',
+      'A new home page, app shell and Settings page, built to new design standards',
+    ]
+  },
+  {
     version: 'v1.7.0',
     date: 'December 2026',
     tag: 'minor',

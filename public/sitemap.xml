@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts</loc></url>
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/ide</loc></url>
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/playground</loc></url>
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/tutorials</loc></url>
@@ -21,4 +22,67 @@
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/contribute</loc></url>
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/privacy</loc></url>
   <url><loc>https://smart-contract-playground.nirholas.workers.dev/terms</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/hookforge</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/block-reversal</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/commit-reveal-dark</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/fletcher</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/reserve-stable</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/retro-rebate</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/stream-dca</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/tenure-weighted-fees</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/agent-budget</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/anti-snipe-ramp</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/arb-tax-decay</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/block-batch-clearing</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/circuit-breaker</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/depeg-shield</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/drawdown-cap</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/dutch-clearing-launch</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/epoch-rebalance</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/expiry-settle</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/flow-classifier</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/fungible-range</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/grid-ladder</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/il-insurance</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/impact-split</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/liquidity-floor</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/lmsr</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/markout-fee</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/oracle-band</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/power-perp</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/priority-fee-tax</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/range-rent</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/ratchet-floor</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/rebase-absorb</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/reputation-fee</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/step-curve</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/tick-harberger</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/top-of-block-auction</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/trading-calendar</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/variance-swap</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/vested-buy</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/x402-gate</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/yield-space</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/robinhood-chain-cli</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/robinhood-chain-erc8056</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/robinhood-chain-launcher</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/launch-relay</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/marian</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/robinhood-toolkit</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/hood-oracle</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/promptpad</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/quiver</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/loxley</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/sherwood</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/techdollar</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/paired.exchange</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/three.ws</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/universal-crypto-mcp</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/crypto-data-aggregator</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/cryptocurrency.cv</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/contracts/crypto-vision</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/guides/fee-ramp-hook</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/guides/circuit-breaker-hook</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/guides/x402-payment-hook</loc></url>
+  <url><loc>https://smart-contract-playground.nirholas.workers.dev/guides/escrow-state-machine</loc></url>
 </urlset>

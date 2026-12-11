@@ -33,7 +33,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-tutorial-ids.mjs && tsc && tsc -p tsconfig.worker.json && vite build",
+    "build": "node scripts/generate-tutorial-ids.mjs && node scripts/generate-studio-ids.mjs && tsc && tsc -p tsconfig.worker.json && vite build",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 20",
     "test": "vitest",
@@ -41,6 +41,8 @@
     "test:coverage": "vitest --coverage",
     "sitemap": "node scripts/generate-sitemap.mjs",
     "tutorial-ids": "node scripts/generate-tutorial-ids.mjs",
+    "studio-ids": "node scripts/generate-studio-ids.mjs",
+    "catalog": "node scripts/build-contract-catalog.mjs && node scripts/generate-studio-ids.mjs",
     "attribution": "node scripts/inject-attribution.js",
     "build:cloudflare": "npm run build",
     "preview:cloudflare": "npm run build && wrangler dev --port 8787",

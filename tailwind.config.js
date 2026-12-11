@@ -23,6 +23,24 @@ export default {
         mono: ['JetBrains Mono', 'Monaco', 'Menlo', 'monospace'],
       },
       colors: {
+        // Studio tokens (src/studio/studio.css, docs/design-standards.md)
+        s: {
+          bg: 'rgb(var(--s-bg) / <alpha-value>)',
+          panel: 'rgb(var(--s-panel) / <alpha-value>)',
+          raised: 'rgb(var(--s-raised) / <alpha-value>)',
+          sunken: 'rgb(var(--s-sunken) / <alpha-value>)',
+          line: 'rgb(var(--s-line) / <alpha-value>)',
+          'line-strong': 'rgb(var(--s-line-strong) / <alpha-value>)',
+          text: 'rgb(var(--s-text) / <alpha-value>)',
+          muted: 'rgb(var(--s-muted) / <alpha-value>)',
+          faint: 'rgb(var(--s-faint) / <alpha-value>)',
+          accent: 'rgb(var(--s-accent) / <alpha-value>)',
+          'accent-soft': 'rgb(var(--s-accent-soft) / <alpha-value>)',
+          'accent-ink': 'rgb(var(--s-accent-ink) / <alpha-value>)',
+          ok: 'rgb(var(--s-ok) / <alpha-value>)',
+          warn: 'rgb(var(--s-warn) / <alpha-value>)',
+          err: 'rgb(var(--s-err) / <alpha-value>)',
+        },
         primary: {
           50: '#ffffff',
           100: '#fafafa',

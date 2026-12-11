@@ -4,7 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { tutorials } from '../src/data/tutorials';
 import { readTutorialIds, renderTutorialIds } from '../scripts/generate-tutorial-ids.mjs';
 import { TUTORIAL_IDS } from '../worker/tutorialIds';
-import { ROUTES, SITE_URL, canonicalUrl, matchRoute, normalizePath, renderSitemap } from '../worker/routes';
+import { ROUTES, SITE_URL, canonicalUrl, expandRoute, matchRoute, normalizePath, renderSitemap } from '../worker/routes';
+import { readCatalogIds, readGuideIds, renderStudioIds } from '../scripts/generate-studio-ids.mjs';
+import { CATALOG_IDS, GUIDE_IDS } from '../worker/studioIds';
+import { catalog } from '../src/studio/catalog';
+import { GUIDES } from '../src/studio/guides/data';
 
 const root = path.resolve(__dirname, '..');
 const read = (file: string) => readFileSync(path.join(root, file), 'utf8');
@@ -126,6 +130,51 @@ describe('route copy matches the page that renders it', () => {
       expect(seen.has(route.description), route.pattern).toBe(false);
       seen.add(route.description);
     }
+  });
+});
+
+describe('studio ids', () => {
+  it('lists exactly the catalog projects and guides the app ships', () => {
+    expect([...CATALOG_IDS]).toEqual(catalog.projects.map((p) => p.id));
+    expect([...GUIDE_IDS]).toEqual(GUIDES.map((g) => g.id));
+  });
+
+  it('matches what the generator writes (run npm run studio-ids)', () => {
+    const expected = renderStudioIds(readCatalogIds(read('src/studio/data/catalog.json')), readGuideIds(read('src/studio/guides/data.ts')));
+    expect(read('worker/studioIds.ts')).toBe(expected);
+  });
+
+  it.each(catalog.projects.map((p) => p.id))('serves /contracts/%s', (id) => {
+    expect(matchRoute(`/contracts/${id}`)?.pattern).toBe('/contracts/:projectId');
+  });
+
+  it.each(GUIDES.map((g) => g.id))('serves /guides/%s', (id) => {
+    expect(matchRoute(`/guides/${id}`)?.pattern).toBe('/guides/:guideId');
+  });
+
+  it('answers 404 for contracts and guides that do not exist', () => {
+    expect(matchRoute('/contracts/no-such-repo')).toBeNull();
+    expect(matchRoute('/guides/no-such-guide')).toBeNull();
+  });
+
+  it('serves any saved workspace id but keeps it out of search', () => {
+    const route = matchRoute('/workspace/my-vault-x1y2z');
+    expect(route?.pattern).toBe('/workspace/:projectId');
+    expect(route?.indexable).toBe(false);
+  });
+
+  it('puts every contract and guide in the sitemap', () => {
+    const sitemap = renderSitemap();
+    for (const id of CATALOG_IDS) expect(sitemap).toContain(`<loc>${SITE_URL}/contracts/${id}</loc>`);
+    for (const id of GUIDE_IDS) expect(sitemap).toContain(`<loc>${SITE_URL}/guides/${id}</loc>`);
+  });
+
+  it('refuses to expand a route without values for its parameter', () => {
+    expect(() => expandRoute({ pattern: '/x/:id', title: 'X', description: 'x', sitemapEach: true })).toThrow(/paramValues/);
+  });
+
+  it('reads the id of each top-level guide and not the ids nested in it', () => {
+    expect(readGuideIds("export const GUIDES: Guide[] = [{ id: 'a', steps: [{ id: 'nested' }] }, { id: 'b' }];")).toEqual(['a', 'b']);
   });
 });
 

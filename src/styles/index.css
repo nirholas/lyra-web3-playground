@@ -20,6 +20,7 @@
 /* Attribution: nich | x.com/nichxbt | github.com/nirholas */
 
 @import './accessibility.css';
+@import '../studio/studio.css';
 
 @tailwind base;
 @tailwind components;

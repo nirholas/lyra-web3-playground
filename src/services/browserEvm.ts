@@ -21,6 +21,7 @@ import {
 import { createVM, runTx, type VM } from '@ethereumjs/vm';
 import { Interface, Wallet, formatEther, type InterfaceAbi, type Result } from 'ethers';
 import { decodeRevert } from '../utils/abiArgs';
+import { CREATE2_DEPLOYER, CREATE2_DEPLOYER_CODE } from '../studio/lib/hookDeploy';
 
 export { decodeRevert };
 
@@ -87,6 +88,12 @@ export class BrowserEvm {
             balance: STARTING_BALANCE_WEI,
           });
         }
+        // The deterministic CREATE2 deployer every Foundry script uses, so
+        // address-mined deployments (Uniswap v4 hooks) work as on a real chain.
+        await vm.stateManager.putCode(
+          createAddressFromString(CREATE2_DEPLOYER),
+          hexToBytes(CREATE2_DEPLOYER_CODE as PrefixedHexString)
+        );
         this.vm = vm;
       })();
     }
@@ -238,6 +245,88 @@ export class BrowserEvm {
       };
     } finally {
       await checkpointed.revert();
+    }
+  }
+
+  /** Runtime code at an address, '0x' when there is none. */
+  async getCode(address: string): Promise<string> {
+    const vm = await this.getVm();
+    return toHex(await vm.stateManager.getCode(createAddressFromString(address)));
+  }
+
+  /**
+   * Run `data` against runtime `code` placed at a scratch address, without
+   * deploying it. Used to ask a compiled hook for its pure
+   * getHookPermissions() before choosing where to deploy it.
+   */
+  async callCode(params: { code: string; data: string; abi?: InterfaceAbi }): Promise<VmCallResult> {
+    const vm = await this.getVm();
+    const scratch = createAddressFromString('0x00000000000000000000000000000000000c0de0');
+    await vm.stateManager.checkpoint();
+    try {
+      await vm.stateManager.putCode(scratch, hexToBytes(params.code as PrefixedHexString));
+      const result = await vm.evm.runCall({
+        caller: createAddressFromString(this.accounts[0].address),
+        to: scratch,
+        data: hexToBytes(params.data as PrefixedHexString),
+        gasLimit: BLOCK_GAS_LIMIT,
+        isStatic: true,
+      });
+      const returnData = toHex(result.execResult.returnValue);
+      const failed = result.execResult.exceptionError !== undefined;
+      return {
+        success: !failed,
+        returnData,
+        gasUsed: result.execResult.executionGasUsed,
+        error: failed ? decodeRevert(returnData, params.abi) : undefined,
+      };
+    } finally {
+      await vm.stateManager.revert();
+    }
+  }
+
+  /**
+   * Run `initCode` as a CREATE2 from `deployer` without writing state. The
+   * deterministic deployer reverts with empty data when the constructor
+   * fails, so a failed hook deployment is replayed here, at the same address
+   * and block context, to recover the constructor's own revert reason.
+   */
+  async simulateCreate2(params: { deployer: string; salt: string; initCode: string; abi?: InterfaceAbi }): Promise<VmCallResult> {
+    const vm = await this.getVm();
+    await vm.stateManager.checkpoint();
+    try {
+      const result = await vm.evm.runCall({
+        caller: createAddressFromString(params.deployer),
+        origin: createAddressFromString(this.accounts[0].address),
+        salt: hexToBytes(params.salt as PrefixedHexString),
+        data: hexToBytes(params.initCode as PrefixedHexString),
+        gasLimit: BLOCK_GAS_LIMIT,
+        block: createBlock(
+          {
+            header: {
+              number: this.blockNumber + 1n,
+              timestamp: BigInt(Math.floor(Date.now() / 1000)),
+              gasLimit: BLOCK_GAS_LIMIT,
+              baseFeePerGas: GAS_PRICE_WEI,
+            },
+          },
+          { common: this.common, skipConsensusFormatValidation: true }
+        ),
+      });
+      const returnData = toHex(result.execResult.returnValue);
+      const failed = result.execResult.exceptionError !== undefined;
+      return {
+        success: !failed,
+        returnData,
+        gasUsed: result.execResult.executionGasUsed,
+        error: failed
+          ? result.execResult.exceptionError?.error === 'revert'
+            ? decodeRevert(returnData, params.abi)
+            : String(result.execResult.exceptionError?.error)
+          : undefined,
+      };
+    } finally {
+      await vm.stateManager.revert();
     }
   }
 
