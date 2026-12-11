@@ -11,13 +11,16 @@
 
 import { parseTranslateRequest, translate, type TranslateEnv } from './translate';
 import { generateContract, parseGenerateRequest, type GenerateEnv } from './generateContract';
+import { parseAssistantRequest, runAssistant, ASSISTANT_MODEL, type AssistantEnv } from './assistant';
 import { applyPageMeta, resolvePage } from './pageMeta';
 import { matchRoute } from './routes';
 
-interface Env extends TranslateEnv, GenerateEnv {
+interface Env extends TranslateEnv, GenerateEnv, AssistantEnv {
   ASSETS: Fetcher;
   /** Per-visitor limit on contract generation, configured in wrangler.jsonc. */
   GENERATE_LIMITER: RateLimit;
+  /** Per-visitor limit on workspace assistant questions, configured in wrangler.jsonc. */
+  ASSISTANT_LIMITER: RateLimit;
 }
 
 const CORS_HEADERS = {
@@ -94,6 +97,37 @@ async function handleGenerateContract(request: Request, env: Env): Promise<Respo
   }
 }
 
+async function handleAssistant(request: Request, env: Env): Promise<Response> {
+  const read = await readJsonBody(request);
+  if (!read.ok) return read.response;
+  const parsed = parseAssistantRequest(read.body);
+  if (!parsed.ok) return json({ error: parsed.error }, 400);
+
+  const visitor = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const { success } = await env.ASSISTANT_LIMITER.limit({ key: visitor });
+  if (!success) {
+    return json({ error: 'Too many questions in the last minute. Wait a moment and ask again.' }, 429);
+  }
+
+  try {
+    const stream = await runAssistant(env, parsed.value);
+    return new Response(stream, {
+      headers: {
+        'Content-Type': 'text/event-stream; charset=utf-8',
+        'Cache-Control': 'no-store',
+        'X-Assistant-Model': ASSISTANT_MODEL,
+        ...CORS_HEADERS,
+      },
+    });
+  } catch (error) {
+    console.error('assistant failed', error);
+    if (/\b4006\b|daily free allocation/i.test(String(error))) {
+      return json({ error: 'The assistant has used its allowance for today. It resets at 00:00 UTC.' }, 503);
+    }
+    return json({ error: 'The AI model is unavailable right now. Try again shortly.' }, 503);
+  }
+}
+
 /** Serve the app shell (the built index.html) with the head written for this path. */
 async function serveShell(request: Request, env: Env, url: URL): Promise<Response> {
   const shell = await env.ASSETS.fetch(new Request(new URL('/', url), { method: 'GET' }));
@@ -130,8 +164,11 @@ export default {
       if (url.pathname === '/api/generate-contract') {
         return handleGenerateContract(request, env);
       }
+      if (url.pathname === '/api/assistant') {
+        return handleAssistant(request, env);
+      }
       if (url.pathname === '/api/health') {
-        return json({ ok: true });
+        return json({ ok: true, ai: typeof env.AI?.run === 'function', model: ASSISTANT_MODEL });
       }
       return json({ error: `No API route at ${url.pathname}` }, 404);
     }
