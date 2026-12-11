@@ -45,12 +45,12 @@ Smart Contract Playground is built with a modern, scalable architecture designed
 │  │                    React App                         │   │
 │  │  ┌──────────────────────────────────────────────┐   │   │
 │  │  │            Pages (Routes)                    │   │   │
-│  │  │  • Homepage  • ExamplePage                   │   │   │
+│  │  │  • StudioHome  • Workspace  • Guides         │   │   │
 │  │  └──────────────────────────────────────────────┘   │   │
 │  │                                                       │   │
 │  │  ┌──────────────────────────────────────────────┐   │   │
 │  │  │         Components                           │   │   │
-│  │  │  • NavBar  • WalletConnect                   │   │   │
+│  │  │  • AppShell  • WalletConnect                 │   │   │
 │  │  └──────────────────────────────────────────────┘   │   │
 │  │                                                       │   │
 │  │  ┌──────────────────────────────────────────────┐   │   │
@@ -91,10 +91,11 @@ App
 ├── VisualFeedbackProvider (accessibility)
 ├── Router
 │   ├── SkipLink (accessibility)
-│   ├── NavBar (persistent, hidden on /ide routes)
-│   ├── MobileBottomNav (mobile only)
-│   ├── Homepage
-│   │   └── Example Cards
+│   ├── AppShell (sidebar on desktop, drawer on mobile; src/studio)
+│   │   ├── StudioHome (/)
+│   │   ├── ContractsPage (/contracts) and WorkspacePage (/contracts/:id, /workspace/:id)
+│   │   ├── TutorialsPage (/tutorials) and GuidePage (/guides/:id)
+│   │   └── SettingsPage (/settings)
 │   ├── SandboxPage (/ide)
 │   │   ├── WebSandbox (Web development IDE)
 │   │   └── SoliditySandbox (Smart contract IDE)
@@ -340,7 +341,7 @@ Component Re-render
 
 ```typescript
 // Route-based splitting
-const HomePage = lazy(() => import('./pages/Homepage'));
+const ContractsPage = lazy(() => import('./studio/pages/ContractsPage'));
 const ExamplePage = lazy(() => import('./pages/ExamplePage'));
 
 // Component-based splitting
@@ -370,7 +371,7 @@ const Editor = lazy(() => import('./components/Editor'));
 ### Adding New Examples
 
 1. Create component in `src/examples/[category]/`
-2. Add to example registry in Homepage
+2. Add to the example registry in `src/pages/ExamplesPage.tsx`
 3. Add route in ExamplePage
 4. Update documentation
 

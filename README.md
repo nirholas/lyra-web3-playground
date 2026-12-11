@@ -11,13 +11,17 @@ Write, compile, test and deploy Solidity smart contracts in your browser. No ins
 [![Accessibility](https://img.shields.io/badge/a11y-WCAG%202.1%20AA-purple)](docs/ACCESSIBILITY.md)
 [![i18n](https://img.shields.io/badge/languages-10-orange)](#internationalization)
 
-Smart Contract Playground (formerly Lyra Web3 Playground) is a free, browser-based Solidity IDE and learning environment for Ethereum-style smart contracts. The Solidity compiler runs inside your browser, so your code never leaves your machine until you choose to deploy it. It ships 41 contract templates, 14 tutorials, an in-browser EVM, AI contract generation and a 10-language interface.
+Smart Contract Playground (formerly Lyra Web3 Playground) is a free, browser-based Solidity IDE and learning environment for Ethereum-style smart contracts. The Solidity compiler runs inside your browser, so your code never leaves your machine until you choose to deploy it. It ships 59 real open source Solidity repositories you can open, build and deploy, guided reads that walk through them, an AI assistant that knows the open file, 41 contract templates, 14 tutorials, an in-browser EVM and a 10-language interface.
 
 ---
 
 ## Start here: your first contract, with no wallet and no funds
 
 This path runs entirely in your browser tab. You do not need a wallet, an account, an API key, test ETH or real money, and nothing you do can cost anything.
+
+The quickest start is on the [home page](https://smart-contract-playground.nirholas.workers.dev/): press **Run it** on the Uniswap v4 hook card. The workspace opens the real repository, **Build** compiles it with its own Foundry settings, **Deploy** stands up a PoolManager, mines the hook address and deploys the hook, and **Interact** lets you call it. Or describe a contract in the prompt box and the AI writes it.
+
+To start from a single file instead:
 
 1. Open the [Solidity IDE](https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity). It opens with an example contract, `StakingVault.sol`.
 2. Press **Compile** (or `Ctrl+S`). Errors and warnings appear under the editor.
@@ -41,6 +45,9 @@ Choose **Browser wallet** in the Deploy panel to use a testnet or mainnet: the I
 
 | Environment | URL | Use it for |
 |---|---|---|
+| Contracts | [`/contracts`](https://smart-contract-playground.nirholas.workers.dev/contracts) | Every public Solidity repository by nirholas, pinned to a commit. Open one to build, deploy and call it |
+| Workspace | `/contracts/<id>`, `/workspace/<id>` | Files, editor, Build, Deploy and Interact stages, console and AI assistant for one project |
+| Guided reads | [`/tutorials`](https://smart-contract-playground.nirholas.workers.dev/tutorials) | Walk through a real contract excerpt by excerpt, with a check at each step |
 | Solidity IDE | [`/ide?type=solidity`](https://smart-contract-playground.nirholas.workers.dev/ide?type=solidity) | Compile, deploy and interact with contracts |
 | Web sandbox | [`/ide?type=web`](https://smart-contract-playground.nirholas.workers.dev/ide?type=web) | Multi-file HTML, CSS, JS, React and Vue projects with live preview |
 | Full-stack sandbox | [`/sandbox`](https://smart-contract-playground.nirholas.workers.dev/sandbox) | A contract plus its frontend in one workspace |
@@ -55,9 +62,9 @@ Choose **Browser wallet** in the Deploy panel to use a testnet or mainnet: the I
 
 | You are | Start here |
 |---|---|
-| New to blockchain | The "What is Ethereum?" tutorial on the [home page](https://smart-contract-playground.nirholas.workers.dev/), then the [Smart Contract Basics example](https://smart-contract-playground.nirholas.workers.dev/example/smart-contract) |
-| A JavaScript developer learning Solidity | "Solidity for JS Developers" on the home page, then the [ERC-20 example](https://smart-contract-playground.nirholas.workers.dev/example/erc20-token) |
-| Building a dApp | The AI dApp builder on the home page, or a template in the [IDE](https://smart-contract-playground.nirholas.workers.dev/ide) |
+| New to blockchain | The [What is Web3?](https://smart-contract-playground.nirholas.workers.dev/tutorial/intro-web3) tutorial, then the [Smart Contract Basics example](https://smart-contract-playground.nirholas.workers.dev/example/smart-contract) |
+| A JavaScript developer learning Solidity | The [first hook guide](https://smart-contract-playground.nirholas.workers.dev/guides/fee-ramp-hook), then the [ERC-20 example](https://smart-contract-playground.nirholas.workers.dev/example/erc20-token) |
+| Building a dApp | Describe it in the prompt on the [home page](https://smart-contract-playground.nirholas.workers.dev/), fork one of the [contracts](https://smart-contract-playground.nirholas.workers.dev/contracts), or start from a template in the [IDE](https://smart-contract-playground.nirholas.workers.dev/ide) |
 | Teaching a class or workshop | Share links to examples. Students code along in the browser with no setup |
 
 ## Features
@@ -69,6 +76,19 @@ Choose **Browser wallet** in the Deploy panel to use a testnet or mainnet: the I
 - A real EVM in the browser (ethereumjs) with five funded test accounts: deploy with constructor arguments, send ETH to payable functions, read return values and see revert reasons and gas used
 - Or deploy to a testnet or mainnet through an injected wallet such as MetaMask
 - Copy the ABI or bytecode in one click
+
+### Contracts and guided reads
+- [`/contracts`](https://smart-contract-playground.nirholas.workers.dev/contracts) lists 59 public repositories with Solidity in them, grouped as hook collections, Uniswap v4 hooks, Robinhood Chain, payments and toolkits. Each is pinned to a commit and carries its own `foundry.toml` settings (solc version, optimizer runs, via-IR, EVM version) and remappings
+- Imports resolve from the repository first, then from its pinned libraries (OpenZeppelin, Uniswap v4-core and v4-periphery, solmate, forge-std and others) fetched from GitHub at the pinned commit
+- Uniswap v4 hooks deploy in one click: a PoolManager compiled from v4-core, a CREATE2 salt mined so the hook address encodes its permission bits, and the hook deployed through the deterministic deployer
+- Editing a catalog file forks it into **Your projects**, saved in this browser. Settings has an export and import
+- Guided reads walk through a real contract one excerpt at a time with a check question per step, then open it in the workspace
+
+### Workspace
+- File tree, Monaco editor with compiler errors underlined, and Write, Build, Deploy and Interact stages
+- Build runs solc in a Web Worker; Deploy targets the in-browser EVM with funded test accounts; Interact lists every read and write function with typed inputs, return values, events and gas
+- The assistant panel answers questions about the open file, explains compiler errors and proposes edits as a diff you review before applying. It streams from Cloudflare Workers AI (`qwen2.5-coder-32b-instruct`), limited to 20 questions per minute per visitor
+- `Ctrl+S` builds, `Ctrl+J` toggles the console
 
 ### Templates and examples
 - 41 contract templates: 37 Solidity templates that compile as shipped (ERC-20, ERC-721 and ERC-1155 tokens, staking, an ERC-4626 vault, a DEX, NFT marketplaces, governance and DAOs, bridges) and 4 Solana programs written with Anchor (SPL token, NFT, staking, escrow) that are shown as code, since the browser compiler targets Solidity
@@ -86,8 +106,7 @@ Choose **Browser wallet** in the Deploy panel to use a testnet or mainnet: the I
 - **Deploy & test in IDE** opens the contract in the Solidity IDE, ready to deploy to the in-browser EVM or through your wallet
 - Generation is limited to 6 requests per minute per visitor, and the shared free Workers AI allowance covers about 100 generations a day (it resets at 00:00 UTC)
 
-### Playground Assistant
-- A chat on the home page that answers Solidity and Web3 questions and suggests templates. It is not a language model: it matches your question against a built-in knowledge base, so it needs no API key and sends nothing anywhere
+### AI in the sandbox
 - The AI panel in the [sandbox](https://smart-contract-playground.nirholas.workers.dev/sandbox) generates a contract through the same Workers AI endpoint as `/playground`. Its Explain and Test modes need the optional self-hosted backend and are hidden on the hosted site
 
 ### Accessibility
@@ -139,7 +158,9 @@ Every `VITE_` value is inlined into the client bundle and is public. Never put a
 | Command | What it does |
 |---|---|
 | `npm run dev` | Vite dev server on port 3000 |
-| `npm run build` | Type-check the app and the Worker, then build `dist/` |
+| `npm run build` | Regenerate the tutorial and catalog id lists, type-check the app and the Worker, then build `dist/` |
+| `npm run catalog` | Rebuild `src/studio/catalog.json` from every public Solidity repository on GitHub, then regenerate the Worker's id lists. Needs `gh` signed in |
+| `npm run sitemap` | Regenerate `public/sitemap.xml` from the Worker route table |
 | `npm test` | Vitest suite |
 | `npm run lint` | ESLint |
 | `npm run preview:cloudflare` | Build, then serve the site and Worker locally with `wrangler dev` on port 8787 |
@@ -165,13 +186,15 @@ The Express backend in [`server/`](server/) (server-side compile, deploy, faucet
 ```
 ├── src/
 │   ├── components/      React components (Accessibility, CodePlayground, Sandbox, Assistant, Tutorial, ...)
+│   ├── studio/          The app shell, home, contracts, tutorials, settings and workspace (catalog.json, guides, lib, workspace)
 │   ├── pages/           Route pages
 │   ├── services/        Browser services (solidityCompiler, translation, marketData, community, ...)
 │   ├── stores/          Zustand stores (accessibility, i18n, theme, wallet)
 │   ├── hooks/           React hooks
 │   ├── examples/        Example projects
 │   └── utils/           Helpers and the contract template library
-├── worker/              Cloudflare Worker: /api/* (translation, contract generation), route table, per-route head, 404
+├── worker/              Cloudflare Worker: /api/* (translation, contract generation, assistant), route table, per-route head, 404
+├── scripts/             Catalog, sitemap and id-list generators
 ├── server/              Optional self-hosted Express backend
 ├── tests/               Vitest tests
 ├── docs/                Documentation
@@ -204,6 +227,7 @@ The Express backend in [`server/`](server/) (server-side compile, deploy, faucet
 | [Innovation Lab](docs/INNOVATION_LAB.md) | Concept demos (rule-based checks and simulations) |
 | [Playgrounds](docs/PLAYGROUNDS.md) | All playground components |
 | [Architecture](docs/ARCHITECTURE.md) | System design |
+| [Design standards](docs/design-standards.md) | Tokens, type, layout and component rules for every page |
 | [Backend API](docs/BACKEND_API.md) | The optional self-hosted backend |
 | [Deployment](docs/DEPLOYMENT.md) | Other ways to host your own copy |
 | [Cloudflare deploy](docs/deploy-cloudflare.md) | How the live site is built, deployed and rolled back |
@@ -229,7 +253,7 @@ It is free to use and needs no account or key. AI generation runs on the site's 
 <details>
 <summary><strong>Which AI does it use?</strong></summary>
 
-Contract generation uses Cloudflare Workers AI with the `@cf/qwen/qwen2.5-coder-32b-instruct` model. Translations use `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. The home page Playground Assistant is a pattern-matching knowledge base, not an LLM.
+Contract generation uses Cloudflare Workers AI with the `@cf/qwen/qwen2.5-coder-32b-instruct` model. Translations use `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. The workspace assistant uses the same `qwen2.5-coder-32b-instruct` model, streamed through `/api/assistant`.
 
 </details>
 

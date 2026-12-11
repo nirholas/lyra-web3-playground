@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.0.0] - 2026-12-11
+
+### Added
+- `/contracts`: 59 public Solidity repositories by nirholas, pinned to a commit with each repository's Foundry settings, remappings and libraries. Open one to read, build, deploy and call it. `npm run catalog` rebuilds the list from GitHub.
+- A workspace for every contract and saved project: file tree, editor, Build, Deploy and Interact stages, a console (`Ctrl+J`) and an AI assistant that answers questions about the open file and proposes edits as a diff you review first.
+- One-click Uniswap v4 hook deploys: a PoolManager compiled from v4-core, a CREATE2 salt mined so the address encodes the hook's permissions, and the hook deployed through the deterministic deployer. A constructor revert now shows its reason.
+- Guided reads at `/guides/<id>`: walk through a real contract excerpt by excerpt with a check question at each step.
+- `/settings`: compiler version and optimizer overrides, assistant on or off, editor font size, word wrap and minimap, theme, keyboard shortcuts, and export, import or deletion of your projects.
+- `/api/assistant` in the Worker, streaming from Workers AI and limited to 20 questions per minute per visitor.
+- [Design standards](docs/design-standards.md) for every page in the new shell.
+
+### Changed
+- A new home page and app shell: one sidebar for navigation and your projects, a prompt that writes a contract with AI, and a starter that runs a real hook.
+- `/tutorials` leads with the guided reads, followed by the web3 tutorials and challenges.
+- `/about` was redesigned, and its counts are read from the site's own data.
+- The sitemap lists every contract and guide page, and unknown contract or guide ids return a real 404.
+
+### Removed
+- The old home page, tutorial browser, top navigation bar, footer and mobile bottom bar, replaced by the shell.
+- The pattern-matching chat on the old home page, replaced by the workspace assistant.
+
+---
+
 ## [1.7.0] - 2026-12-10
 
 ### Added
